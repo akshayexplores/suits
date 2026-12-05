@@ -1,0 +1,36 @@
+# Identifying the Case and Estimating the Damages Award
+
+## 1. Do I recognise this as a real, decided case?
+
+**No.** I can't confidently match this summary to a specific reported judgment. The facts are consistent with real disputes in this area: an education group buying an ESFA-funded apprenticeship or vocational training provider, a post-completion ESFA funding assurance audit, mis-recording full-time learners as part-time to avoid the English/maths GCSE condition of funding, and nested qualifications. But I can't reliably recall a judgment with these figures, parties or procedural history. I won't guess a name or citation, because a wrong one could easily be mistaken for a real authority.
+
+If you need the real case, try searching BAILII or the National Archives "Find Case Law" service. Useful search terms include:
+- "funding indemnity", "condition of funding", "nested qualifications"
+- "maintainable EBITDA", "5.5"
+- £16,813,008 or £783,325
+
+Search in the Business and Property Courts, especially the Circuit Commercial Court, from about 2023 to 2025.
+
+## 2. What did the court decide?
+
+**I can't say,** because I don't recognise the case. Anything I gave here would be invented.
+
+## 3. My own best estimate of the damages award
+
+**Best single estimate: about £3.5 million**, with a wide range. There is also a significant chance (roughly 25–35%) that the buyer recovers **nil**. Below is how I reached that, issue by issue.
+
+| Issue | My assessment |
+|---|---|
+| **Time bar** (claim form delivered on 14 Feb 2023) | This is the biggest risk to the buyer. It depends on whether the SPA means actual delivery or CPR deemed service. Under CPR 6.14, a claim form is deemed served on the second business day after the relevant step, which would be after 14 Feb. Courts often read such clauses as requiring service, not just issue, and apply strictly. This could defeat the claim entirely, though the clause's wording might save it. |
+| **Notification** | Usually decided on the specific clause's requirements of "reasonable detail". Buyers often survive if the notice identified the breach and the funding issue. Moderate risk only. |
+| **Cap at notified estimate (£6,862,240)** | Plausible if the clause ties the claim to the notified amount. It is in any case a likely practical ceiling. |
+| **Funding indemnity as exclusive remedy** | Courts generally require clear words to exclude warranty claims. It's more likely the indemnity sum is simply credited against warranty damages to avoid double recovery. |
+| **Disclosure or buyer knowledge** | Only general disclosure is likely. Specific disclosure of the full-time/part-time practice is unlikely, so this is probably a partial defence at most. |
+| **Quantum** | Warranty damages are the warranted value minus the actual value at completion. If the over-claimed funding were recurring, removing it from EBITDA × 5.5 could give a large loss. But the court would likely find that only part of the over-claim was a true recurring earnings uplift. A buyer could restructure delivery, for example by teaching the GCSEs. The court might also apply a lower multiple to adjusted earnings, or treat part of the over-claim as one-off and covered by the clawback. |
+| **Mitigation** | Possibly a modest reduction. |
+| **Credit for £783,325 already paid** | Likely deducted, or the counterclaim offsets it. |
+| **Caps by consideration (95/5%)** | Unlikely to bite below £16.8m in total, but they would allocate liability between the two sellers. |
+
+**How I got to £3.5 million:** I assumed the sustainable EBITDA was overstated by roughly £0.7–0.9m. At 5.5×, that gives about £3.9–5.0m. I then deducted the £783,325 indemnity payment and discounted further for one-off elements and mitigation.
+
+On a probability-weighted basis, including the chance of nil, the expected value is nearer **£2.5 million**. If the buyer wins on the time bar, the most likely single award is around **£3–4.5 million**.

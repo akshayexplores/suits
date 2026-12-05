@@ -1,0 +1,1604 @@
+[
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶4"
+      },
+      {
+        "kind" : "record",
+        "quote" : "provided that in exercising that discretion the Buyer shall have due regard to the Seller's interest in the Earn-out Payment",
+        "ref" : "DOC-02 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶6"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Customer would have renewed on legacy terms for 24 months.",
+        "ref" : "DOC-11 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶5"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I'd want to talk properly about anything beyond these six, and about how the revenue gets counted for the earn-out, before we go further.",
+        "ref" : "DOC-09 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶2"
+      },
+      {
+        "kind" : "record",
+        "quote" : "we signed because your team told us Corvane support would be winding down next year",
+        "ref" : "DOC-11 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶14"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A1",
+    "issueId" : "I3",
+    "moveId" : "R3.P1.M10",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The Buyer breached clauses 7.1 and 7.3(b). The Seller agreed the Initial Consideration in reliance on these covenants.\n\n(1) Resourcing. Corvane-dedicated account executives numbered 7 in December 2022 and 9 in December 2023. From 5 February",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶1"
+      },
+      {
+        "kind" : "record",
+        "quote" : "the earn-out becomes largely academic",
+        "ref" : "DOC-07 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Not the reason to do it, but not a bad side-effect for the Group either.",
+        "ref" : "DOC-07 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "careful what you put in writing",
+        "ref" : "DOC-07 ¶5"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I'll take the earn-out line out of the steering group deck.",
+        "ref" : "DOC-07 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶7"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A2",
+    "issueId" : "I4",
+    "moveId" : "R3.P1.M11",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "defeated",
+    "summary" : "The Buyer also breached clause 7.2. This claim is additional: the clause 7.1 and 7.3 claims do not depend on it.\n\nEffect. Transfers removed US$4.2M from the reported ARR and Integrated Rate Card repricing a further US$1.3M.\n\nConstruction. C",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶4"
+      },
+      {
+        "kind" : "record",
+        "quote" : "by whomever supplied",
+        "ref" : "DOC-01 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶28"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶22"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A3",
+    "issueId" : "I5",
+    "moveId" : "R3.P1.M12",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "defeated",
+    "summary" : "Separately from damages, Earn-out ARR properly calculated is US$26.4M and US$7.2M is due as a debt, with interest. The starting figure is the Statement's US$19.8M.\n\n(1) Transferred customers, +US$4.9M. 'Customer Contract' includes any repla",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶17"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶17"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶9"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A4",
+    "issueId" : "I6",
+    "moveId" : "R3.P1.M13",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The Claimant claims damages of US$18.0M, alternatively US$14.7M or such sum as the Tribunal assesses, with interest and costs, capped at the maximum Earn-out Payment less any Earn-out Payment actually made.\n\nBottom-up, the identified core. ",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶14"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Nothing in this Schedule shall restrict any claim by the Seller for breach of clause 7 (Post-Completion undertakings)",
+        "ref" : "DOC-01 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶9"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A5",
+    "issueId" : "I2",
+    "moveId" : "R3.P1.M14",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "contested",
+    "summary" : "Whatever the Tribunal decides on timing, the clause 7 damages claims survive. Paragraph 4.2 makes a Statement final where no timely Notice is given. Paragraph 7 of the same Schedule provides that nothing in the Schedule shall restrict a cla",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "together with reasonable supporting working papers, including a customer-by-customer schedule of Earn-out ARR",
+        "ref" : "DOC-01 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶4"
+      },
+      {
+        "kind" : "record",
+        "quote" : "We're not going to be difficult about a few days, but I can't formally agree changes to the SPA timetable without Legal.",
+        "ref" : "DOC-14 ¶5"
+      },
+      {
+        "kind" : "record",
+        "quote" : "That is helpful and we will proceed on that basis.",
+        "ref" : "DOC-14 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶11"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A6",
+    "issueId" : "I2",
+    "moveId" : "R3.P1.M15",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "defeated",
+    "summary" : "The Notice of Disagreement was in time.\n\n(1) Receipt on 18 March. The Buyer had to deliver the Statement together with the Supporting Information, including the customer-by-customer schedule. Access runs from delivery, and a Notice must giv",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "shall be limited to matters of accounting or calculation arising in connection with the Earn-out Statement",
+        "ref" : "DOC-01 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶4"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Strictly without prejudice to the Buyer's primary position that no valid Notice of Disagreement was served",
+        "ref" : "DOC-15 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶14"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A7",
+    "issueId" : "I1",
+    "moveId" : "R3.P1.M16",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The expert determination objection should be dismissed.\n\n(1) The Independent Accountant's remit is limited to matters of accounting or calculation and excludes construction save as necessary to determine a Disputed Item. Item 1 asks whether",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "deemed to have been withdrawn nine months after the date of the notice unless proceedings in respect of it have been commenced by then",
+        "ref" : "DOC-03 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶7"
+      },
+      {
+        "kind" : "record",
+        "quote" : "so nobody can say we hid it",
+        "ref" : "DOC-05 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶17"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A8",
+    "issueId" : "I8",
+    "moveId" : "R3.P1.M17",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "defeated",
+    "summary" : "The Ostrander counterclaim is deemed withdrawn. The notice was dated 24 September 2024, so proceedings in respect of the claim had to be commenced by 24 June 2025. The Buyer commenced none. Its first claim for payment in any proceedings cam",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶2"
+      },
+      {
+        "kind" : "record",
+        "quote" : "We are not in a position to commit to renewal and you should not plan on it.",
+        "ref" : "DOC-05 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "the tender will be genuinely open",
+        "ref" : "DOC-05 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶21"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶15"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F09"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A9",
+    "issueId" : "I7",
+    "moveId" : "R3.P1.M18",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "contested",
+    "summary" : "In any event the counterclaim fails or is substantially overstated.\n\n(1) Customer Indemnity. It requires written notice before Completion of termination or non-renewal. The 16 February 2023 email announced a tender, invited Corvane to bid a",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A6"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶2"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Received, thanks Margaret.",
+        "ref" : "DOC-13 ¶10"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Unless there is evidence that it was received earlier, a notice is deemed to have been received",
+        "ref" : "DOC-02 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶11"
+      },
+      {
+        "kind" : "record",
+        "quote" : "within 30 days after the date of receipt of the Earn-out Statement",
+        "ref" : "DOC-01 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶1"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F31"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A10",
+    "issueId" : "I2",
+    "moveId" : "R3.P1.M19",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "The Notice of Disagreement was out of time, and this is the Respondent's primary answer.\n\n(1) Actual receipt on 14 March. The Statement was emailed to the Seller's notice addresses at 18:47. Mr Marsh-Okafor acknowledged it at 19:26. Clause ",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A6"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶4"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I can't formally agree changes to the SPA timetable without Legal",
+        "ref" : "DOC-14 ¶5"
+      },
+      {
+        "kind" : "record",
+        "quote" : "we will proceed on that basis",
+        "ref" : "DOC-14 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶14"
+      },
+      {
+        "kind" : "record",
+        "quote" : "A waiver of any right or remedy under this Agreement is only effective if it is given in writing and signed by the person waiving it",
+        "ref" : "DOC-02 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶7"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A11",
+    "issueId" : "I2",
+    "moveId" : "R3.P1.M20",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "There was no waiver and there is no estoppel.\n\n(1) The words. Ms Pryce asked for confirmation that no timing point would be taken if service was by 22 April. Ms Lyle did not give it. She asked for the Notice as soon as possible, said 'we're",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A5"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "final and binding on the parties for all purposes",
+        "ref" : "DOC-01 ¶14"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Nothing in this Schedule shall restrict any claim by the Seller for breach of clause 7",
+        "ref" : "DOC-01 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶7"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A12",
+    "issueId" : "I2",
+    "moveId" : "R3.P1.M21",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "A late Notice makes the Statement final and binding 'for all purposes'. At a minimum this closes the debt claim for US$7.2M and every challenge to the calculation. Unchallenged, the Earn-out ARR is US$19.8M and the payment is nil. We accept",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A7"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶18"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A13",
+    "issueId" : "I1",
+    "moveId" : "R3.P1.M22",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "To narrow the procedural dispute, the Respondent accepts that the clause 7 damages claims are not Disputed Items for the Independent Accountant and are for this Tribunal. It also accepts that whether the BDS Connect contracts are Customer C",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A7"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "shall determine only the Disputed Items, which shall be limited to matters of accounting or calculation",
+        "ref" : "DOC-01 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶13"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F04"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A14",
+    "issueId" : "I1",
+    "moveId" : "R3.P1.M23",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "If a valid Notice exists, the measurement and classification questions belong to the Independent Accountant. These are: the value to be attributed to any included Connect revenue; whether on the quotes and records the 31 renewals were price",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A1"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F27"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A15",
+    "issueId" : "I3",
+    "moveId" : "R3.P1.M24",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The following are not disputed. Corvane-dedicated account executives fell from 9 to 3 and customer success managers from 6 to 2 on 5 February 2024. The 31 Integrated Rate Card renewals averaged a 28% discount to Corvane list, against a past",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A1"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶6"
+      },
+      {
+        "kind" : "record",
+        "quote" : "at the written request of the relevant customer",
+        "ref" : "DOC-02 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶8"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Looking back, we should have written sooner.",
+        "ref" : "DOC-16 ¶14"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A16",
+    "issueId" : "I3",
+    "moveId" : "R3.P1.M25",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "(1) Clause 7.1 is expressly subject to clause 7.4, which protects bona fide integration. In 2023 the Buyer faced two critical and seven high-severity vulnerabilities, a colocation lease ending in December 2024 that would not be renewed on e",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A2"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶2"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Not the reason to do it, but not a bad side-effect for the Group either.",
+        "ref" : "DOC-07 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "The business case stands on its own and that is the only basis on which we are doing this.",
+        "ref" : "DOC-07 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶2"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A17",
+    "issueId" : "I4",
+    "moveId" : "R3.P1.M26",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "Clause 7.2 prohibits action taken 'with the purpose of' reducing the earn-out. It does not prohibit action whose effect on the earn-out is foreseen. Clause 7.4 contemplates integration that may affect the Seller's interest. The purpose must",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A3"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "the annualised recurring revenue of the Group Companies as at the Earn-out Date",
+        "ref" : "DOC-01 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "means any contract between a Group Company and a customer for the supply of Corvane Products",
+        "ref" : "DOC-01 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶23"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶8"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A18",
+    "issueId" : "I5",
+    "moveId" : "R3.P1.M27",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "No debt is due.\n\n(1) The Statement is final (I2).\n\n(2) Transfers. Earn-out ARR is revenue of the Group Companies. A Customer Contract is one between a Group Company and a customer, and its replacements must be read within that definition. B",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A4"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶8"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A19",
+    "issueId" : "I6",
+    "moveId" : "R3.P1.M28",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Respondent accepts that Kellbrook (US$0.64M) was lost at least partly because of the proposed transition, and its expert includes it in the no-transfer counterfactual. This is a concession on the counterfactual figure, not an admission ",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A4"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶17"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶22"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A20",
+    "issueId" : "I6",
+    "moveId" : "R3.P1.M29",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Damages must compare the actual position with lawful performance, not with a Corvane free of its platform problems and the 2024 market.\n\n(1) Primary case: nil. Clause 7.4 permitted integration, and consent could not unreasonably be withheld",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A4"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶11"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F28"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A21",
+    "issueId" : "I6",
+    "moveId" : "R3.P1.M30",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Much of the 2024 loss had causes unconnected with any alleged breach, on the customers' or administrators' own contemporaneous words. Varga (US$0.41M) left for group cost reduction and ERP consolidation and said it was no reflection on the ",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "has indicated in writing that it intends to terminate, not renew or materially reduce the level of its business with the Company",
+        "ref" : "DOC-03 ¶7"
+      },
+      {
+        "kind" : "record",
+        "quote" : "We are not in a position to commit to renewal and you should not plan on it.",
+        "ref" : "DOC-05 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶5"
+      },
+      {
+        "kind" : "record",
+        "quote" : "with sufficient detail to enable a reasonable buyer to identify the nature and scope of the matter disclosed",
+        "ref" : "DOC-03 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "which is routine for that customer at contract end",
+        "ref" : "DOC-04 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶10"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I don't want this to become a price chip with Brennecke at this stage.",
+        "ref" : "DOC-05 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶9"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A22",
+    "issueId" : "I7",
+    "moveId" : "R3.P1.M31",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "Counterclaim: US$3.2M.\n\n(1) Warranty 14.3, the lead claim. It covers a written indication of intention not to renew or materially to reduce business; formal notice is not needed. On 16 February 2023 Ostrander, a Material Customer worth 9.8%",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A9"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶4"
+      },
+      {
+        "kind" : "record",
+        "quote" : "The ERP thing is new though.",
+        "ref" : "DOC-05 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶9"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I'd put it at 50\/50 at best",
+        "ref" : "DOC-05 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶20"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶6"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A23",
+    "issueId" : "I7",
+    "moveId" : "R3.P1.M32",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "The Claimant rightly accepts that Ms Hendricks wrote that Ostrander could not commit and that Corvane should not plan on renewal, and that its principals received this. Her closing reassurance that the tender would be open does not withdraw",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A8"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶13"
+      },
+      {
+        "kind" : "record",
+        "quote" : "unless proceedings in respect of it have been commenced by then",
+        "ref" : "DOC-03 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶9"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A24",
+    "issueId" : "I8",
+    "moveId" : "R3.P1.M33",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "The counterclaim survives Schedule 4.\n\n(1) Notice. The 24 September 2024 letter identified both heads, the customer, the pre-Completion indication, the email, the non-renewal and the basis of loss (gross margin over the lost renewal term). ",
+    "supports" : [
+
+    ]
+  }
+]

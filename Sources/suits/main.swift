@@ -1,0 +1,164 @@
+import Foundation
+import SuitsCore
+
+// suits — command-line driver for the Suits engine. The Mac app (M2) calls the same SuitsCore APIs.
+
+let usage = """
+usage:
+  suits validate <matter-folder>
+  suits check                                  show the Claude CLI and its sign-in
+  suits run <matter-folder> [options]          simulate and write the report
+      --mock            offline backend (no model calls; results are meaningless)
+      --runs N          runs per scenario (overrides matter.json)
+      --limit N         stop after N runs in total (for smoke tests)
+      --parallel N      runs at a time
+      --quick | --full  run mode (overrides matter.json)
+      --economy         one cheap model for every role (wiring checks only)
+      --no-whatifs      skip what-if batches
+      --no-narrative    skip the model-written summary in the memo
+      --out DIR         output folder (default: <matter>/runs/<timestamp>)
+  suits report <matter-folder> <runs-folder> [--mock] [--no-narrative]
+  suits draft <new-folder> --text FILE [--side claimant|respondent] [--fictional] [--mock]
+                                               draft a matter from a plain description, as the app's
+                                               "Describe your dispute" does
+"""
+
+func fail(_ msg: String) -> Never {
+    FileHandle.standardError.write(Data((msg + "\n").utf8))
+    exit(1)
+}
+
+func value(_ args: [String], _ flag: String) -> String? {
+    guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
+    return args[i + 1]
+}
+
+func loadFolder(_ path: String) -> (MatterFolder, ForumProfile) {
+    let url = URL(fileURLWithPath: path).standardizedFileURL
+    let folder: MatterFolder
+    do { folder = try MatterFolder.load(url) } catch { fail("Could not load matter: \(error)") }
+    guard let forum = ForumCatalog.profile(folder.matter.forum.forumId) else { fail("Unknown forum \(folder.matter.forum.forumId)") }
+    return (folder, forum)
+}
+
+func validateOrExit(_ folder: MatterFolder) {
+    let r = MatterValidator.validate(folder)
+    for w in r.warnings { print("warning: \(w)") }
+    for e in r.errors { print("error: \(e)") }
+    if !r.ok { fail("Matter is not valid (\(r.errors.count) errors).") }
+}
+
+func makeBackend(mock: Bool) async -> LLMBackend {
+    if mock { return MockBackend() }
+    do { return try ClaudeCLIBackend() } catch { fail("\(error)") }
+}
+
+let args = Array(CommandLine.arguments.dropFirst())
+guard let command = args.first else { print(usage); exit(0) }
+
+switch command {
+case "validate":
+    guard args.count >= 2 else { fail(usage) }
+    let (folder, forum) = loadFolder(args[1])
+    validateOrExit(folder)
+    let m = folder.matter
+    print("OK: \(m.title)")
+    print("  forum \(forum.name); \(m.parties.count) parties, \(m.issues.count) issues, \(m.facts.count) facts, \(m.documents.count) documents (\(folder.recordSize / 1000)k chars), \(m.witnesses.count) witnesses, \(folder.authorities.count) authorities")
+    print("  runs \(m.runSettings.runs) × \(1 + m.runSettings.whatIfs.count) scenarios, \(m.runSettings.mode.rawValue) mode")
+
+case "check":
+    do {
+        let cli = try ClaudeCLIBackend()
+        print("Claude CLI: \(cli.executable.path)")
+        print("Mode: \(cli.bare ? "--bare (API key)" : "--restricted")")
+        if let a = await cli.authStatus() {
+            print("Signed in: \(a.loggedIn), method: \(a.authMethod), plan: \(a.subscriptionType ?? "-")")
+        } else {
+            print("Could not read sign-in status.")
+        }
+    } catch { fail("\(error)") }
+
+case "run":
+    guard args.count >= 2 else { fail(usage) }
+    var (folder, forum) = loadFolder(args[1])
+    let mock = args.contains("--mock")
+    if let n = value(args, "--runs").flatMap(Int.init) { folder.matter.runSettings.runs = n }
+    if let n = value(args, "--parallel").flatMap(Int.init) { folder.matter.runSettings.parallelRuns = n }
+    if args.contains("--quick") { folder.matter.runSettings.mode = .quick }
+    if args.contains("--full") { folder.matter.runSettings.mode = .full }
+    if args.contains("--no-whatifs") { folder.matter.runSettings.whatIfs = [] }
+    validateOrExit(folder)
+
+    let backend = await makeBackend(mock: mock)
+    if let cli = backend as? ClaudeCLIBackend {
+        let problems = ComplianceGate.check(folder.matter, auth: await cli.authStatus(), apiKey: cli.bare)
+        if !problems.isEmpty { fail("Refusing to run:\n- " + problems.joined(separator: "\n- ")) }
+    }
+    let stamp = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
+    let out = value(args, "--out").map { URL(fileURLWithPath: $0) }
+        ?? folder.url.appendingPathComponent("runs").appendingPathComponent(stamp + (mock ? "-mock" : ""))
+    try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+    let log = AIUseLog(url: out.appendingPathComponent("ai_use_log.jsonl"), backendName: backend.name)
+    let models: ModelPlan = args.contains("--economy") ? .economy : .standard
+    let orch = Orchestrator(folder: folder, forum: forum, backend: backend, log: log, models: models, outDir: out,
+                            progress: { print($0) })
+    let planned = orch.plans().count
+    let limit = value(args, "--limit").flatMap(Int.init)
+    print("Running \(min(planned, limit ?? planned)) of \(planned) planned runs (\(folder.matter.runSettings.mode.rawValue) mode, \(backend.name)) → \(out.path)")
+    let started = Date()
+    let outcomes = await orch.runAll(limit: limit)
+    print("Runs done in \(Int(Date().timeIntervalSince(started)))s: \(outcomes.filter { $0.endReason != .aborted }.count) completed, \(outcomes.filter { $0.endReason == .aborted }.count) aborted.")
+    let writer = ReportWriter(folder: folder, forum: forum, runsDir: out, backend: backend, log: log, models: models,
+                              narrative: !args.contains("--no-narrative"))
+    do {
+        let r = try await writer.write()
+        print("Memo: \(r.memoURL.path)")
+        print("Model calls: \(log.calls), cost $\(String(format: "%.2f", log.costUSD))")
+    } catch { fail("Report failed: \(error)") }
+
+case "draft":
+    guard args.count >= 2, let textPath = value(args, "--text"),
+          let text = try? String(contentsOfFile: textPath, encoding: .utf8) else { fail(usage) }
+    let url = URL(fileURLWithPath: args[1]).standardizedFileURL
+    try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    var m = (try? MatterFolder.load(url))?.matter
+        ?? Matter.blank(id: url.lastPathComponent.lowercased().replacingOccurrences(of: " ", with: "-"), title: "Draft")
+    if args.contains("--fictional") { m.supervision.fictional = true }
+    let backend = await makeBackend(mock: args.contains("--mock"))
+    if let cli = backend as? ClaudeCLIBackend {
+        let problems = ComplianceGate.check(m, auth: await cli.authStatus(), apiKey: cli.bare)
+        if !problems.isEmpty { fail("Refusing to draft:\n- " + problems.joined(separator: "\n- ")) }
+    }
+    let existing = (try? MatterFolder.load(url)).map { ($0.recordText(), $0.authorities) } ?? ("", [:])
+    let log = AIUseLog(url: url.appendingPathComponent("intake_ai_use_log.jsonl"), backendName: backend.name)
+    let started = Date()
+    do {
+        let d = try await IntakeAssistant(backend: backend, log: log)
+            .draft(description: text, ourSideHint: value(args, "--side") ?? "", record: existing.0,
+                   packs: IntakeAssistant.packText(installed: existing.1))
+        IntakeAssistant.apply(d, to: &m)
+        try MatterStore.save(m, to: url)
+        IntakeAssistant.installPacks(for: m, in: url)
+        try IntakeAssistant.checklist(d).write(to: url.appendingPathComponent("checklist.md"), atomically: true, encoding: .utf8)
+        try JSONEncoder().encode(d).write(to: url.appendingPathComponent("intake_draft.json"))
+        print("Drafted in \(Int(Date().timeIntervalSince(started)))s: \(m.title)")
+        print("  forum \(m.forum.forumId), \(m.forum.decisionMaker.rawValue); \(m.issues.count) issues, \(m.facts.count) facts, \(m.witnesses.count) witnesses; currency \(m.currency)")
+        print("  law packs installed: \(LawPacks.installedFiles(in: url).joined(separator: ", "))")
+        print("Model calls: \(log.calls), cost $\(String(format: "%.2f", log.costUSD))")
+    } catch { fail("Draft failed: \(error)") }
+
+case "report":
+    guard args.count >= 3 else { fail(usage) }
+    let (folder, forum) = loadFolder(args[1])
+    let out = URL(fileURLWithPath: args[2])
+    let backend = await makeBackend(mock: args.contains("--mock"))
+    let log = AIUseLog(url: out.appendingPathComponent("ai_use_log.jsonl"), backendName: backend.name)
+    do {
+        let r = try await ReportWriter(folder: folder, forum: forum, runsDir: out, backend: backend, log: log,
+                                       narrative: !args.contains("--no-narrative")).write()
+        print("Memo: \(r.memoURL.path)")
+    } catch { fail("Report failed: \(error)") }
+
+default:
+    print(usage)
+}

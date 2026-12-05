@@ -1,0 +1,54 @@
+{
+  "children" : [
+    {
+      "children" : [
+
+      ],
+      "expectedValue" : 2340000,
+      "id" : "root.1",
+      "kind" : "leaf",
+      "label" : "We win I7",
+      "payoff" : 2340000,
+      "probability" : 0.3,
+      "probabilityHigh" : 0.5583002041301649,
+      "probabilityLow" : 0.1268765839031979,
+      "runs" : 3
+    },
+    {
+      "children" : [
+
+      ],
+      "expectedValue" : 2853642.8571428573,
+      "id" : "root.2",
+      "kind" : "leaf",
+      "label" : "We lose I7",
+      "payoff" : 2853642.8571428573,
+      "probability" : 0.7,
+      "probabilityHigh" : 0.8731234160968022,
+      "probabilityLow" : 0.44169979586983504,
+      "runs" : 7
+    }
+  ],
+  "expectedValue" : 2699550,
+  "id" : "root",
+  "kind" : "chance",
+  "label" : "Start",
+  "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Halden Vale Holdings Limited's side. Costs are excluded. A variable with only one observed outcome on a path is collapsed.",
+  "probability" : 1,
+  "probabilityHigh" : 1,
+  "probabilityLow" : 1,
+  "question" : "Liability on I7 Counterclaim: Ostrander warranty and Customer Indemnity (USD 3200000 claimed)",
+  "riskNeutralValue" : [
+    {
+      "partyId" : "P1",
+      "role" : "claimant",
+      "value" : 2699550
+    },
+    {
+      "partyId" : "P2",
+      "role" : "respondent",
+      "value" : -2699550
+    }
+  ],
+  "runs" : 10
+}

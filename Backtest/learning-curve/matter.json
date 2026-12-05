@@ -1,0 +1,3585 @@
+{
+  "schemaVersion": 1,
+  "id": "learning-curve-backtest",
+  "title": "Harbourside Education Group Ltd v Pritchard and Doran (back-test)",
+  "supervision": {
+    "supervisingLawyer": "",
+    "counselDirectedAttestation": false,
+    "clientConsentToAI": false,
+    "clientProhibitsAI": false,
+    "fictional": false,
+    "publicRecord": true
+  },
+  "forum": {
+    "forumId": "ewhc-comm",
+    "seat": "London",
+    "governingLaw": "English law",
+    "language": "English",
+    "decisionMaker": "single_judge",
+    "pinnedDecisionMakers": [],
+    "stage": "pre_hearing"
+  },
+  "ourSide": "P1",
+  "amountInDispute": {
+    "amount": 10963365.0,
+    "currency": "GBP"
+  },
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Harbourside Education Group Ltd",
+      "role": "claimant",
+      "type": "company",
+      "goals": [
+        "Recover damages for breach of warranty of £10,180,040 for the over-claimed funding's effect on the price paid",
+        "Defeat the time-bar, notification and knowledge defences",
+        "Defeat the counterclaim for repayment of the £783,325 indemnity payment"
+      ],
+      "constraints": [
+        "Has already received £783,325 under the Funding Indemnity and must elect between indemnity and warranty recovery",
+        "Its own knowledge from due diligence and the Data Room is in issue"
+      ],
+      "riskAppetite": "medium",
+      "counsel": "the Claimant's solicitors and counsel",
+      "solvencyNote": "Trading education group; no solvency concerns stated in the record."
+    },
+    {
+      "id": "P2",
+      "name": "Owen Pritchard and Carys Doran (the Vendors)",
+      "role": "respondent",
+      "type": "individual",
+      "goals": [
+        "Have the claim declared deemed withdrawn for late service",
+        "Limit any liability to the Funding Indemnity already paid",
+        "Recover the £783,325 paid under the Funding Indemnity"
+      ],
+      "constraints": [
+        "Ms Doran received only £840,650.40 of the consideration",
+        "Mr Pritchard ran the Company and is the main factual witness on the funding practices"
+      ],
+      "riskAppetite": "medium",
+      "counsel": "the Defendants' solicitors and counsel",
+      "solvencyNote": "Individuals who received the £16,813,008 consideration in the proportions 95% / 5%."
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "title": "Time bar: are the claims deemed withdrawn because proceedings were not served by 14 February 2023?",
+      "kind": "procedural",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I1.E1",
+          "text": "Whether 'by 14 February 2023' in Sch 5 para 1.4.1 includes 14 February 2023 itself, or requires service no later than midnight on 13 February 2023 (clause 1.2.7)."
+        },
+        {
+          "id": "I1.E2",
+          "text": "Whether 'served' in para 1.4.1 is governed by the contractual Notice regime in clause 13 or means bringing the proceedings to the Defendants' actual attention, and if so whether hand delivery to the notice address (rebuttable under clause 13.3 'unless proved otherwise') or to the Defendants' solicitors on 14 February 2023 sufficed."
+        },
+        {
+          "id": "I1.E3",
+          "text": "If 'served' means service under the CPR, whether service occurred when the CPR 7.5 step was completed (14 February 2023) or on the CPR 6.14 deemed date (16 February 2023)."
+        },
+        {
+          "id": "I1.E4",
+          "text": "Alternatively, whether the claim form could itself operate as a fresh, timely notice of the claims as well as commencing the proceedings."
+        }
+      ],
+      "reliefSought": "Defendants: the warranty and indemnity claims are deemed withdrawn under Schedule 5 paragraph 1.4.1, so the claim fails in full.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": true
+    },
+    {
+      "id": "I2",
+      "title": "Notification: were the warranty claims notified with sufficient particularity?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I2.E1",
+          "text": "Whether Sch 5 para 1.2 required the notice to identify each warranty relied upon, so that claims under B1.4, B2.1.2, B2.1.3, B2.2.2 and B2.5.2 (not named in Notices 1 and 2) are barred."
+        },
+        {
+          "id": "I2.E2",
+          "text": "Whether Notices 1 and 2 gave sufficient details of the nature of the claim and of the facts and circumstances giving rise to it to cover all the warranty claims as pleaded."
+        },
+        {
+          "id": "I2.E3",
+          "text": "Whether the Defendants are estopped (by convention or representation) by their solicitors' letter of 16 June 2022 from disputing the adequacy of the notices, having regard to clause 11.4."
+        },
+        {
+          "id": "I2.E4",
+          "text": "Whether the claim form, which identified all the warranties, can count as a fresh notice under para 1.2."
+        }
+      ],
+      "reliefSought": "Defendants: the warranty claims (or those based on warranties not named in the notices) were not validly notified and are barred.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I3",
+      "title": "Does the Funding Indemnity preclude a warranty claim for the Clawback?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I3.E1",
+          "text": "Whether, on the true construction of the SPA (clause 7.1 'without prejudice', clause 6.7.2, Sch 5 paras 2.2 and 4), the Funding Indemnity is the exclusive remedy for the Clawback, so that no Warranty Claim lies for the same matter."
+        },
+        {
+          "id": "I3.E2",
+          "text": "Whether a term should be implied to that effect, applying the necessity/obviousness test and the rule that an implied term cannot contradict an express term."
+        },
+        {
+          "id": "I3.E3",
+          "text": "Whether the background (funding clawback as a 'known risk', the negotiated 50% indemnity cap, the earn-out adjustment in clauses 7.7 and 7.8) shows that the parties allocated the Clawback risk to the indemnity alone."
+        }
+      ],
+      "reliefSought": "Defendants: the Funding Indemnity is the Claimant's exclusive remedy for the Clawback; no warranty claim lies.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I4",
+      "title": "Vendors' knowledge: were the Vendors aware of the matters making the knowledge-qualified warranties untrue?",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I4.E1",
+          "text": "Whether Mr Pritchard (whose knowledge is the focus for both Vendors) was aware at the date of the SPA of matters making the Funding Rules warranty untrue, in particular that learners on full-time programmes were recorded as part-time to avoid the GCSE Condition of Funding requirement, and the planned-hours/nesting practice."
+        },
+        {
+          "id": "I4.E2",
+          "text": "Whether the Company's methodology had been communicated to the Funding Agency's auditors in earlier audits (at least 2018) and accepted as an appropriate application of the Funding Rules, supporting a genuine belief in compliance."
+        },
+        {
+          "id": "I4.E3",
+          "text": "Whether the clause 6.8 deemed 'due and careful enquiry' of the SLT (Mr Kerr) was made, and what reliance on Mr Kerr and the 2018 audit shows about the Vendors' awareness."
+        }
+      ],
+      "reliefSought": "Claimant: a finding that the Vendors knew of the non-compliance, so the knowledge-qualified warranties were breached.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I5",
+      "title": "Disclosure: were the matters giving rise to the claims Disclosed?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I5.E1",
+          "text": "Whether the Disclosure Letter's general disclosure of 'all matters contained in' the Data Room documents, with no specific disclosure against Warranty B5.2.2, 'fairly disclosed with sufficient detail to identify the nature and scope' of the Company's planned-hours/nesting and Condition of Funding practices."
+        },
+        {
+          "id": "I5.E2",
+          "text": "Whether the Data Room material (PDSAT reports and any ILRs), without the Planned Hours Template or the SPD, itself contained the facts, matters or circumstances giving rise to the Clawback."
+        }
+      ],
+      "reliefSought": "Defendants: the matters were fairly disclosed, so no warranty claim lies.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I6",
+      "title": "Breach: were the warranties relied on untrue at the SPA date?",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I6.E1",
+          "text": "Whether Warranty B5.2.2(a) (four-year compliance with the Funding Rules) is a free-standing absolute warranty or, read with the 'and' and (b), qualified by 'so far as the Vendors are aware'."
+        },
+        {
+          "id": "I6.E2",
+          "text": "Whether the Company's admitted misinterpretation and misapplication of the Funding Rules was non-compliance 'in all material respects', so that B5.2.2(a) was untrue."
+        },
+        {
+          "id": "I6.E3",
+          "text": "Whether the other absolute warranties (B7.2.7, B2.1.2, B2.1.3(a), B2.2.2 and B5.2.1) were breached by the unprovided liability to repay the Over-Claimed Sum."
+        }
+      ],
+      "reliefSought": "Claimant: a finding that the Key Warranty and the other warranties relied on were breached.",
+      "amount": null,
+      "dependsOn": [
+        "I1",
+        "I2",
+        "I3",
+        "I5",
+        "I7"
+      ],
+      "dispositive": false
+    },
+    {
+      "id": "I7",
+      "title": "Purchaser's knowledge: did the Claimant have actual knowledge of the matters giving rise to the claims?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I7.E1",
+          "text": "Construction of paragraph 12 of Schedule 5: whether the 'and' between paragraphs 12.1.1 and 12.1.2 should be corrected by interpretation to 'or' (rectification not pressed)."
+        },
+        {
+          "id": "I7.E2",
+          "text": "Whether a named individual (in particular Mr Ashby) had actual, not constructive, knowledge before the SPA of the facts giving rise to the planned-hours and Condition of Funding over-claims, from the Data Room data."
+        },
+        {
+          "id": "I7.E3",
+          "text": "Whether Mr Kerr explained the Company's approach to planned hours and the Condition of Funding to Mr Ashby during due diligence."
+        }
+      ],
+      "reliefSought": "Defendants: the Claimant had actual knowledge and awareness of the relevant matters, so the Defendants are not liable.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I8",
+      "title": "Loss and quantum: the diminution in the value of the shares (including whether the warranty claim is worth more than the indemnity claim)",
+      "kind": "quantum",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I8.E1",
+          "text": "Valuation framework: the Warranty True Value is agreed at £16,813,008 (MEBITDA £2,571,000 x 5.5 = £14.15m, plus net cash £2,663,008); the Warranty False Value is what hypothetical parties knowing of the breaches would have agreed at 29 October 2021 (Equitable or Market Value basis), with dispute over how far post-SPA events and the pleaded case constrain the assessment."
+        },
+        {
+          "id": "I8.E2",
+          "text": "Warranty False Value MEBITDA (and any one-off net cash adjustment): whether and by how much the maintainable EBITDA of £2,571,000 would have been reduced - by the Over-Claimed Sum £1,247,680 (pleaded), by recurring retention/GCSE impacts (Mr Hartley), by the Clawback £783,325 (Defendants' fallback), or not at all/increased (Mr Lowe)."
+        },
+        {
+          "id": "I8.E3",
+          "text": "Warranty False Value multiplier: whether the 5.5x multiple would have been reduced to reflect perceived risk to funding, further audit exposure and the quality of the business (pleaded 3x; Mr Lowe's floor 5.0x), and whether any reduction double-counts the MEBITDA adjustment."
+        },
+        {
+          "id": "I8.E4",
+          "text": "Amount of loss and former Issue 9: whether the warranty damages (claimed at £10,180,040) exceed the £783,325 recoverable under the Funding Indemnity, or whether there is no loss."
+        }
+      ],
+      "reliefSought": "Claimant: damages of £10,180,040, alternatively such sum as the court assesses. Defendants: no loss beyond the £783,325 paid under the Funding Indemnity.",
+      "amount": {
+        "amount": 10180040.0,
+        "currency": "GBP"
+      },
+      "dependsOn": [
+        "I6"
+      ],
+      "dispositive": false
+    },
+    {
+      "id": "I10",
+      "title": "Is the claim capped at the £6,862,240 estimate given in the notification?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I10.E1",
+          "text": "Whether the 'bona fide estimate of any alleged loss' required by Sch 5 para 1.2 caps the recoverable warranty damages at the notified £6,862,240."
+        },
+        {
+          "id": "I10.E2",
+          "text": "Whether the later claim of £10,180,040 (using a 3.3 rather than 5.5 EBITDA multiplier) falls outside what was notified, given that the Claimant could have estimated loss as at Completion when it gave Notice 2."
+        }
+      ],
+      "reliefSought": "Defendants: any recovery is capped at the notified estimate of £6,862,240.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I11",
+      "title": "Limitation cap: which Schedule 5 cap applies, and what is each Vendor's maximum liability?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I11.E1",
+          "text": "Which cap governs each Vendor's maximum liability: paragraph 2.1 of Schedule 5 (Warranty Claims, capped at consideration actually received) or paragraph 2.2 (Funding Indemnity, capped at 50% of consideration actually received). This turns on whether the recoverable claim is a warranty claim or in substance an indemnity claim."
+        },
+        {
+          "id": "I11.E2",
+          "text": "The consideration actually received by each Vendor (Schedule 1: Mr Pritchard £15,972,357.60; Ms Doran £840,650.40), and the resulting individual maxima under joint and several liability 'subject to the terms of the SPA' (clause 11.7)."
+        }
+      ],
+      "reliefSought": "Defendants: each Vendor's liability is capped by reference to the consideration that Vendor received, at the lower indemnity-claim level if applicable.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I12",
+      "title": "Mitigation: did the Claimant fail to mitigate its loss?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I12.E1",
+          "text": "Whether HEG and the Company took all reasonable steps (Schedule 5 paragraph 11) in negotiating the Clawback with the Funding Agency, including the reduction from about £2.9m to £1.2m and to £783,325 after the Unfunded Learner Value offset, against the risk of earlier years being reopened."
+        },
+        {
+          "id": "I12.E2",
+          "text": "Whether HEG's response to the 2022 Audit was directed at 'building a warranty claim' rather than minimising loss, leading to inflated claimed losses."
+        },
+        {
+          "id": "I12.E3",
+          "text": "Whether the AY21/22 in-year remedial steps (re-enrolment on next aims, moving Condition of Funding learners to full-time funding) were reasonable, and what caused the unspent AY21/22 funding."
+        }
+      ],
+      "reliefSought": "Defendants: damages should be reduced for failure to mitigate.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I13",
+      "title": "Counterclaim: are the Defendants entitled to repayment of the £783,325 paid under the Funding Indemnity?",
+      "kind": "counterclaim",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I13.E1",
+          "text": "Whether the Indemnity Claim was deemed withdrawn under para 1.4.1 (the premise of the counterclaim; depends on I1)."
+        },
+        {
+          "id": "I13.E2",
+          "text": "If so, whether the £783,325 paid on 14 October 2022 under the Funding Indemnity is recoverable for failure of basis or consideration (unjust enrichment), given that the SPA itself provided for that payment."
+        },
+        {
+          "id": "I13.E3",
+          "text": "The effect of the correspondence (acceptance that the claim was 'properly made', payment 'in good faith', and the Claimant's acceptance of the money only on account) on the Defendants' right to reclaim."
+        }
+      ],
+      "reliefSought": "Defendants: repayment of £783,325 with interest, on the footing that the indemnity claim is deemed withdrawn.",
+      "amount": {
+        "amount": 783325.0,
+        "currency": "GBP"
+      },
+      "dependsOn": [
+        "I1"
+      ],
+      "dispositive": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "date": "2021-10-29",
+      "text": "By the SPA dated 29 October 2021 HEG bought the entire share capital of the Company from Mr Pritchard and Ms Doran for an Initial Consideration of £16,813,008; no Earn-Out Consideration became payable.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1",
+        "I11.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶3",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "date": "2021-06-22",
+      "text": "The Initial Consideration comprised £14.15m enterprise value (EBITDA of £2.571m x 5.5) plus £2.663m net cash; the £2.571m was a 9+3 EBITDA (actuals to 30 April 2021 plus forecast to 31 July 2021) adjusted down from £2.646m, set out in Heads of Agreement of 22 June 2021.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶7",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "date": null,
+      "text": "Mr Pritchard founded the Company and was its CEO at the SPA; Ms Doran, his partner, was a director but not actively involved in the business.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "date": "2021-07-12",
+      "text": "HEG carried out due diligence and had access to the Data Room from 12 July 2021.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E1",
+        "I7.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶16",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "date": "2021-07-23",
+      "text": "Funding Agency funding was about 50% of the Company's FY21 income; the AY20/21 contract (signed 23 July 2021) was worth £5,124,268. The Defendants' expert says 38% of profits derived from the Agency-funded English centres.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶30",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "date": null,
+      "text": "Under the Funding Regulations the Retention Factor and any Condition of Funding penalty above the 5% tolerance affect the provider's funding two academic years later.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1",
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶23",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶26",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶27",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "date": "2022-06-20",
+      "text": "Following an assurance audit notified by letter of 31 January 2022 and carried out in February 2022, the Assurance Firm's report dated 20 June 2022 found AY20/21 funding errors of £1,247,680: a planned-hours error of £758,367 and a Condition of Funding error of £489,097 (sample error rate 18.15%).",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1",
+        "I4.E1",
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶7",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "date": "2022-06-13",
+      "text": "Mr Pritchard, for the Company, signed a letter of representation to the Funding Agency dated 13 June 2022 acknowledging and accepting the errors totalling £1,247,680.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1",
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "date": null,
+      "text": "The Company stopped delivering GCSE maths and English from AY19/20 (decision about March 2019) and provided none in AY20/21 or at the date of the SPA; a GCSE system was put in place for AY23/24.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1",
+        "I8.E1",
+        "I12.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "date": null,
+      "text": "The Company's planned-hours and Condition of Funding practices were breaches of the Funding Regulations that pre-dated AY20/21 (Claimant); any breach was innocent and technical and the methodology had been disclosed to and accepted by the Agency's auditors in previous audits including 2018, and the 2022 process was a review not a full audit (Defendants).",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1",
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶14",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶15",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶16",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶14",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "date": "2022-12-31",
+      "text": "Over-performance in AY20/21 worth £1.42m (cap £1m) allowed approximately £0.42m Unfunded Learner Value to be deducted, reducing the repayment to £783,325, which was repaid by offsets against funding from August to December 2022.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1",
+        "I13.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶20",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "date": "2022-10-14",
+      "text": "On 14 October 2022 the Defendants paid HEG £783,325 under the Funding Indemnity; the sum is held in escrow and the Defendants counterclaim its return on the basis that the claims are deemed withdrawn. HEG says the payment shows the Defendants then accepted that the indemnity claim had been properly notified.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I13.E1",
+        "I3.E1",
+        "I1.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶20",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶21",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶17",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "date": null,
+      "text": "Correcting the practices reduced the Company's funding beyond the Clawback: lower AY21/22 funding after R14 adjustments, a negative Condition of Funding adjustment of £392,962 for AY23/24, a falling Retention Factor from enrolling learners on Diplomas, GCSE provision costing £390,000, and a contract value down from £5,124,268 (AY20/21) to £4,333,519 (AY23/24).",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1",
+        "I12.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶5",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "date": null,
+      "text": "The principal driver of the post-SPA fall in learner starts (22%) and revenue (9%) was the cessation of the ERG/Outsourcer referral-data arrangement (about one-third of learners), not the funding over-claims.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶12",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶13",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "date": "2021-10-29",
+      "text": "The Disclosure Letter gave specific disclosure of the ERG issue against a warranty on changes since the accounts, stating learner numbers were expected to realign to target by end of December 2021; HEG understood before the SPA that any switch-off would be a pause rather than a stop.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E1",
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "date": "2022-10-17",
+      "text": "HEG's Earn-Out letter of 17 October 2022 attributed FY22 EBITDA of £1,238,373 (below the £2,571,000 target) to learner volumes behind budget, partly due to the cessation of the ERG data-sharing agreement, and a predominantly fixed cost base.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶10",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "date": "2022-10-31",
+      "text": "The Company's October 2022 management accounts recorded that part of the income lost from missed starts was recovered because more learners than forecast moved on to the Diploma, giving higher average funding per learner.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1",
+        "I12.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "date": "2023-02-01",
+      "text": "HEG's February 2023 Post Acquisition Review recorded FY22/23 adjusted EBITDA of £2.1m against £2.9m LTM at acquisition, a staff reorganisation cutting staff costs by c.£72k per month, corrective action confirmed by a Review Firm funding audit, and that the acquisition rationale 'remains intact'.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1",
+        "I12.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶13",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "date": "2023-01-31",
+      "text": "HEG's January 2023 budget forecast FY24 revenue of £13.2m (from £12.1m) but EBITDA falling from £2.6m to £2.3m, a £2m fall in contract value for AY23/24 attributed to the Clawback and AY20/21 under-performance, £0.3m for GCSE tutors and £0.4m for a sales team.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1",
+        "I12.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶15",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "date": "2021-10-29",
+      "text": "The SPA was signed and completed on 29 October 2021. The Initial Consideration was £16,813,008 (£15,972,357.60 to Mr Pritchard for 95 shares; £840,650.40 to Ms Doran for 5 shares). £14,150,000 of it was based on MEBITDA of £2.571m x 5.5.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I10.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-10",
+          "anchor": "DOC-10 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-10",
+          "anchor": "DOC-10 ¶3",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "date": "2021-10-29",
+      "text": "Clause 7.1 of the SPA (the Funding Indemnity at 7.1.2) is expressed to be 'Without prejudice to any other rights or remedies available to the Purchaser'. Sch 5 para 4 bars recovering more than once where the same matter gives rise to 'a claim both under the Warranties, an Indemnity Claim and/or the Tax Covenant'.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶8",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "date": "2021-10-29",
+      "text": "Sch 5 para 2.2 caps each Vendor's liability under the Funding Indemnity at 50% of the consideration actually received by that Vendor.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶4",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "date": "2021-10-12",
+      "text": "The Claimant's solicitors' email of 12 October 2021 reinstated 'on demand' wording in the Funding Indemnity, stating that 'the purpose of an indemnity is to compensate for known risks'. The same email reinstated Warranty 5.2.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶2",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "date": null,
+      "text": "The Claimant's witnesses say the Funding Indemnity was a standard term reflecting a 'generic risk' of clawback, not a 'specific, known risk' or any particular concern about the Company's funding. The Defendants say this evidence confirms the Clawback was a known risk.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶6",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "date": "2022-04-08",
+      "text": "Notice 1 (8 April 2022) notified a Funding Indemnity claim and a warranty claim based on over-claiming of funding (planned hours and Maths/English condition of funding) of about £1.2m in AY20/21. It named warranties 3.6, 5.2.1, 5.2.2, 7.2.7, 7.4.2, 7.4.3 and 8.2 of Part B of Schedule 4 'amongst others', reserved the right to identify further warranties, and gave no estimate of quantum.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1",
+        "I2.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "date": "2022-06-14",
+      "text": "Notice 2 (14 June 2022), which the Defendants accept is read with Notice 1, estimated the warranty loss as '£1,247,680 x 5.5 (being the applicable EBITDA multiplier), totalling £6,862,240' and stated that the claim 'will therefore be' that sum.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I10.E1",
+        "I10.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶13",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "date": null,
+      "text": "Neither notice named Warranties B1.4, B2.1.2, B2.1.3, B2.2.2 or B2.5.2. They were first identified in the particulars of claim.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶16",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶4",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "date": "2022-06-16",
+      "text": "The Vendors' solicitors wrote on 16 June 2022 that, if the notices were meant to comply with the pre-action protocol, the Vendors were 'entitled to understand the specific warranties' relied on, but if not 'then the issue falls away.'",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶17",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "date": null,
+      "text": "The Defendants do not allege that the £6,862,240 estimate in Notice 2 was not a bona fide estimate.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I10.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶22",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶24",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "date": null,
+      "text": "The claim form claimed £6,862,240. The particulars of claim claim £10,180,040 for breach of warranty, computed with an EBITDA multiplier of 3.3 instead of the 5.5 used in Notice 2.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I10.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶20",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶27",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶18",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "date": "2022-12-08",
+      "text": "The Second Variation Agreement (8 December 2022) inserted Sch 5 para 1.4.1: claims notified before 1 December 2022 are deemed withdrawn unless legal proceedings are 'both issued and served' 'by 14 February 2023'. The First Variation Agreement (7 October 2022) had extended the period from six to eight months.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1",
+        "I1.E2",
+        "I1.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶3",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "date": "2023-02-14",
+      "text": "On Tuesday 14 February 2023 the claim form was issued and hand-delivered: at 13:25 to the reception of the Defendants' current solicitors, at 13:40 to the reception of their solicitors at the time of the SPA, and at 14:57 through the letterbox at the clause 13.4 notice address (the Defendants' shared home), one copy for each Defendant.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1",
+        "I1.E2",
+        "I1.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶20",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶21",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶22",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶23",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶24",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "date": "2023-02-15",
+      "text": "According to the Defendants' evidence, Mr Pritchard and Ms Doran were away on holiday until 15 February 2023 and did not receive actual notice of the proceedings until that day.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶25",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "date": "2023-02-16",
+      "text": "If CPR 6.14 governs, a claim form delivered on Tuesday 14 February 2023 is deemed served on the second business day after that step, Thursday 16 February 2023.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶26",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶18",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "date": "2022-10-14",
+      "text": "On 14 October 2022 the Vendors' solicitors accepted that 'the indemnity claim … has been properly made', and the Vendors paid £783,325 (the Clawback) to the Claimant under the Funding Indemnity. That sum is currently in escrow.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I13.E2",
+        "I13.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶5",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "date": "2022-10-27",
+      "text": "By letters of 27 October, 22 November and 25 November 2022 the Claimant refused to settle the indemnity claim in isolation. It accepted the £783,325 only as a payment on account of the entire claim, or else would return it, and objected to the payment being used to block its warranty claim.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I13.E3",
+        "I3.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶7",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "date": "2023-02-09",
+      "text": "The Defendants' solicitors' letter of 9 February 2023 stated that a clawback 'should not lead to a breach of warranty claim' but to a Funding Indemnity claim 'which our clients have agreed to satisfy in full'.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1",
+        "I13.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶13",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "date": null,
+      "text": "Paragraph 61 of the counterclaim pleads that the £783,325 was paid in discharge of the Indemnity Claim and that, the claim being deemed withdrawn, there has been a failure of basis or a total failure of consideration entitling the Defendants to reclaim the sum for unjust enrichment.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I13.E1",
+        "I13.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶21",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶22",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "date": "2021-10-29",
+      "text": "The Disclosure Letter generally disclosed all matters contained in the Data Room documents (indexed in a 46-page Annex 1) but made no specific disclosure against Warranty B5.2.2 or about the Company's planned-hours or Condition of Funding practices.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶19",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "date": null,
+      "text": "The Company's Planned Hours Template and its Study Programme Document were not in the Data Room. The Template was available to the Assurance Firm for the 2022 Audit.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E2",
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "date": null,
+      "text": "The underlying ILRs for the Company's learners were available to HEG in the Data Room.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E2",
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶4",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶12",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "date": null,
+      "text": "The PDSAT report in the Data Room showed many learners on 538 planned hours (band 4b) and some learners on full-time hours whose recorded core aim was a two-month Award. It gave one total per learner, not hours per learning aim, and no GCSE grades on entry.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E2",
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶19",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶14",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "date": "2021-07-22",
+      "text": "HEG decided in due diligence not to audit the Company's English funding, relying on the 2018 Funding Agency audit's 'zero error rate' and on contractual protection in the SPA, while it commissioned an external audit of the regional funding.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E2",
+        "I4.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-21",
+          "anchor": "DOC-21 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-21",
+          "anchor": "DOC-21 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "date": null,
+      "text": "During due diligence Mr Kerr explained to Mr Ashby the Company's approach to planned hours, nesting and the Condition of Funding (as later set out in the SPD).",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-23",
+          "anchor": "DOC-23 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶20",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶31",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶19",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "date": null,
+      "text": "Mr Ashby's witness statement said he did 'a sort of mini-audit' on file samples, but in oral evidence he said he did no sampling of learners' files and that the Data Room held no learner-specific paperwork.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶13",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "date": null,
+      "text": "The SPD, which stated that the Company would 'recalculate the planned hours, and forgo a banding of funding' for learners who could not reach GCSE grade C/4, and which described its roll-on/roll-off nested programme, was shared with the Funding Agency before the 2018 audit, and the Agency accepted that methodology.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E2",
+        "I7.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶23",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶24",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "date": "2018-03-01",
+      "text": "The Funding Agency's 2018 audit tested all funded students at R06 and found 9 ILR inaccuracies (medium risk), two planned-hours apportionment errors and a Condition of Funding note about stepping-stone qualifications, with no funding at risk.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-22",
+          "anchor": "DOC-22 ¶16",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "date": null,
+      "text": "Before signing the SPA Mr Pritchard asked Mr Kerr to reflect on funding compliance, and Mr Kerr confirmed the next day that nothing had changed since the 2018 audit and that he had no concerns about the funding warranties.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶24",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶36",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F49",
+      "date": null,
+      "text": "Before the SPA Mr Pritchard knew that learners who were in fact on full-time programmes with a grade 3 in maths or English were being recorded and funded as part-time, so that the GCSE Condition of Funding requirement did not apply.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶20",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-28",
+          "anchor": "DOC-28 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-28",
+          "anchor": "DOC-28 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶15",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶23",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F50",
+      "date": null,
+      "text": "Mr Pritchard genuinely believed at the SPA date that the Company's practices complied with the Funding Rules. He did not know of paragraph 119 or of the 50% Condition of Funding penalty, and he relied on Mr Kerr.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1",
+        "I4.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶22",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶30",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-28",
+          "anchor": "DOC-28 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-28",
+          "anchor": "DOC-28 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶36",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶39",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F51",
+      "date": null,
+      "text": "After the Company stopped delivering GCSE maths and English (around AY19/20), the number of learners recorded at 538 planned hours rose sharply: 278 in AY19/20 and 348 in AY20/21 according to the Claimant's Part 18 response. Mr Pritchard's statements and Mr Kerr give earlier start dates.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1",
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-23",
+          "anchor": "DOC-23 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-28",
+          "anchor": "DOC-28 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶24",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F52",
+      "date": null,
+      "text": "Decisions on the Company's funding practices were taken jointly at monthly SLT meetings, with Mr Pritchard having the final say, rather than by Mr Kerr alone.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1",
+        "I4.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-28",
+          "anchor": "DOC-28 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-28",
+          "anchor": "DOC-28 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶31",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶27",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F53",
+      "date": null,
+      "text": "The Defendants admit that the Company had misinterpreted and misapplied the Funding Rules, as found in the 2022 Audit, and that its Funding Agency contracts required compliance and accurate learner data.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶24",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F54",
+      "date": "2021-07-31",
+      "text": "The Accounts to 31 July 2021 and the Management Accounts to 30 September 2021 made no provision for a liability to repay the Over-Claimed Sum, and so understated liabilities and overstated profit.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶29",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶31",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶32",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F55",
+      "date": "2022-06-13",
+      "text": "Pritchard signed a letter of representation on 13 June 2022 accepting the errors. The Clawback was finally agreed at £783,325 after the Funding Agency allowed the AY20/21 Unfunded Learner Value to be deducted for a closed year, and it was repaid by offsets from August to December 2022.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I12.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-23",
+          "anchor": "DOC-23 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F56",
+      "date": "2022-03-19",
+      "text": "HEG's handling of the 2022 Audit negotiations was directed at reducing the Company's liability: from a potential £2.9m to £1.2m, then the Unfunded Learner Value offset, with no further challenge because of the risk of earlier years being reopened. It was not directed at building a warranty claim.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I12.E1",
+        "I12.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-23",
+          "anchor": "DOC-23 ¶8",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶23",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-27",
+          "anchor": "DOC-27 ¶32",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶31",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F57",
+      "date": null,
+      "text": "The AY21/22 in-year adjustments were made late in the year and left about £1m of AY21/22 funding unspent because of timing rather than teaching capacity, and not because of staff redundancies.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I12.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶20",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-29",
+          "anchor": "DOC-29 ¶21",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-24",
+          "anchor": "DOC-24 ¶34",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F58",
+      "date": null,
+      "text": "During the 2022 Audit, Mr Pritchard never suggested that HEG had been told of the planned-hours or Condition of Funding issues before the SPA.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-25",
+          "anchor": "DOC-25 ¶21",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-26",
+          "anchor": "DOC-26 ¶33",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F59",
+      "date": "2021-10-29",
+      "text": "The Initial Consideration under the SPA was £16,813,008: an enterprise value of £14,150,000 (FY21 9+3 MEBITDA £2,571,000 x 5.5) plus net cash of £2,663,008. No Earn-Out Consideration became payable. The parties and both experts agree this is the Warranty True Value.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-33",
+          "anchor": "DOC-33 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-33",
+          "anchor": "DOC-33 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F60",
+      "date": "2021-06-09",
+      "text": "HEG's indicative offer of 2 June 2021 valued the Company at 5.0x FY21 MEBITDA of £2.571m. The Vendors' counter-offer of 9 June 2021 required a minimum of 5.5x (£14.15m), and HEG accepted the 5.5x counter-proposal quickly.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-32",
+          "anchor": "DOC-32 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-33",
+          "anchor": "DOC-33 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-33",
+          "anchor": "DOC-33 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶17",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F61",
+      "date": "2021-05-27",
+      "text": "The Vendors' financial analysis showed Funding Agency funding of £5,937,242 within FY21 revenue of £12,227,284. The counter-offer described the deliverability of forecast FY22 MEBITDA of £2.804m as 'extremely high' because the Funding Agency contract was already in place. Mrs Ferris said the Funding Agency-funded business was at least as important to HEG as the regional funding.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-33",
+          "anchor": "DOC-33 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-33",
+          "anchor": "DOC-33 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶5",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F62",
+      "date": "2022-06-20",
+      "text": "The Over-Claimed Sum of £1,247,680 (Planned Hours £758,367 + Condition of Funding £489,097) relates to AY20/21, which coincides with FY21, the period of the 9+3 EBITDA. After deduction of about £0.42m Unfunded Learner Value, negotiated by HEG with the Funding Agency, the Clawback repaid was £783,325.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E2",
+        "I8.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-33",
+          "anchor": "DOC-33 ¶7",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F63",
+      "date": null,
+      "text": "The Particulars of Claim plead a Warranty False Value MEBITDA of £1,323,320 (£2,571,000 less the Over-Claimed Sum) and a multiplier of 3, giving a Warranty False Value of £3,969,960 and damages of £10,180,040. They were not amended to track the expert evidence, and Notices 1 and 2 did not suggest any adjustment to the multiplier.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1",
+        "I8.E2",
+        "I8.E3",
+        "I8.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-31",
+          "anchor": "DOC-31 ¶16",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-31",
+          "anchor": "DOC-31 ¶21",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F64",
+      "date": "2025-02-07",
+      "text": "Both experts agree that putting the 348 learners affected by the Condition of Funding Over-Claim on band 5 funding would have produced additional funding of £297,608. They disagree on the cost of providing the GCSEs needed to secure it.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶6",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F65",
+      "date": "2025-02-07",
+      "text": "Mr Hartley's Warranty False Value MEBITDA is £1,568,419 (report) or £1,726,820 (joint statement). It uses as proxies the actual AY21/22 Retention Factor of 0.81451 and annualised 2024 GCSE costs of £409,816, and reduces net cash by one-off adjustments to £1,415,544. His range of damages is £5,899,955 to £10,217,005.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E2",
+        "I8.E3",
+        "I8.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶25",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶11",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶6",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F66",
+      "date": "2025-02-07",
+      "text": "Mr Lowe's Warranty False Value MEBITDA is £2,664,608, higher than the £2,571,000 used in the price, so his primary view is no loss. In the alternative, a multiple of 5.0 gives a Warranty False Value enterprise value of £12.855m-£14.150m and a claim of nil to £1.295m. He said 5.0x was the minimum acceptable multiple in a warranty-false scenario.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E2",
+        "I8.E3",
+        "I8.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶19",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶20",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶20",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F67",
+      "date": "2025-02-07",
+      "text": "Both experts agree that it may be appropriate to decrease the multiplier for uncertainty over future Funding Agency funding and the business generally, that no directly comparable company exists, and that the Company's strengths and synergies might support more than the 3-4x suggested by HEG's other acquisitions.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-38",
+          "anchor": "DOC-38 ¶12",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F68",
+      "date": null,
+      "text": "HEG paid 3x EBITDA (£0.5m) for Birchwood (August 2020) and 3.9x EBITDA (£1.6m) for Meadowbank (August 2022). Mr Hartley accepted that these lower multiples reflected the targets' lack of infrastructure and limited buyer pool. Mr Lowe said HEG had greater bargaining power in those deals.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶19",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶20",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶8",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F69",
+      "date": null,
+      "text": "Mrs Ferris accepted that the clean 2018 audit, and the belief that there were no funding issues, were not material to HEG agreeing 5.5x. She maintained that the funding issues, once discovered, affected both the EBITDA and the multiple, and said 'we bought a quality education business for an overstated EBITDA'.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶6",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶12",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F70",
+      "date": null,
+      "text": "At the SPA date the Funding Agency could audit up to six prior years and could terminate after two consecutive qualified audits, while the Funding Indemnity covered three years and was capped. Mrs Ferris described the funding risk as 'a £30 million risk' and sought to confine the Company's exposure to the 2022 Audit. The Defendants say any earlier-year risk was unpleaded, unexplored and contained by the Clawback agreement.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶16",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-31",
+          "anchor": "DOC-31 ¶20",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶25",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F71",
+      "date": "2022-07-31",
+      "text": "In AY21/22 the Company under-delivered by £1.034m on £6.3m of funding. The Defendants attribute about £622,000 of this to the ERG/Outsourcer issue (149 fewer learners at £4,175 each) and say the balance was mitigated to about £400,000. The Claimant relies on lower AY21/22 funding and a £392,962 negative Condition of Funding adjustment for AY23/24.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-31",
+          "anchor": "DOC-31 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-31",
+          "anchor": "DOC-31 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶19",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-34",
+          "anchor": "DOC-34 ¶16",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F72",
+      "date": null,
+      "text": "The estimates of the cost of reinstating GCSEs differ widely: Mr Pritchard says £50,000 extra cost for £293,000 extra revenue, and Ms Moss says no additional cost; Mr Lowe uses an FY18 cost of £629 per student (profit £103,000 p.a.); Mr Hartley uses £409,816 p.a. from 2024 actual costs and notes 30 GCSE teaching vacancies in October 2024.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-35",
+          "anchor": "DOC-35 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-35",
+          "anchor": "DOC-35 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶11",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-36",
+          "anchor": "DOC-36 ¶12",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-35",
+          "anchor": "DOC-35 ¶11",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F73",
+      "date": "2023-01-31",
+      "text": "The accounts of HEG's parent recognised goodwill of £15.153m on the acquisition with no material impairment beyond amortisation, and the accounts for the year to 31 January 2023 note an outstanding warranty claim as a contingent asset.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-37",
+          "anchor": "DOC-37 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶26",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F74",
+      "date": "2021-10-29",
+      "text": "Under Schedule 1 to the SPA, Mr Pritchard sold 95 shares and received £15,972,357.60, and Ms Doran sold 5 shares and received £840,650.40. The Claimant does not contend for any different split.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I11.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-39",
+          "anchor": "DOC-39 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-39",
+          "anchor": "DOC-39 ¶10",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F75",
+      "date": "2021-10-29",
+      "text": "Clause 11.7 makes the warranties and indemnity joint and several 'subject to the terms of the SPA'. Paragraph 2 of Schedule 5 caps each Vendor's liability for Warranty Claims by reference to the consideration actually received (para 2.1) and under the Funding Indemnity at 50% of that consideration (para 2.2).",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I11.E1",
+        "I11.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-39",
+          "anchor": "DOC-39 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-39",
+          "anchor": "DOC-39 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-30",
+          "anchor": "DOC-30 ¶27",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F76",
+      "date": null,
+      "text": "The Defendants have paid HEG £783,325 under the Funding Indemnity (the amount of the Clawback).",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E4",
+        "I11.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-39",
+          "anchor": "DOC-39 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-31",
+          "anchor": "DOC-31 ¶4",
+          "relation": "supports"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-01",
+      "title": "Agreed background: the parties and the transaction",
+      "file": "record/DOC-01.md",
+      "kind": "other",
+      "date": "2021-10-29",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Neutral agreed background: SPA price build-up (EBITDA 2.571m x 5.5 + cash), parties, Data Room access, Over-Claimed Sum, Clawback, indemnity payment; cuts neither way."
+    },
+    {
+      "id": "DOC-02",
+      "title": "Claimant's Overview of How 16-19 Funding Works (the Funding Regime)",
+      "file": "record/DOC-02.md",
+      "kind": "report",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Uncontroversial explanation of formula, planned hours, retention factor (two-year lag) and GCSE condition of funding (5% tolerance, two-year lag); underpins the Claimant's case that effects extend beyond the Clawback."
+    },
+    {
+      "id": "DOC-03",
+      "title": "The Funding Agency's assurance audit of AY20/21, the alleged over-claims and the Clawback",
+      "file": "record/DOC-03.md",
+      "kind": "report",
+      "date": "2022-06-20",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Audit letter, verbatim audit-report findings (£758,367 + £489,097), Company's signed acceptance of errors, Clawback negotiation and repayment; supports breach (I6) but Defendants say innocent/technical and only a review."
+    },
+    {
+      "id": "DOC-04",
+      "title": "Claimant's summary of case on the consequences of the 2022 Audit",
+      "file": "record/DOC-04.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Claimant's case that the breaches cut future funding (CoF adjustment £392,962 for AY23/24, falling retention factor, contract value down) and required GCSE costs; favours Claimant on loss."
+    },
+    {
+      "id": "DOC-05",
+      "title": "Defendants' summary of case on the consequences of the 2022 Audit",
+      "file": "record/DOC-05.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Defendants' case that the fall in funding/EBITDA was driven by loss of the ERG/Outsourcer referral data, not the over-claims; indemnity is the only redress; favours Defendants on loss."
+    },
+    {
+      "id": "DOC-06",
+      "title": "Claimant's post-completion documents: Earn-Out letter, management accounts note, January 2023 budget and Post Acquisition Review",
+      "file": "record/DOC-06.md",
+      "kind": "report",
+      "date": "2023-02-01",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "HEG's own documents: Earn-Out letter blames learner volumes/ERG; PAR positive outlook and 'rationale intact' (help Defendants); budget expects contract value fall and GCSE investment due to clawback (help Claimant)."
+    },
+    {
+      "id": "DOC-07",
+      "title": "Agreed List of Issues",
+      "file": "record/DOC-07.md",
+      "kind": "other",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "The agreed issues I1-I13 (no I9; former Issue 9 folded into I8), anonymised."
+    },
+    {
+      "id": "DOC-10",
+      "title": "SPA extract (1): parties, consideration, the General Warranties relied upon, Vendors' knowledge, Disclosure and Purchaser's knowledge",
+      "file": "record/DOC-10.md",
+      "kind": "contract",
+      "date": "2021-10-29",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "none",
+      "note": "Verbatim text of the 11 warranties sued on, clause 6.8 knowledge, clause 6.3, clause 6.7.2, 'Disclosed' and Sch 5 para 12.1; neutral foundation for I4-I7, and clause 6.7.2 supports the Claimant on I3."
+    },
+    {
+      "id": "DOC-11",
+      "title": "SPA extract (2): Funding Indemnity, Schedule 5 limitations (notification, time limit, caps, double claims), interpretation and clause 13 notices",
+      "file": "record/DOC-11.md",
+      "kind": "contract",
+      "date": "2021-10-29",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "none",
+      "note": "Text of the provisions in issue on I1, I2, I3, I10 and I13. Clause 7.1 'without prejudice' and the para 4 double-claims wording favour the Claimant on I3; clause 13.3 'unless proved otherwise' and clause 1.2.7 are the Defendants' textual hooks on I1."
+    },
+    {
+      "id": "DOC-12",
+      "title": "Chronology: notification of claims, Funding Indemnity payment, issue and delivery of the claim form",
+      "file": "record/DOC-12.md",
+      "kind": "other",
+      "date": "2023-02-14",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Exact dates and times: claim form issued and hand-delivered on 14 Feb 2023 (13:25, 13:40, 14:57); Defendants absent until 15 Feb; CPR 6.14 deemed date 16 Feb. This is the core of I1."
+    },
+    {
+      "id": "DOC-13",
+      "title": "Notification letters: Notice 1 (8 Apr 2022), Notice 2 (14 Jun 2022) and Vendors' solicitors' reply (16 Jun 2022)",
+      "file": "record/DOC-13.md",
+      "kind": "letter",
+      "date": "2022-04-08",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "none",
+      "note": "Shows what was notified: the funding over-claim facts, seven numbered warranties (not B1.4, B2.1.2, B2.1.3, B2.2.2, B2.5.2) and a £6,862,240 estimate at 5.5x. Cuts both ways on I2 and I10; the 16 June reply is the basis of the Claimant's estoppel argument."
+    },
+    {
+      "id": "DOC-14",
+      "title": "Submissions on Issue 1: deemed withdrawal and the meaning of 'served' in Sch 5 para 1.4.1",
+      "file": "record/DOC-14.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Both sides' arguments: 'by' as exclusive of 14 Feb; actual attention under clause 13; CPR 6.14 deemed service vs CPR 7.5 step; fresh-notice fallback."
+    },
+    {
+      "id": "DOC-15",
+      "title": "Submissions on Issue 2 (notification; estoppel) and Issue 10 (cap at notified estimate £6,862,240)",
+      "file": "record/DOC-15.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Defendants: warranties must be identified by number, and quantum is capped at the notified estimate. Claimant: notices compliant on nature and facts, the estimate was bona fide, the Key Warranty was notified anyway; estoppel from the 16 June 2022 letter."
+    },
+    {
+      "id": "DOC-16",
+      "title": "Submissions on Issue 3 (Funding Indemnity v warranty claim) and Issue 13 (counterclaim for £783,325)",
+      "file": "record/DOC-16.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Defendants: known risk, 50% indemnity cap, para 4, implied term, complete compensation via the earn-out. Claimant: 'without prejudice' wording, clause 6.7.2, para 4 contemplates both claims, the indemnity is distinct. Counterclaim para 61 depends on I1; the Claimant argues the contract bars restitution."
+    },
+    {
+      "id": "DOC-17",
+      "title": "Correspondence on the Funding Indemnity payment and the warranty claim (14 Oct 2022 to 9 Feb 2023)",
+      "file": "record/DOC-17.md",
+      "kind": "letter",
+      "date": "2022-10-14",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "The Vendors accepted the indemnity claim as properly made and paid £783,325. The Claimant took it only on account of the whole claim. The Defendants' 9 Feb 2023 letter foreshadows I3. Relevant to I13 and I3."
+    },
+    {
+      "id": "DOC-18",
+      "title": "Evidence on the background to the Funding Indemnity: 12 Oct 2021 email; evidence of Mr Deane, Mrs Ferris and Mr Pritchard",
+      "file": "record/DOC-18.md",
+      "kind": "statement",
+      "date": "2021-10-12",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "low",
+      "note": "The 'known risks' line in the email helps the Defendants on I3. The Claimant's witnesses say the indemnity was a standard 'generic risk' term. Mr Pritchard's (P2) statement on the late-added funding warranty is included here."
+    },
+    {
+      "id": "DOC-19",
+      "title": "Variation Agreements to Sch 5 para 1.4 (7 Oct 2022 and 8 Dec 2022)",
+      "file": "record/DOC-19.md",
+      "kind": "contract",
+      "date": "2022-12-08",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "none",
+      "note": "Inserts para 1.4.1: claims notified before 1 Dec 2022 are deemed withdrawn unless proceedings are 'both issued and served' by 14 Feb 2023. This is the operative time bar for I1."
+    },
+    {
+      "id": "DOC-20",
+      "title": "Disclosure Letter, Disclosure Documents and the Data Room funding data",
+      "file": "record/DOC-20.md",
+      "kind": "letter",
+      "date": "2021-10-29",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "General disclosure of the whole Data Room but no specific disclosure against B5.2.2; describes what the PDSAT data did and did not show (Planned Hours Template, SPD absent). Cuts both ways on I5/I7."
+    },
+    {
+      "id": "DOC-21",
+      "title": "The Claimant's internal due diligence records (July 2021)",
+      "file": "record/DOC-21.md",
+      "kind": "email",
+      "date": "2021-07-22",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "HEG decided not to audit English funding in reliance on the 2018 audit and SPA protection; regional funding audited externally. Supports Defendants' 'light-touch' point but also shows no knowledge of breach."
+    },
+    {
+      "id": "DOC-22",
+      "title": "The Company's Study Programme Document (2017/18 and 2020 versions) and the Funding Agency's 2018 audit report",
+      "file": "record/DOC-22.md",
+      "kind": "report",
+      "date": "2022-02-02",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "The SPD's wording on nesting and 'forgo a banding of funding', and the 2018 audit findings; central to I4 (prior audit acceptance) and I7 (what Kerr might have told Ashby)."
+    },
+    {
+      "id": "DOC-23",
+      "title": "Post-completion correspondence and related documents (February 2022 to September 2023)",
+      "file": "record/DOC-23.md",
+      "kind": "email",
+      "date": "2022-03-19",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Kerr/Ashby audit emails, the Deane/Ferris 'dead duck'/'building a case for a claim' emails, the Risk Spreadsheet and the Part 18 numbers of 538-hour learners. Relied on by Defendants for I7 and I12."
+    },
+    {
+      "id": "DOC-24",
+      "title": "Defendants' submissions on Issues 5, 7, 6, 4 and 12",
+      "file": "record/DOC-24.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "The Vendors' case: 'and' should read 'or'; Ashby knew via PDSAT/Kerr; B5.2.2 wholly knowledge-based; no awareness (reliance on Kerr and the 2018 audit); HEG was 'building a warranty claim'."
+    },
+    {
+      "id": "DOC-25",
+      "title": "Claimant's submissions on Issues 5, 7, 6, 4 and 12",
+      "file": "record/DOC-25.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "HEG's case: 'and' means both; PDSAT alone could not reveal breach without Planned Hours Template/ILRs; B5.2.2(a) absolute; Pritchard's unawareness evidence false; all reasonable mitigation steps taken."
+    },
+    {
+      "id": "DOC-26",
+      "title": "Witness evidence on disclosure and the Purchaser's knowledge (Ashby, Ferris, Deane, Kerr; Pritchard)",
+      "file": "record/DOC-26.md",
+      "kind": "statement",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Ashby's cross-examination on PDSAT learners (H31, X62, KB) and on the alleged due diligence conversation with Kerr; both deny it. Mostly favours HEG on I7, with Ashby's 'mini-audit' inconsistency and SPD concession for the Defendants."
+    },
+    {
+      "id": "DOC-27",
+      "title": "Evidence of Mr Owen Pritchard and Ms Carys Doran on the Vendors' knowledge",
+      "file": "record/DOC-27.md",
+      "kind": "statement",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Pritchard's reliance on Kerr and the 2018 audit, but admissions that full-time grade-3 learners were 'treated as part-time students'; key evidence on I4 both ways."
+    },
+    {
+      "id": "DOC-28",
+      "title": "Evidence of Mr Thomas Kerr and Mrs Joan Ferris on the Company's funding practices and the Vendors' knowledge",
+      "file": "record/DOC-28.md",
+      "kind": "statement",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "low",
+      "note": "Kerr: decisions on funding practice 'made together', Pritchard had the final say, but Kerr believed the practices compliant. Ferris's view is inference, not direct knowledge (admissibility/weight risk)."
+    },
+    {
+      "id": "DOC-29",
+      "title": "Mitigation (Issue 12): the Clawback negotiations and in-year remedial steps, with witness evidence",
+      "file": "record/DOC-29.md",
+      "kind": "statement",
+      "date": "2022-06-13",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Reduction of the potential clawback from about £2.9m to £1.2m and then £783,325, the risk of earlier years being reopened, and the AY21/22 remedial steps; set against the Defendants' 'building a warranty claim' emails."
+    },
+    {
+      "id": "DOC-30",
+      "title": "Issue 8 (loss and quantum): agreed valuation framework and the Claimant's case on loss",
+      "file": "record/DOC-30.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Agreed WTV/WFV principles; Claimant's pleaded MEBITDA cut (Over-Claimed Sum) and multiple of 3 giving £10,180,040; uncertainty submissions; cuts for Claimant."
+    },
+    {
+      "id": "DOC-31",
+      "title": "Issue 8 (loss and quantum): the Defendants' case on loss and on the indemnity-value point",
+      "file": "record/DOC-31.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "No-loss case, Clawback fallback, double-counting objection to multiplier, pleading/hindsight objections, Referral Partner analysis; cuts for Defendants."
+    },
+    {
+      "id": "DOC-32",
+      "title": "Claimant's indicative offer email of 2 June 2021 (5.0x FY21 MEBITDA)",
+      "file": "record/DOC-32.md",
+      "kind": "email",
+      "date": "2021-06-02",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "HEG first offered 5.0x on £2.571m and then accepted 5.5x quickly; shows how the multiple was negotiated."
+    },
+    {
+      "id": "DOC-33",
+      "title": "Deal pricing documents: financial analysis (27 May 2021), Vendors' counter-offer (9 June 2021), Heads of Agreement (22 June 2021) and SPA price mechanics",
+      "file": "record/DOC-33.md",
+      "kind": "other",
+      "date": "2021-06-09",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Price = 5.5 x FY21 9+3 MEBITDA £2.571m (£14.15m) + net cash £2,663,008; funding agency income £5.94m of £12.23m revenue; counter-offer stressed secure funding contract. Neutral, anchors WTV."
+    },
+    {
+      "id": "DOC-34",
+      "title": "Factual evidence on quantum for the Claimant: Mrs Joan Ferris, Mr Paul Deane and Mr Thomas Kerr",
+      "file": "record/DOC-34.md",
+      "kind": "statement",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Comparable deals at 3x/3.9x, 'overstated EBITDA', £30m risk; but admissions that the clean audit was not material to 5.5x and the Company remained a good business; mixed."
+    },
+    {
+      "id": "DOC-35",
+      "title": "Factual evidence on quantum for the Defendants: Mr Owen Pritchard and Ms Rachel Moss",
+      "file": "record/DOC-35.md",
+      "kind": "statement",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 2,
+      "admissibilityRisk": "none",
+      "note": "GCSEs could be reinstated cheaply (£50k for £293k revenue); redundancies hit retention; cuts for Defendants but contested by Claimant."
+    },
+    {
+      "id": "DOC-36",
+      "title": "Expert valuation evidence for the Claimant: Mr Simon Hartley FCA",
+      "file": "record/DOC-36.md",
+      "kind": "report",
+      "date": "2025-02-07",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "low",
+      "note": "WFV MEBITDA £1,568,419/£1,726,820, net cash cut to £1,415,544, damages range £5.9m-£10.2m; relies on post-SPA proxies (hindsight objection); cuts for Claimant."
+    },
+    {
+      "id": "DOC-37",
+      "title": "Expert valuation evidence for the Defendants: Mr David Lowe FCA",
+      "file": "record/DOC-37.md",
+      "kind": "report",
+      "date": "2025-02-07",
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "low",
+      "note": "WFV MEBITDA £2,664,608 (no loss); alternative floor multiple 5.0x giving nil-£1.295m; parent accounts show no impairment; cuts for Defendants."
+    },
+    {
+      "id": "DOC-38",
+      "title": "Valuation experts' joint statement (7 February 2025): agreed and disagreed points",
+      "file": "record/DOC-38.md",
+      "kind": "report",
+      "date": "2025-02-07",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Joint statement of both experts: WTV £16,813,008 agreed; GCSE funding £297,608 agreed; multiplier may be reduced for funding uncertainty; no direct comparables; strengths could justify more than 3-4x. Neutral."
+    },
+    {
+      "id": "DOC-39",
+      "title": "Issue 11 (limitation cap by consideration received): SPA provisions, consideration received by each Vendor, and the parties' positions",
+      "file": "record/DOC-39.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Pritchard received £15,972,357.60, Doran £840,650.40; para 2.1 vs 2.2 Schedule 5 caps; the 50% cap matters only if the claim is in substance an indemnity claim."
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "W1",
+      "name": "Mr Owen Pritchard",
+      "party": "P2",
+      "kind": "fact",
+      "role": "First Defendant; founder and CEO of the Company at the SPA; signed the 13 June 2022 letter of representation",
+      "knowsAbout": [
+        "F01",
+        "F03",
+        "F08",
+        "F20",
+        "F33",
+        "F46",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F55",
+        "F56",
+        "F58",
+        "F72",
+        "F74"
+      ],
+      "statementDocId": "DOC-27",
+      "credibilityRisks": [
+        "The Claimant points out that he signed a letter of representation accepting the errors of £1,247,680 while maintaining the 2022 process was only a review, not a full audit",
+        "Claimant says his claim to have been oblivious, as CEO, to hugely significant funding decisions is a startling assertion which beggars belief, and that his evidence on Issue 4 is deliberately false",
+        "Claimant relies on Mr Kerr's evidence that decisions were made together and that Mr Pritchard had the final say",
+        "Claimant points to his statements of truth asserting that HEG knew of matters indicating breach (Issue 7), while he denies awareness of the same matters (Issue 4)",
+        "Claimant notes the Defendants' opening called Mr Kerr's evidence helpful to them, and that Mr Pritchard then contradicted it",
+        "Claimant relies on his never suggesting during the 2022 Audit that HEG had prior knowledge"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "Mrs Joan Ferris",
+      "party": "P1",
+      "kind": "fact",
+      "role": "HEG's CEO; named individual under para 12.2; involved in the Funding Agency negotiations",
+      "knowsAbout": [
+        "F23",
+        "F24",
+        "F61",
+        "F69",
+        "F70"
+      ],
+      "statementDocId": "DOC-18",
+      "credibilityRisks": [
+        "Defendants rely on her 19 March 2022 email ('can we bring claim on Owen?') as showing HEG was building a warranty claim",
+        "Defendants put to her that she advised Mr Pritchard not to challenge the Funding Agency's decision",
+        "Her evidence on what Mr Pritchard and Mr Kerr 'must have known' is inference, as she had no direct knowledge of the pre-SPA period",
+        "She accepted that with hindsight she wondered whether due diligence should have picked up the breaches"
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "Mr Neil Ashby",
+      "party": "P1",
+      "kind": "fact",
+      "role": "HEG's Director of Management Information Services and Funding; named individual under Schedule 5 para 12.2; led due diligence on English funding and the 2022 Audit negotiations",
+      "knowsAbout": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F58"
+      ],
+      "statementDocId": "DOC-26",
+      "credibilityRisks": [
+        "Defendants point to the inconsistency between his witness statement (a 'mini-audit' of file samples) and his oral evidence that he did no sampling",
+        "Defendants allege his silence before the SPA reflected a subjective view that the matters were minor or curable after completion, not ignorance",
+        "Defendants put to him that KB's 538 hours was an obvious pointer to anyone doing due diligence, and that his lack of concern in the 2 February 2022 emails shows he already knew the approach",
+        "Defendants rely on Mr Deane's evidence that an audit of English funding would have been expected of him"
+      ]
+    },
+    {
+      "id": "W4",
+      "name": "Ms Rachel Moss",
+      "party": "P2",
+      "kind": "fact",
+      "role": "The Company's former Head of Skills (maths and English)",
+      "knowsAbout": [
+        "F72"
+      ],
+      "statementDocId": "DOC-35",
+      "credibilityRisks": []
+    },
+    {
+      "id": "W5",
+      "name": "Mr David Lowe",
+      "party": "P2",
+      "kind": "expert",
+      "role": "Chartered accountant (FCA), head of disputes, investigations and valuations at an advisory firm; Defendants' valuation expert (Market Value basis)",
+      "knowsAbout": [
+        "F65",
+        "F66",
+        "F68",
+        "F70",
+        "F72",
+        "F73"
+      ],
+      "statementDocId": "DOC-37",
+      "credibilityRisks": [
+        "Claimant says his instructions directed him to post-SPA performance and mitigation, so his no-loss conclusion rests on hindsight rather than the position at 29 October 2021.",
+        "Claimant says his no-loss and higher-MEBITDA conclusions defy common sense given a significant reduction in EBITDA and the need for substantial changes to the business.",
+        "Claimant (adopting Mr Hartley) says his FY18 GCSE costs are historic and unrepresentative of reinstating GCSE provision, and that he relied on Mr Pritchard's evidence on cost, which the Claimant disputes.",
+        "Claimant says the parent-company accounts and contingent-asset note are no reliable guide to the value of the shares.",
+        "Mr Hartley identifies distinguishing features of his four 'somewhat comparable' transactions (4.5x-7.6x), and Mr Lowe accepts none is directly comparable."
+      ]
+    },
+    {
+      "id": "W6",
+      "name": "Mr Paul Deane",
+      "party": "P1",
+      "kind": "fact",
+      "role": "CFO of HEG (December 2016 to May 2024); copied on the 12 October 2021 negotiation email",
+      "knowsAbout": [
+        "F23",
+        "F24"
+      ],
+      "statementDocId": "DOC-18",
+      "credibilityRisks": [
+        "The Defendants say his evidence confirms that a funding clawback was a known risk covered only by the Funding Indemnity",
+        "He had no particular recollection of the negotiations over the Funding Indemnity and relied on the lawyers for its wording",
+        "Defendants rely on his February and March 2022 emails ('we've bought a dead duck'; 'building a case for a claim') as showing a claim-building motive",
+        "Defendants use his evidence that he would have expected Mr Ashby to audit English funding"
+      ]
+    },
+    {
+      "id": "W7",
+      "name": "Mr Thomas Kerr",
+      "party": "P1",
+      "kind": "fact",
+      "role": "The Company's Director of Contracts and SLT member; author of the SPD; ran the Company's funding returns; worked on the AY21/22 remedial steps",
+      "knowsAbout": [
+        "F40",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F45",
+        "F46",
+        "F48",
+        "F50",
+        "F51",
+        "F52",
+        "F58"
+      ],
+      "statementDocId": "DOC-26",
+      "credibilityRisks": [
+        "Mr Pritchard said Mr Kerr's evidence was 'untruthful on a number of occasions' on the suggestion that Mr Pritchard was fully aware of what went on in Mr Kerr's department",
+        "Defendants put to him that he alone controlled how the Company operated under the Funding Rules, contradicting his evidence that decisions were 'made together'",
+        "Defendants rely on his 3 March 2022 email ('like i said to the auditor…') as making it likely he had explained the approach to Mr Ashby in due diligence, contrary to his lack of recollection"
+      ]
+    },
+    {
+      "id": "W8",
+      "name": "Ms Carys Doran",
+      "party": "P2",
+      "kind": "fact",
+      "role": "Second Defendant; director of the Company with no involvement in funding matters",
+      "knowsAbout": [
+        "F01",
+        "F03",
+        "F20",
+        "F33",
+        "F46",
+        "F48",
+        "F49",
+        "F50",
+        "F51",
+        "F52",
+        "F56",
+        "F74"
+      ],
+      "statementDocId": "DOC-27",
+      "credibilityRisks": [
+        "No specific credibility attack. The Claimant's case is that she is bound, like Mr Pritchard, by the clause 6.8 'due and careful enquiry' statement, and that her liability follows his"
+      ]
+    },
+    {
+      "id": "W9",
+      "name": "Mr Simon Hartley",
+      "party": "P1",
+      "kind": "expert",
+      "role": "Forensic accountant (FCA), partner and head of forensic services at an advisory firm; Claimant's valuation expert (Equitable Value basis)",
+      "knowsAbout": [
+        "F65",
+        "F68",
+        "F72"
+      ],
+      "statementDocId": "DOC-36",
+      "credibilityRisks": [
+        "Defendants allege he compromised his independence by giving views on breach of the accounts-related warranties as well as on loss.",
+        "Defendants allege he uses impermissible hindsight: the AY21/22 Retention Factor (used for AY23/24 funding and not known until March 2022) and 2024 GCSE costs, which they say look like forecasts and are inflated by about 15% service-sector inflation since 2021.",
+        "Defendants say his method departs from the Claimant's pleaded case (he rejects deducting the Over-Claimed Sum), so his evidence cannot support the pleaded figures.",
+        "Defendants note he is not an expert in the Funding Rules, that his Retention Factors depend on witness assumptions (Mr Kerr), and that he accepted that early leavers being the main cause of retention loss would change his numbers.",
+        "Defendants say his comparables (Birchwood, Meadowbank) are not comparable; he called them 'indicators' in a 'highly subjective' area and gives a very wide range of loss."
+      ]
+    }
+  ],
+  "offers": [],
+  "budget": {
+    "ourSpentToDate": {
+      "amount": 1200000.0,
+      "currency": "GBP"
+    },
+    "ourCostToCompletion": {
+      "amount": 900000.0,
+      "currency": "GBP"
+    },
+    "theirEstimatedCostToCompletion": {
+      "amount": 1600000.0,
+      "currency": "GBP"
+    },
+    "tribunalAndInstitutionFees": {
+      "amount": 10000.0,
+      "currency": "GBP"
+    }
+  },
+  "objective": {
+    "question": "How is the court likely to decide each of the agreed issues, and what damages is the Claimant likely to recover?",
+    "successDefinition": "A probability for each agreed issue and a distribution of the damages award and net recovery, with the main vulnerabilities on each side."
+  },
+  "runSettings": {
+    "mode": "quick",
+    "runs": 10,
+    "parallelRuns": 3,
+    "partySwapCheck": true,
+    "whatIfs": [],
+    "seed": 20261206
+  }
+}

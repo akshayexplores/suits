@@ -1,0 +1,33 @@
+## 1. Recognition
+
+**I do not recognise this case** well enough to identify it, so I won't give a name or citation.
+
+## 2. Decision and award
+
+Because I don't recognise it, I can't tell you what the court decided on any issue or what it awarded. The views below are my own prediction from your summary.
+
+## 3. My estimate
+
+**Best single figure: about £4.5 million in damages**, assuming the claim survives the service point. This is a low-confidence estimate, with a plausible range of about £3m to £7m, and nil if a threshold defence succeeds.
+
+**Quantum reasoning**
+- The usual measure for breach of warranty is the value of the shares as warranted less their true value. With a price built on 5.5 × EBITDA, the natural approach is to restate maintainable EBITDA and apply the multiple, if the evidence shows that is how a reasonable buyer and seller would have valued the business.
+- The £10,180,040 claimed implies an EBITDA reduction of about £1.85m at 5.5x, if it is purely a multiple calculation. That is about 72% of the £2.571m figure.
+- The notified estimate of £6,862,240 implies about £1.25m.
+- I have assumed the court finds a sustainable EBITDA reduction of about £0.8m to £1.0m, giving roughly £4.4m to £5.5m. I expect some discount from the claimed figure for mitigation of the lost income through compliant delivery, disputes over what was recurring, and expert differences on the multiple.
+- Credit should be given for the £783,325 so far as it compensates the same loss, to avoid double recovery. My £4.5m is intended to be net of that credit. The net cash element and any effect of the multiple could alter the adjustment.
+
+**Likely view on the defences** (predictions only)
+
+| Issue | My tentative view | Main uncertainty |
+|---|---|---|
+| Deemed withdrawal / service | Turns heavily on the wording of the SPA and its service and deemed-service provisions | Whether delivering the claim form on 14 February 2023 counts as service that day. This could defeat the claim entirely. |
+| Notification | Probably adequate | How strict the contractual requirements are on detail and grounds |
+| Estimate as a cap | Probably not a cap | Express wording saying otherwise |
+| Funding indemnity as exclusive remedy | Probably not exclusive for loss of share value | The drafting of the exclusivity and no-double-recovery clauses |
+| Disclosure and buyer knowledge | Probably fails | The disclosure standard and any actual-knowledge clause |
+| No loss / mitigation | No loss probably fails; mitigation may have limited effect | Factual and expert evidence |
+| Several liability caps (95% / 5%) | Likely to apply according to their terms | Any exceptions, such as for fraud |
+| Counterclaim for £783,325 | Probably fails if the clawback falls within the indemnity | Whether conditions for claiming under the indemnity were met |
+
+The estimate would be much firmer with the SPA clauses on notification, service, limitation of liability and disclosure, plus the expert evidence on maintainable EBITDA.

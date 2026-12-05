@@ -1,0 +1,42 @@
+{
+  "case": "Learning Curve (NE) Group Ltd v Lewis & Probert [2025] EWHC 1889 (Comm)",
+  "source": "https://caselaw.nationalarchives.gov.uk/ewhc/comm/2025/1889",
+  "judgmentDate": "2025-08-04",
+  "note": "Answer key for the blind back-test. The engine must never read this folder. Party ids are the simulation's: P1 = buyer/claimant (Harbourside Education Group Ltd in the anonymised matter), P2 = both sellers/defendants as one respondent.",
+  "currency": "GBP",
+  "issues": [
+    {"id": "I1", "title": "Deemed withdrawal: proceedings not served by the Schedule 5 deadline", "winner": "P1", "para": 208},
+    {"id": "I2", "title": "Adequacy of notification of the warranty claims", "winner": "P1", "para": 264},
+    {"id": "I3", "title": "Does the Funding Indemnity preclude a warranty claim", "winner": "P1", "para": 314},
+    {"id": "I4", "title": "Vendors' knowledge (knowledge-qualified warranties)", "winner": "P1", "partial": true, "para": 490,
+     "note": "First defendant was aware of the condition-of-funding breach but not the planned-hours breach. Scored as a P1 win; also reported with outcome 0.5."},
+    {"id": "I5", "title": "Disclosure", "winner": "P1", "para": 405},
+    {"id": "I6", "title": "Breach of warranty", "winner": "P1", "para": 438,
+     "note": "Key Warranty and four other absolute warranties breached; the compliance-with-laws warranty was not shown breached (para 437)."},
+    {"id": "I7", "title": "Purchaser's actual knowledge (incl. reading 'and' as 'or')", "winner": "P1", "para": 406},
+    {"id": "I8", "title": "Loss and quantum (incl. old Issue 9: warranty value above indemnity value)", "winner": "P1", "partial": true, "para": 727,
+     "pleaded": 10180040, "award": 5211625,
+     "note": "Warranty True Value £16,813,008 less Warranty False Value £11,601,383: EBITDA £1,787,675 x 5.0 (deal multiple 5.5) plus net cash £2,663,008. Old Issue 9 answered for the buyer at para 728."},
+    {"id": "I10", "title": "Claim capped at the notified estimate £6,862,240", "winner": "P1", "para": 265},
+    {"id": "I11", "title": "Limitation cap by consideration received", "winner": "P1", "mixed": true, "para": 731,
+     "caps": {"firstDefendant": 5211625, "secondDefendant": 840650},
+     "note": "Mixed. The second defendant's liability is capped at £840,650; the first defendant's cap does not bite on the award. The total recoverable (jointly, to the extent not satisfied by the other) was not reduced, so scored as a P1 win."},
+    {"id": "I12", "title": "Mitigation", "winner": "P1", "para": 517},
+    {"id": "I13", "title": "Defendants' counterclaim to recover the £783,325 indemnity payment", "winner": "P1", "para": 280,
+     "note": "Fell with Issue 1 (para 266) and would have failed anyway (para 280)."}
+  ],
+  "outcome": {
+    "judgmentSum": 5211625,
+    "election": "Damages for breach of warranty (£5,211,625) rather than the Funding Indemnity sum (£783,325), paras 733 and 735-737.",
+    "netToClaimantForScoring": 5211625,
+    "uncertainty": "The judgment does not say in the paragraphs read whether the £783,325 already paid under the indemnity is credited against the damages. Scoring uses £5,211,625."
+  },
+  "excludedFromRecord": [
+    "Paras 1-7 (introduction stating the result) and every Analysis/Decision passage.",
+    "The claimant's Part 36 offer of 7 February 2024 to accept £5,211,625 (para 735): identical to the award, so it would leak the answer. No offers are in the matter."
+  ],
+  "scoring": {
+    "issueOutcome": "1 if P1 won, else 0. Brier = mean (p_P1 - outcome)^2 over runs' share of P1 wins per issue. Hit = share of P1 wins >= 0.5 matches the winner.",
+    "award": "Percentile of £5,211,625 within the simulated I8 awards (runs where P1 won I8), and within the simulated net outcome to P1."
+  }
+}

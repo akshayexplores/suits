@@ -1,0 +1,29 @@
+{
+  "admissibility" : {
+    "DOC-07" : true,
+    "DOC-11" : true,
+    "DOC-14" : false
+  },
+  "decisionMakers" : [
+    {
+      "background" : "former_judge",
+      "id" : "T1",
+      "legalTradition" : "common_law",
+      "role" : "presiding",
+      "temperament" : "textualist"
+    }
+  ],
+  "decisionModel" : "sonnet",
+  "mode" : "quick",
+  "opposingStyle" : "settlement_minded",
+  "ourNeutralLabel" : "Party B",
+  "runIndex" : 5,
+  "seed" : 20292882,
+  "witnessPerformance" : {
+    "W1" : "poor",
+    "W2" : "strong",
+    "W3" : "mixed",
+    "W4" : "poor",
+    "W5" : "poor"
+  }
+}

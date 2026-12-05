@@ -1,0 +1,27 @@
+{
+  "children" : [
+
+  ],
+  "expectedValue" : 5700000,
+  "id" : "root",
+  "kind" : "leaf",
+  "label" : "Start",
+  "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Halden Vale Holdings Limited's side. Costs are excluded. A variable with only one observed outcome on a path is collapsed.",
+  "payoff" : 5700000,
+  "probability" : 1,
+  "probabilityHigh" : 1,
+  "probabilityLow" : 1,
+  "riskNeutralValue" : [
+    {
+      "partyId" : "P1",
+      "role" : "claimant",
+      "value" : 5700000
+    },
+    {
+      "partyId" : "P2",
+      "role" : "respondent",
+      "value" : -5700000
+    }
+  ],
+  "runs" : 1
+}

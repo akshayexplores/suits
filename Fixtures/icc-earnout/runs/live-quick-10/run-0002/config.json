@@ -1,0 +1,29 @@
+{
+  "admissibility" : {
+    "DOC-07" : true,
+    "DOC-11" : true,
+    "DOC-14" : false
+  },
+  "decisionMakers" : [
+    {
+      "background" : "practitioner",
+      "id" : "T1",
+      "legalTradition" : "common_law",
+      "role" : "presiding",
+      "temperament" : "commercial"
+    }
+  ],
+  "decisionModel" : "opus",
+  "mode" : "quick",
+  "opposingStyle" : "aggressive",
+  "ourNeutralLabel" : "Party A",
+  "runIndex" : 2,
+  "seed" : 20269125,
+  "witnessPerformance" : {
+    "W1" : "mixed",
+    "W2" : "poor",
+    "W3" : "mixed",
+    "W4" : "poor",
+    "W5" : "poor"
+  }
+}

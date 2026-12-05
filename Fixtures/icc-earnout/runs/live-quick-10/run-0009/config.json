@@ -1,0 +1,29 @@
+{
+  "admissibility" : {
+    "DOC-07" : true,
+    "DOC-11" : true,
+    "DOC-14" : true
+  },
+  "decisionMakers" : [
+    {
+      "background" : "industry_expert",
+      "id" : "T1",
+      "legalTradition" : "common_law",
+      "role" : "presiding",
+      "temperament" : "commercial"
+    }
+  ],
+  "decisionModel" : "sonnet",
+  "mode" : "quick",
+  "opposingStyle" : "settlement_minded",
+  "ourNeutralLabel" : "Party A",
+  "runIndex" : 9,
+  "seed" : 20324558,
+  "witnessPerformance" : {
+    "W1" : "mixed",
+    "W2" : "mixed",
+    "W3" : "poor",
+    "W4" : "poor",
+    "W5" : "poor"
+  }
+}

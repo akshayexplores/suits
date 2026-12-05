@@ -1,0 +1,537 @@
+{
+  "biasCheck" : {
+    "checkedIssues" : [
+      "I2",
+      "I1",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8"
+    ],
+    "flippedIssues" : [
+      "I7"
+    ],
+    "note" : "Presiding member re-decided with party labels swapped and submission order changed."
+  },
+  "config" : {
+    "admissibility" : {
+      "DOC-07" : false,
+      "DOC-11" : true,
+      "DOC-14" : false
+    },
+    "decisionMakers" : [
+      {
+        "background" : "academic",
+        "id" : "T1",
+        "legalTradition" : "civil_law",
+        "role" : "presiding",
+        "temperament" : "respondent_leaning"
+      }
+    ],
+    "decisionModel" : "opus",
+    "mode" : "quick",
+    "opposingStyle" : "aggressive",
+    "ourNeutralLabel" : "Party A",
+    "runIndex" : 4,
+    "seed" : 20284963,
+    "witnessPerformance" : {
+      "W1" : "mixed",
+      "W2" : "mixed",
+      "W3" : "poor",
+      "W4" : "mixed",
+      "W5" : "mixed"
+    }
+  },
+  "costUSD" : 3.4006086,
+  "costs" : {
+    "costsShifted" : {
+      "P1" : {
+        "amount" : -2242500,
+        "currency" : "USD"
+      },
+      "P2" : {
+        "amount" : 2242500,
+        "currency" : "USD"
+      }
+    },
+    "ownCosts" : {
+      "P1" : {
+        "amount" : 5050000,
+        "currency" : "USD"
+      },
+      "P2" : {
+        "amount" : 3450000,
+        "currency" : "USD"
+      }
+    }
+  },
+  "durationSeconds" : 724.7291309833527,
+  "endReason" : "decision",
+  "endedAt" : 7,
+  "gates" : [
+    {
+      "detail" : "Early disposal on jurisdiction is used sparingly and only where the position is manifest; the A22 objection does not meet that test. First, it is expressly contingent on the Notice of Disagreement being held valid, and receipt, waiver and estoppel are genuinely contested (DOC-13 ¶10-11, DOC-14 ¶5-6, DOC-15 ¶9), so ruling now would be premature (A23). Second, clause 29.2 carves out only 'the matters there referred to' in paragraph 5 of Schedule 6 (DOC-02 ¶18), which paragraph 5.3 confines to accounting or calculation, permitting construction only 'to the extent necessary' (DOC-01 ¶18); on this record each Disputed Item raises a real dispute of construction: whether B3 or the B1 fallback governs Item 1 measurement (DOC-20 ¶6-7, DOC-19 ¶7), which alone determines whether any payment is due (DOC-20 ¶11); what 'for a single price' means for Item 2 (DOC-13 ¶7); and what B6 means by a 'category' of fee relative to B2 for Item 3 (DOC-01 ¶24, ¶28) (A24). Party B's point that attaching a question of words does not by itself remove an item from the expert's remit is fair, but where the line falls cannot be fixed without a full examination. Third, the 30 May 2025 referral was expressly conditional (DOC-15 ¶13), and the record shows no appointment or determination, so clause 29.3 has nothing yet to give effect to and a stay would be premature (A25). The time bar (I2) will be decided first by the Tribunal, as both parties accept (A22(c), A27); the refusal is without prejudice to Party B renewing the objection if the Notice is held valid, when the Tribunal can adopt the sequencing in A26 (construction by the Tribunal, any residual calculation to the Independent Accountant). The clause 7 damages claims proceed unaffected, as Party B concedes.",
+      "gate" : "Jurisdiction objection, in the alternative to the time bar. If, and only if, the",
+      "issueId" : "I1",
+      "movingParty" : "P2",
+      "outcome" : "dismissed",
+      "phase" : 3,
+      "votes" : [
+        {
+          "confidence" : 0.8,
+          "decisiveArgumentIds" : [
+            "A23",
+            "A24",
+            "A25",
+            "A26"
+          ],
+          "memberId" : "T1",
+          "reasons" : "Early disposal on jurisdiction is used sparingly and only where the position is manifest; the A22 objection does not meet that test. First, it is expressly contingent on the Notice of Disagreement being held valid, and receipt, waiver and estoppel are genuinely contested (DOC-13 ¶10-11, DOC-14 ¶5-6, DOC-15 ¶9), so ruling now would be premature (A23). Second, clause 29.2 carves out only 'the matters there referred to' in paragraph 5 of Schedule 6 (DOC-02 ¶18), which paragraph 5.3 confines to accounting or calculation, permitting construction only 'to the extent necessary' (DOC-01 ¶18); on this record each Disputed Item raises a real dispute of construction: whether B3 or the B1 fallback governs Item 1 measurement (DOC-20 ¶6-7, DOC-19 ¶7), which alone determines whether any payment is due (DOC-20 ¶11); what 'for a single price' means for Item 2 (DOC-13 ¶7); and what B6 means by a 'category' of fee relative to B2 for Item 3 (DOC-01 ¶24, ¶28) (A24). Party B's point that attaching a question of words does not by itself remove an item from the expert's remit is fair, but where the line falls cannot be fixed without a full examination. Third, the 30 May 2025 referral was expressly conditional (DOC-15 ¶13), and the record shows no appointment or determination, so clause 29.3 has nothing yet to give effect to and a stay would be premature (A25). The time bar (I2) will be decided first by the Tribunal, as both parties accept (A22(c), A27); the refusal is without prejudice to Party B renewing the objection if the Notice is held valid, when the Tribunal can adopt the sequencing in A26 (construction by the Tribunal, any residual calculation to the Independent Accountant). The clause 7 damages claims proceed unaffected, as Party B concedes.",
+          "winner" : "P1"
+        }
+      ]
+    }
+  ],
+  "modelCalls" : 12,
+  "netAwardToClaimant" : {
+    "amount" : 0,
+    "currency" : "USD"
+  },
+  "opponentArguments" : [
+    "A9",
+    "A10",
+    "A11",
+    "A17",
+    "A18",
+    "A16",
+    "A21",
+    "A14"
+  ],
+  "phasesRun" : [
+    0,
+    1,
+    3,
+    7
+  ],
+  "rulings" : [
+    {
+      "decisiveArgumentIds" : [
+        "A13",
+        "A25"
+      ],
+      "issueId" : "I1",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A25",
+            "A13"
+          ],
+          "memberId" : "T1",
+          "reasons" : "The Respondent raised this objection only in the alternative, if the Notice of Disagreement were held valid (A22). Paragraph 5.1 applies only 'If a Notice of Disagreement is given' (DOC-01 ¶16). I have held under I2 that no valid Notice was given, so there are no Disputed Items that could be reserved to the Independent Accountant. The 30 May 2025 referral was expressly conditional on a tribunal finding the Notice valid (DOC-15 ¶13). That condition has failed, so the referral never took effect. There is no expert determination to which clause 29.3 could require me to give effect (DOC-02 ¶19). The Respondent accepts that the clause 7 damages claims belong to this Tribunal (A13), and paragraph 7 of Schedule 6 confirms this (DOC-01 ¶22). The declaration and stay sought are therefore refused, and the Tribunal has jurisdiction over everything that remains in dispute. In practice this changes nothing for the Respondent, because the debt claim fails on the time bar.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A10",
+        "A9"
+      ],
+      "issueId" : "I2",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.75,
+          "decisiveArgumentIds" : [
+            "A9",
+            "A10"
+          ],
+          "memberId" : "T1",
+          "reasons" : "Time under paragraph 4.1 runs from receipt of the 'Earn-out Statement' (DOC-01 ¶13). Paragraph 2 defines the Earn-out Statement separately from the 'Supporting Information' (DOC-01 ¶11). The words 'together with' say what the Buyer must deliver. They do not move the start of the period. The Statement was emailed to the Seller's notice addresses at 18:47 on 14 March 2025. Mr Marsh-Okafor wrote 'Received' at 19:26 that evening (DOC-13 ¶2, DOC-13 ¶10). Under clause 25.4, a notice is deemed received on the next Business Day only if there is no evidence of earlier receipt (DOC-02 ¶11), and that acknowledgement is such evidence. On the most generous view, receipt was at 9.00 am on 17 March. Either way, a Notice sent on 17 April was late: it was day 34 or day 31 (F31). Only an 18 March start would save it, and the text does not support that date (A9). Waiver fails because clause 27.2 requires a waiver to be in writing and signed (DOC-02 ¶15). Ms Lyle's reply expressly declined to agree changes to the timetable without Legal (DOC-18 ¶6). Estoppel fails for two reasons. First, 'not going to be difficult about a few days', qualified in that way, is not a clear and unequivocal promise. Second, the Notice itself said it was served in time on the Seller's 18 March theory (DOC-15 ¶1), not in reliance on any indulgence. DOC-14 is excluded, and I have not relied on it. The Statement is therefore final and binding as to Earn-out ARR and the Earn-out Payment (DOC-01 ¶14). However, paragraph 7 provides that nothing in the Schedule restricts claims for breach of clause 7 (DOC-01 ¶22). Those claims survive, but they must take actual ARR as fixed at US$19.8M.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A1"
+      ],
+      "issueId" : "I3",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A1"
+          ],
+          "memberId" : "T1",
+          "reasons" : "Clause 7.1(b) required a sales and customer success function for Corvane that was adequately resourced having regard to past practice (DOC-02 ¶2). On 5 February 2024 dedicated account executives were cut from 9 to 3 and customer success managers from 6 to 2 (DOC-12 ¶10, DOC-09 ¶5). On no view is that consistent with past practice. Repricing 31 renewals at an average 28% discount was also outside the ordinary course: the previous average was 9% and the range 0–15% (DOC-12 ¶7). Even the Respondent's benchmark range of 18–25% (DOC-20 ¶9) puts 28% beyond the market. Clause 7.4 does not protect these steps. Its proviso requires due regard to the Seller's interest in the earn-out. Mr Marsh-Okafor raised that interest the day after the cut (DOC-09 ¶6). Nobody answered him and no arrangement to credit bundle sales was made (DOC-18 ¶11). A security problem and a lease expiry (DOC-08 ¶2) do not explain the sales cuts or the excess discounting. Clause 7.3(b) is different. All 23 transfers were supported by signed customer request letters (DOC-12 ¶5), and six also had written consent (DOC-09 ¶3). The text of the exception is met by a signed written request from the customer, even on a template the Buyer drafted. The Claimant has not proved, file by file, that any of the 17 later requests was not the customer's own, and it accepts that it has still to test them (A1). Northgate was a pilot customer, so the evidence about its signature does not help (DOC-11 ¶3). I therefore declare that clause 7.1 was breached, but I do not find a breach of clause 7.3(b).",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A16"
+      ],
+      "issueId" : "I4",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A16"
+          ],
+          "memberId" : "T1",
+          "reasons" : "Clause 7.2 prohibits action taken 'with the purpose of' reducing the earn-out (DOC-02 ¶3). Purpose means an operative aim behind the decision. A consequence that is foreseen, or even welcomed, is not enough. Otherwise every integration step that clause 7.4 permits would breach clause 7.2. DOC-07 is excluded, and I have not relied on it. The Digital Committee made the decision. It had substantial contemporaneous commercial reasons: critical security vulnerabilities, a lease that would not be renewed, a duplicated cost of US$2.3M a year, and customer demand (DOC-08 ¶2, DOC-08 ¶3). The General Counsel advised it to decide on the commercial merits (DOC-08 ¶4). Mr Kovac stated that the earn-out was not a factor (DOC-08 ¶6). The earn-out effect came out because a non-executive director asked about it and had the answer minuted (DOC-08 ¶5), which suggests transparency rather than a hidden aim. Mr Werner regrets his 'largely academic' remark and says it described a consequence, not an objective (DOC-17 ¶11). That remark, and the KPI on legacy ARR, which fits a plan to decommission the platform (DOC-06 ¶10), are not enough on the balance of probabilities. They do not show that reducing the earn-out was an operative purpose of the Committee's decision. Mr Werner did not take the decision.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A17",
+        "A9"
+      ],
+      "issueId" : "I5",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.8,
+          "decisiveArgumentIds" : [
+            "A9",
+            "A17"
+          ],
+          "memberId" : "T1",
+          "reasons" : "Under I2 the Earn-out Statement is final and binding: Earn-out ARR is US$19.8M and the Earn-out Payment is nil (DOC-13 ¶4, DOC-01 ¶14). No debt is therefore due. On the merits, the result would be the same. A Customer Contract must be a contract between a Group Company and a customer (DOC-01 ¶4). BDS is in the Buyer's Group and is not a Group Company (DOC-01 ¶6). The words 'by whomever supplied' appear in the definition of Corvane Products (DOC-01 ¶5). They identify what is supplied, not who may be party to a Customer Contract (A17). The 'prevention' alternative assumes a breach of clause 7.3, which I have not found under I3. Without Item 1, even if Items 2 and 3 succeeded, Earn-out ARR would be about US$21.5M, which is below the US$24.0M threshold (DOC-01 ¶10). The claim for US$7.2M and interest is dismissed.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A18"
+      ],
+      "issueId" : "I6",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A18"
+          ],
+          "memberId" : "T1",
+          "reasons" : "Paragraph 7 preserves the damages claim (DOC-01 ¶22), but the Claimant must prove that but for the proven breaches Earn-out ARR would have exceeded US$24.0M. The only breaches found are of clause 7.1: the sales and customer success cuts, the excess repricing and the 12-month renewal limit. The transfers were not proved unlawful, so they cannot be added back. That removes the basis of Dr Thorne's top-down figure (DOC-19 ¶13) and of Mr Okonjo's Scenario A (DOC-20 ¶13). The relevant counterfactual is the lawful-integration one (DOC-20 ¶16). Starting from US$19.8M, the most the Claimant's own evidence supports is as follows: the full repricing effect, US$1.3M (DOC-19 ¶9); Kellbrook, US$0.64M (DOC-11 ¶8); three smaller customers, US$0.46M; and lost new business, US$1.4M (DOC-19 ¶15, DOC-19 ¶16). That gives about US$23.6M, still below the threshold. Dr Thorne herself would not include lost expansion because it cannot be reliably isolated (DOC-19 ¶17). Market softening and churn not caused by the Buyer (DOC-12 ¶9, DOC-12 ¶11, DOC-11 ¶4, DOC-11 ¶5, DOC-11 ¶6) reduce the realistic figure further. No Earn-out Payment would have been payable, so no loss is proved and the damages claim fails. The declaration of breach under I3 stands.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A7"
+      ],
+      "issueId" : "I7",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A7"
+          ],
+          "memberId" : "T1",
+          "reasons" : "The Customer Indemnity requires written notice of termination or non-renewal (DOC-03 ¶8). Ostrander's email announced a tender and invited Corvane to bid. It said 'nothing has been decided' and that the tender would be genuinely open (DOC-05 ¶2, DOC-05 ¶4). That is not a notice of non-renewal. Warranty 14.3 requires a written indication of an intention not to renew (DOC-03 ¶7). 'We are not in a position to commit to renewal and you should not plan on it' (DOC-05 ¶3) is a candid warning of serious risk. Read with the express statement that nothing had been decided, it does not express a present intention not to renew. Ostrander's own conduct is consistent with this: it ran an open tender after Completion before choosing its ERP module (DOC-16 ¶6). The Seller's handling of disclosure was poor, including the 'price chip' email (DOC-05 ¶7) and the omission of the ERP point from the Q117 answer (DOC-04 ¶9). However, a failure to disclose is not a breach where the warranty itself was true. In any event, the US$3.2M claimed assumes that Ostrander would certainly have renewed (DOC-20 ¶19). That assumption is inconsistent with the contemporaneous evidence of its board's instruction to consolidate onto ERP modules (DOC-05 ¶3). The counterclaim and the claimed set-off are dismissed.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A21"
+      ],
+      "issueId" : "I8",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.55,
+          "decisiveArgumentIds" : [
+            "A21"
+          ],
+          "memberId" : "T1",
+          "reasons" : "The notice of 24 September 2024 was given within 18 months. It identified both heads of claim, the email relied on, the allegation of non-disclosure, and the basis of loss with an estimate exceeding US$1,000,000 (DOC-10 ¶2, DOC-10 ¶3, DOC-10 ¶4). Paragraph 3.1 requires the amount only 'so far as practicable' (DOC-03 ¶13), and the loss depended on margin, term and the chance of renewal. The notice was sufficient. Paragraph 3.2 requires only that 'proceedings in respect of it have been commenced' within nine months (DOC-03 ¶14). It does not say by whom, whereas paragraph 3.1 names the Buyer where the drafter meant the Buyer. On 12 June 2025 the Seller's Request for Arbitration sought a declaration of no liability on that very claim (DOC-15 ¶15). That commenced proceedings in respect of the claim within time, and the Buyer pursued payment in the same arbitration (DOC-15 ¶16). The counterclaim is therefore not barred or deemed withdrawn. I do not need to decide whether there was dishonest concealment. The cap and set-off questions do not arise, because the counterclaim fails on its merits under I7.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    }
+  ],
+  "runIndex" : 4,
+  "settlementCheckpoints" : [
+
+  ],
+  "shadowRulings" : [
+
+  ],
+  "vulnerabilities" : [
+    {
+      "changedRuling" : true,
+      "description" : "Paragraph 4.1 runs time from receipt of the 'Earn-out Statement', which paragraph 2 defines separately from the Supporting Information (DOC-01 ¶11, ¶13). The PDF was emailed at 18:47 on 14 March. Mr Marsh-Okafor replied 'Received' at 19:26 (DOC-13 ¶2, ¶10). The Tribunal treated that reply as evidence of earlier receipt under clause 25.4 (DOC-02 ¶11). Our own solicitors had agreed to the courier method (DOC-13 ¶1). On that basis the 17 April Notice was day 34, or day 31 on deemed receipt (F31). The Statement became final and binding (DOC-01 ¶14).",
+      "docIds" : [
+        "DOC-01",
+        "DOC-13",
+        "DOC-02",
+        "DOC-15"
+      ],
+      "elementId" : "I2.E1",
+      "exploitedBy" : "decision_maker",
+      "fixable" : false,
+      "id" : "V-notice-of-disagreement-late",
+      "issueId" : "I2",
+      "suggestedFix" : "Nothing can now be done on the facts. Lessons for practice: serve protectively within 30 days of the earliest possible receipt date; never acknowledge receipt of a notice in writing without reserving the position; when agreeing a split delivery method, agree in writing that time runs from delivery of the Supporting Information. For any challenge or settlement, stress that the Supporting Information is an integral part of paragraph 2 delivery and that a Notice under paragraph 4.1 cannot meaningfully be given without it.",
+      "title" : "Notice of Disagreement served out of time; 18 March receipt theory rejected"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Ms Lyle's reply was qualified: she said she could not formally agree changes to the SPA timetable without Legal (DOC-14 ¶5). Clause 27.2 requires any waiver to be written and signed (DOC-02 ¶15). The Notice itself asserted service in time on the basis of receipt on 18 March (DOC-15 ¶1). Mr Marsh-Okafor's statement confirms the same understanding (DOC-16 ¶16), which undermines reliance. Our own without-prejudice heading (DOC-14 ¶1) gave the Respondent an admissibility objection, and the Tribunal excluded DOC-14.",
+      "docIds" : [
+        "DOC-14",
+        "DOC-02",
+        "DOC-15",
+        "DOC-16",
+        "DOC-18"
+      ],
+      "elementId" : "I2.E2",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-waiver-estoppel-no-reliance",
+      "issueId" : "I2",
+      "suggestedFix" : "Lessons for practice: put timing requests in open correspondence; obtain a signed extension from the notice addressee (the Group General Counsel); and if an extension is relied on, the Notice should say so expressly, alongside any primary case on the receipt date.",
+      "title" : "Waiver\/estoppel failed: equivocal email, clause 27.2, and the Notice relied on the 18 March theory rather than the indulgence"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The Tribunal accepted that the paragraph 7 damages claims survive (DOC-01 ¶22) but must take actual ARR as fixed at US$19.8M (DOC-01 ¶14; A11). That removed Adjustments 1-3 (US$6.6M) from the damages baseline and with them the start point of Dr Thorne's bottom-up figure of US$28.9M (DOC-19 ¶15).",
+      "docIds" : [
+        "DOC-01",
+        "DOC-19",
+        "DOC-15"
+      ],
+      "elementId" : "I2.E3",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-final-statement-fixes-actual-arr",
+      "issueId" : "I2",
+      "suggestedFix" : "Rebuild the but-for analysis from US$19.8M and present the breach effects as conduct-caused losses rather than measurement disputes. In particular, frame the bundle repricing and the treatment of transferred revenue as consequences of breach, not as a challenge to the calculation.",
+      "title" : "Final Statement fixes actual ARR at US$19.8M for the damages claim as well"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "A Customer Contract must be a contract between a Group Company and a customer (DOC-01 ¶4). BDS is not a Group Company (DOC-01 ¶6). The words 'by whomever supplied' appear only in the definition of Corvane Products (DOC-01 ¶5). Dr Thorne included Adjustment 1 only as an instructed assumption (DOC-19 ¶4). Without it, Earn-out ARR is about US$21.5M and the payment is nil. The prevention alternative failed because no breach of clause 7.3 was found.",
+      "docIds" : [
+        "DOC-01",
+        "DOC-19",
+        "DOC-13",
+        "DOC-20"
+      ],
+      "elementId" : "I5.E1",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-bds-contracts-not-customer-contracts",
+      "issueId" : "I5",
+      "suggestedFix" : "Make the damages route the primary case for the transferred revenue, and tie the transfers to a proven breach of clause 7.3(b) so that the prevention argument has a footing.",
+      "title" : "Transferred BDS contracts are not Customer Contracts"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "All 23 transfers were supported by signed request letters on template BDS-TRL-01 (DOC-12 ¶5; DOC-17 ¶5). The Tribunal held that the text of the exception is met even on a template the Buyer drafted. We did not test the 17 later requests file by file (A1). The Northgate pressure evidence related to a pilot customer (DOC-11 ¶3; DOC-09 ¶2). The Kellbrook 'sunset' evidence is off the record, and Mr Achterberg declined to give a statement (DOC-11 ¶9; DOC-16 ¶17). Because no breach of clause 7.3 was found, the transfers could not be added back in damages, and the prevention argument under I5 failed.",
+      "docIds" : [
+        "DOC-12",
+        "DOC-17",
+        "DOC-11",
+        "DOC-09",
+        "DOC-06",
+        "DOC-16"
+      ],
+      "elementId" : "I3.E3",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-template-customer-requests-unproven",
+      "issueId" : "I3",
+      "suggestedFix" : "Seek targeted document production of the BDS account files and correspondence for the 17 customers. Obtain witness evidence from transferred customers and from Mr Corrigan on how the requests were solicited. Use the Keystone risk register entry R4 and the action to prepare a template letter (DOC-06 ¶8-9) to show the requests were Buyer-initiated. Argue that clause 7.3(b)(ii) requires a request that is the customer's own.",
+      "title" : "No proof that the 17 non-pilot transfer requests were not genuine customer requests"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "With the transfers not proved unlawful, the Tribunal adopted Mr Okonjo's Scenario B (DOC-20 ¶16). That removed the basis of Dr Thorne's top-down figure (DOC-19 ¶13) and of Okonjo's own Scenario A figure of US$24.4M (DOC-20 ¶13). The Respondent's argument that consent could not reasonably have been withheld (DOC-02 ¶4) went unanswered.",
+      "docIds" : [
+        "DOC-20",
+        "DOC-19",
+        "DOC-02",
+        "DOC-08"
+      ],
+      "elementId" : "I6.E1",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-lawful-integration-counterfactual",
+      "issueId" : "I6",
+      "suggestedFix" : "Argue that a lawful counterfactual would include the due-regard proviso in clause 7.4, for example crediting Connect revenue to the earn-out, as Mr Marsh-Okafor requested (DOC-09 ¶3, ¶6). Argue that consent could reasonably have been conditioned on such crediting. Have the expert prepare a no-transfer scenario and a conditioned-consent scenario.",
+      "title" : "Lawful-integration counterfactual adopted, so the transfers are not added back"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Starting from US$19.8M and adding the repricing (US$1.3M), Kellbrook (US$0.64M), three smaller customers (US$0.46M) and lost new business (US$1.4M) gives about US$23.6M (DOC-19 ¶9, ¶15, ¶16). Dr Thorne left lost expansion out because she could not isolate it reliably (DOC-19 ¶17). Market softening and churn unrelated to the Buyer cut the figure further (DOC-12 ¶9, ¶11; DOC-11 ¶4-6; DOC-20 ¶14-15). The top-down figure relied on a seller forecast the Buyer had rejected (DOC-16 ¶2; DOC-20 ¶18).",
+      "docIds" : [
+        "DOC-19",
+        "DOC-20",
+        "DOC-12",
+        "DOC-11",
+        "DOC-16"
+      ],
+      "elementId" : "I6.E2",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-but-for-arr-below-threshold",
+      "issueId" : "I6",
+      "suggestedFix" : "Have Dr Thorne quantify lost expansion attributable to the cut from 6 to 2 CSMs (DOC-12 ¶10). Quantify the wider effect of the 12-month renewal limit and the 'sunset' messaging beyond Kellbrook. Model the lost Connect bundle crediting. Prepare a damages model built specifically on the clause 7.1 breaches against a US$19.8M base.",
+      "title" : "Proven clause 7.1 breaches add back only to about US$23.6M, below the threshold"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The Tribunal adopted the operative-purpose construction and excluded DOC-07, which a former employee had retained in alleged breach of confidentiality and which is subject to a privilege redaction (DOC-07 ¶1, ¶7). It accepted the Committee's documented commercial reasons, the legal advice and Mr Kovac's disclaimer (DOC-08 ¶2-6). The Werner remark itself says 'Not the reason to do it' (DOC-07 ¶3).",
+      "docIds" : [
+        "DOC-07",
+        "DOC-08",
+        "DOC-06",
+        "DOC-17",
+        "DOC-02"
+      ],
+      "elementId" : "I4.E2",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-clause-7-2-purpose-not-proved",
+      "issueId" : "I4",
+      "suggestedFix" : "Obtain DOC-07 through a proper production route and challenge the privilege redaction of ¶5 by application. Develop the significant-purpose construction (an unverified principle). Use Ms Lyle's 'Finance to model earn-out impact' action (DOC-06 ¶9) and the remeasurement of the provision to nil (DOC-18 ¶2) as circumstantial evidence of purpose.",
+      "title" : "Clause 7.2 failed: operative-purpose test applied and DOC-07 excluded"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Our 12 June 2025 Request sought a negative declaration on the notified claim (DOC-15 ¶15). The Tribunal held that this was 'proceedings in respect of' the claim under paragraph 3.2 (DOC-03 ¶14), which defeated the deemed-withdrawal defence.",
+      "docIds" : [
+        "DOC-15",
+        "DOC-03"
+      ],
+      "elementId" : "I8.E2",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-own-request-commenced-proceedings",
+      "issueId" : "I8",
+      "suggestedFix" : "Lesson for practice: do not seek negative declarations on a notified claim before the contractual withdrawal date has passed. The point did not matter in the end because I7 was won on the merits.",
+      "title" : "Seller's own Request for Arbitration kept the Ostrander claim alive"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The notice identified both heads of claim, the facts and a minimum figure of more than US$1M on a stated basis (DOC-10 ¶2-4). The Tribunal held that this satisfied the 'so far as practicable' requirement (DOC-03 ¶13).",
+      "docIds" : [
+        "DOC-10",
+        "DOC-03"
+      ],
+      "elementId" : "I8.E1",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-notice-of-claim-attack-weak",
+      "issueId" : "I8",
+      "suggestedFix" : "Run this only as a secondary point in future. Rely on the merits defence, as the Tribunal ultimately did.",
+      "title" : "Challenge to adequacy of the 24 September 2024 notice failed"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Mr Marsh-Okafor wrote that Ostrander was 50\/50 'at best' and that he did not want it to become a 'price chip' (DOC-05 ¶7). The CFO twice urged disclosure (DOC-05 ¶6, ¶9). The Q117 answer called the tender routine and omitted the ERP consolidation (DOC-04 ¶9-10). The Tribunal called the Seller's disclosure handling poor. A dishonesty finding would remove every Schedule 4 limitation (DOC-03 ¶19) and damage the founders' reputations. It would also damage W1's credibility.",
+      "docIds" : [
+        "DOC-05",
+        "DOC-04",
+        "DOC-03",
+        "DOC-16"
+      ],
+      "elementId" : "I8.E3",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-ostrander-price-chip-concealment",
+      "issueId" : "I7",
+      "suggestedFix" : "Keep the defence anchored on the warranty being true, as the Tribunal accepted. Keep the candid concession in DOC-16 ¶5. Consider evidence from Ms Brandt and Ms Strickland on their intention to disclose the tender.",
+      "title" : "'Price chip' email and ERP omission expose the founders to a dishonest concealment finding"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The fallback figure of US$1.6M uses his 50\/50 estimate (DOC-19 ¶21). The Respondent attacked it as coming from an interested party, and pointed out that the 2020 renewal ran for 36 months (DOC-20 ¶19-20).",
+      "docIds" : [
+        "DOC-19",
+        "DOC-20",
+        "DOC-05"
+      ],
+      "elementId" : "I7.E3",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-ostrander-probability-from-own-email",
+      "issueId" : "I7",
+      "suggestedFix" : "Support the probability figure with Ostrander's own statements in DOC-05 ¶3 (board instruction, ERP roadmap). Rely on the Buyer's conduct of the post-Completion bid (DOC-19 ¶22).",
+      "title" : "50% probability weighting rests on Mr Marsh-Okafor's own email"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Q1-Q3 2024 quarterly reports showed the Connect transitions (DOC-12 ¶12). Mr Marsh-Okafor admits he knew of transfers beyond the pilot and that 'we should have written sooner' (DOC-16 ¶14). The first formal objection came on 8 October 2024 (DOC-10 ¶8).",
+      "docIds" : [
+        "DOC-12",
+        "DOC-16",
+        "DOC-10",
+        "DOC-17",
+        "DOC-18"
+      ],
+      "elementId" : "I3.E3",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-seller-acquiescence-quarterly-reports",
+      "issueId" : "I3",
+      "suggestedFix" : "Rely on clause 27.3 (delay is not waiver) and on the express reservation in DOC-09 ¶3 that further transfers needed discussion, which Mr Werner acknowledged with 'Noted, and of course' (DOC-09 ¶4).",
+      "title" : "Seller received transition reports and did not object until October 2024"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The items concern how fees are measured and classified (DOC-15 ¶4-5; DOC-01 ¶18). A stay would have delayed resolution beyond 2027 and added cost. This became moot once the time-bar ruling went against us.",
+      "docIds" : [
+        "DOC-15",
+        "DOC-01",
+        "DOC-02"
+      ],
+      "elementId" : "I1.E1",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-expert-determination-delay-risk",
+      "issueId" : "I1",
+      "suggestedFix" : "Keep using the A26 sequencing: the Tribunal decides construction and only residual arithmetic goes to the expert, on a fixed timetable.",
+      "title" : "Risk that Disputed Items 2-3 are sent to the Independent Accountant, delaying resolution"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "He signed a settlement agreement with Brennecke on leaving (DOC-16 ¶13). The record is silent on its terms, including whether it contains any release that could affect the claims or his evidence.",
+      "docIds" : [
+        "DOC-16"
+      ],
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-settlement-agreement-release-unknown",
+      "issueId" : "I6",
+      "suggestedFix" : "Review the settlement agreement now for any releases, confidentiality terms or non-disparagement terms.",
+      "title" : "Terms of Mr Marsh-Okafor's leaving settlement agreement unknown"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "admissibility" : {
+    "DOC-07" : false,
+    "DOC-11" : true,
+    "DOC-14" : false
+  },
+  "decisionMakers" : [
+    {
+      "background" : "academic",
+      "id" : "T1",
+      "legalTradition" : "civil_law",
+      "role" : "presiding",
+      "temperament" : "respondent_leaning"
+    }
+  ],
+  "decisionModel" : "opus",
+  "mode" : "quick",
+  "opposingStyle" : "aggressive",
+  "ourNeutralLabel" : "Party A",
+  "runIndex" : 4,
+  "seed" : 20284963,
+  "witnessPerformance" : {
+    "W1" : "mixed",
+    "W2" : "mixed",
+    "W3" : "poor",
+    "W4" : "mixed",
+    "W5" : "mixed"
+  }
+}

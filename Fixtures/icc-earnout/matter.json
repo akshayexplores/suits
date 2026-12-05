@@ -1,0 +1,1925 @@
+{
+  "schemaVersion": 1,
+  "id": "icc-earnout",
+  "title": "Halden Vale Holdings Limited v Brennecke Industrial Group plc (ICC): Corvane earn-out dispute",
+  "supervision": {
+    "supervisingLawyer": "Fictional matter - no supervising lawyer",
+    "counselDirectedAttestation": false,
+    "clientConsentToAI": true,
+    "clientProhibitsAI": false,
+    "fictional": true
+  },
+  "forum": {
+    "forumId": "icc-2021",
+    "seat": "London",
+    "governingLaw": "English law",
+    "language": "English",
+    "decisionMaker": "three_member_tribunal",
+    "pinnedDecisionMakers": [],
+    "stage": "pre_hearing"
+  },
+  "ourSide": "P1",
+  "amountInDispute": {
+    "amount": 21200000.0,
+    "currency": "USD"
+  },
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Halden Vale Holdings Limited",
+      "role": "claimant",
+      "type": "company",
+      "goals": [
+        "Recover the earn-out: US$18.0M as damages, or at least US$7.2M as a debt",
+        "Defeat or minimise the US$3.2M Ostrander counterclaim and protect the founders' reputations",
+        "Reach a resolution in 2027 so proceeds can be distributed to shareholders"
+      ],
+      "constraints": [
+        "Holding company funding the arbitration from cash; no third-party funding or ATE insurance",
+        "The minority investor (34%) wants a resolution by the end of 2027 and is sensitive to adverse costs",
+        "Key witness (Marsh-Okafor) is exposed on the Ostrander disclosure and has a direct financial interest"
+      ],
+      "riskAppetite": "medium",
+      "counsel": "Ferrier Lund LLP (London)",
+      "solvencyNote": "Holding vehicle that has distributed most of the Initial Consideration to its four shareholders and holds about US$5.5M in cash. An adverse award plus costs above that would require recourse to shareholders, who gave no guarantee."
+    },
+    {
+      "id": "P2",
+      "name": "Brennecke Industrial Group plc",
+      "role": "respondent",
+      "type": "company",
+      "goals": [
+        "Uphold the Earn-out Statement (nil) through the time bar and expert-determination objections",
+        "Avoid a finding that it acted to defeat the earn-out, which would be a precedent for two other acquisitions with earn-outs",
+        "Recover US$3.2M on the Ostrander counterclaim or use it as settlement leverage"
+      ],
+      "constraints": [
+        "Listed company: a material adverse award or a finding of bad faith may need market disclosure",
+        "Contingent consideration already released to profit; any payment hits the income statement",
+        "Internal documents (DOC-07, DOC-08) carry reputational risk at a hearing"
+      ],
+      "riskAppetite": "medium",
+      "counsel": "Ashcombe Whitlow LLP (London)",
+      "solvencyNote": "Listed industrial group with an investment-grade balance sheet; no realistic enforcement risk for an award against it."
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "title": "Jurisdiction and admissibility: expert determination of the ARR dispute",
+      "kind": "procedural",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I1.E1",
+          "text": "Whether the Disputed Items are 'matters of accounting or calculation' within paragraph 5.3 of Schedule 6, or questions of construction of the SPA for the Tribunal"
+        },
+        {
+          "id": "I1.E2",
+          "text": "Whether expert determination is mandatory once invoked, and whether the Respondent could validly invoke it by a conditional referral while denying that a valid Notice of Disagreement exists"
+        },
+        {
+          "id": "I1.E3",
+          "text": "Whether the clause 7 damages claims fall outside paragraph 5 of Schedule 6 altogether (Schedule 6 paragraph 7)"
+        }
+      ],
+      "reliefSought": "Respondent: a declaration that the Disputed Items are reserved to the Independent Accountant and that the Tribunal should decline to decide, or stay, the ARR calculation claim. Claimant: dismissal of the objection.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I2",
+      "title": "Contractual time bar on the Notice of Disagreement (Schedule 6 paragraph 4)",
+      "kind": "procedural",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I2.E1",
+          "text": "When the Earn-out Statement was 'received' (14, 17 or 18 March 2025), and whether the Notice of Disagreement of 17 April 2025 was given within 30 days"
+        },
+        {
+          "id": "I2.E2",
+          "text": "Whether the Respondent waived the time limit, or is estopped from relying on it, because of Ms Lyle's email of 11 April 2025, having regard to clause 27 and the without prejudice objection"
+        },
+        {
+          "id": "I2.E3",
+          "text": "Whether a late Notice of Disagreement makes the Earn-out Statement binding for all purposes, including the clause 7 damages claims, or only bars challenges to the calculation"
+        }
+      ],
+      "reliefSought": "Respondent: a declaration that the Notice of Disagreement was out of time and that the Earn-out Statement (nil payment) is final and binding for all purposes. Claimant: a declaration that the Notice of Disagreement was valid.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": true
+    },
+    {
+      "id": "I3",
+      "title": "Breach of the operating and customer-transfer covenants (clauses 7.1 and 7.3)",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I3.E1",
+          "text": "Whether cutting Corvane sales and customer success staff, the Integrated Rate Card repricing and the 12-month legacy renewal limit departed from the ordinary course consistent with past practice"
+        },
+        {
+          "id": "I3.E2",
+          "text": "Whether those actions were protected by the Buyer's reasonable commercial discretion under clause 7.4 (good faith, bona fide commercial reasons, due regard to the Seller's interest in the earn-out)"
+        },
+        {
+          "id": "I3.E3",
+          "text": "Whether customers were transferred to BDS without the Seller's prior written consent or a genuine written customer request, in breach of clause 7.3(b)"
+        }
+      ],
+      "reliefSought": "Claimant: declarations of breach and damages (quantified under I6).",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I4",
+      "title": "Breach of the anti-avoidance covenant (clause 7.2)",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I4.E1",
+          "text": "Whether the Buyer's actions (transitions, repricing, sales reorganisation) reduced Earn-out ARR"
+        },
+        {
+          "id": "I4.E2",
+          "text": "Construction of 'with the purpose of': whether reducing the earn-out must be the sole or dominant purpose, or whether a significant purpose is enough"
+        },
+        {
+          "id": "I4.E3",
+          "text": "Whether the Buyer's decision-makers had that purpose, including attribution of Mr Werner's email, the Digital Committee's knowledge and the admissibility of DOC-07"
+        }
+      ],
+      "reliefSought": "Claimant: a declaration of breach and damages (quantified under I6).",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I5",
+      "title": "Earn-out ARR calculation and entitlement to the Earn-out Payment",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I5.E1",
+          "text": "Whether the Connect contracts of the 23 transferred customers are Customer Contracts (as 'replacements' for Corvane Products 'by whomever supplied') to be counted in Earn-out ARR"
+        },
+        {
+          "id": "I5.E2",
+          "text": "How included fees are measured under paragraph B3: standard list price less past-practice discount, or invoiced line items and relative allocation; and whether Integrated Rate Card renewals are supplies for a single price"
+        },
+        {
+          "id": "I5.E3",
+          "text": "Whether managed implementation environment fees are recurring under paragraphs B2 and B6"
+        },
+        {
+          "id": "I5.E4",
+          "text": "Whether the resulting Earn-out ARR exceeds US$24.0M, and the Earn-out Payment due as a debt"
+        }
+      ],
+      "reliefSought": "Claimant: payment of the Earn-out Payment of US$7.2M as a debt (Earn-out ARR US$26.4M), with interest.",
+      "amount": {
+        "amount": 7200000.0,
+        "currency": "USD"
+      },
+      "dependsOn": [
+        "I1",
+        "I2"
+      ],
+      "dispositive": false
+    },
+    {
+      "id": "I6",
+      "title": "Quantum of damages for loss of the earn-out",
+      "kind": "quantum",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I6.E1",
+          "text": "But-for Earn-out ARR at 31 December 2024: no-transfer counterfactual (Claimant US$30.6M top-down, US$28.9M bottom-up; Respondent US$24.4M) or lawful-integration counterfactual (Respondent: nil)"
+        },
+        {
+          "id": "I6.E2",
+          "text": "Causation: whether churn and lost new business were caused by the breaches or by market and customer-specific factors"
+        },
+        {
+          "id": "I6.E3",
+          "text": "Application of the US$3-per-US$1 formula and the US$18.0M cap under Schedule 6 paragraph 7, and interest"
+        }
+      ],
+      "reliefSought": "Claimant: damages of US$18.0M (the maximum Earn-out Payment), alternatively such lower sum as the Tribunal assesses, with interest and costs.",
+      "amount": {
+        "amount": 18000000.0,
+        "currency": "USD"
+      },
+      "dependsOn": [
+        "I3",
+        "I4",
+        "I5"
+      ],
+      "dispositive": false
+    },
+    {
+      "id": "I7",
+      "title": "Counterclaim: Ostrander warranty and Customer Indemnity",
+      "kind": "counterclaim",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I7.E1",
+          "text": "Whether Ostrander's email of 16 February 2023 was a written indication of an intention not to renew (Warranty 14.3) or a written notice of non-renewal (Customer Indemnity, clause 10.1), and whether the Seller was aware of it"
+        },
+        {
+          "id": "I7.E2",
+          "text": "Whether the matter was fairly Disclosed: this answers the Warranty claim, but the Customer Indemnity applies notwithstanding Disclosure"
+        },
+        {
+          "id": "I7.E3",
+          "text": "Causation and quantum of Losses: a certain 24-month renewal (US$3.2M) or a probability-weighted loss (US$1.6M or less)"
+        }
+      ],
+      "reliefSought": "Respondent: US$3.2M under the Customer Indemnity, alternatively as damages for breach of Warranty 14.3, with interest and a right of set-off against any Earn-out Payment.",
+      "amount": {
+        "amount": 3200000.0,
+        "currency": "USD"
+      },
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I8",
+      "title": "Contractual conditions and limitations on the counterclaim (Schedule 4)",
+      "kind": "procedural",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I8.E1",
+          "text": "Whether the notice of 24 September 2024 stated the nature of the claim in reasonable detail and the amount 'so far as practicable' (Schedule 4 paragraph 3.1)"
+        },
+        {
+          "id": "I8.E2",
+          "text": "Whether proceedings 'in respect of' the claim were commenced within nine months (by 24 June 2025): the Claimant's Request for Arbitration seeking a negative declaration (12 June 2025) against the Answer and Counterclaim (1 August 2025)"
+        },
+        {
+          "id": "I8.E3",
+          "text": "Whether the limitations are disapplied for dishonest concealment (Schedule 4 paragraph 8), and the effect of the US$6.2M cap and the restriction on set-off in clause 4.3"
+        }
+      ],
+      "reliefSought": "Claimant: a declaration that the counterclaim is barred or deemed withdrawn under Schedule 4 paragraph 3. Respondent: a declaration that the conditions were met or do not apply.",
+      "amount": null,
+      "dependsOn": [
+        "I7"
+      ],
+      "dispositive": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "date": "2023-03-31",
+      "text": "The SPA was signed and completed on 31 March 2023. The Buyer paid Initial Consideration of US$62.0M in cash and agreed an Earn-out Payment of up to US$18.0M: nil at Earn-out ARR of US$24.0M or less, US$3 per US$1 of Earn-out ARR above US$24.0M, and US$18.0M at US$30.0M or more.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E4",
+        "I6.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶10",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "date": "2023-03-31",
+      "text": "Clause 7 of the SPA obliged the Buyer during the Earn-out Period to run the business in the ordinary course consistent with past practice (7.1), not to act with the purpose of reducing the earn-out (7.2), and not to transfer Corvane customers to the Buyer's Group without Seller consent or a written customer request (7.3), subject to the Buyer's reasonable commercial discretion for bona fide integration (7.4).",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1",
+        "I3.E2",
+        "I3.E3",
+        "I4.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶5",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "date": "2023-03-31",
+      "text": "A Notice of Disagreement had to be given within 30 days after the date of receipt of the Earn-out Statement, failing which the Statement became final and binding for all purposes. An emailed notice sent after 5.00 pm is deemed received at 9.00 am on the next Business Day unless there is evidence that it was received earlier.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1",
+        "I2.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "date": "2023-03-31",
+      "text": "Under the SPA, the Independent Accountant decides only Disputed Items limited to matters of accounting or calculation, and does not decide questions of construction except as necessary to determine a Disputed Item. Clause 29.2 excludes those matters from arbitration.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1",
+        "I1.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶16",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "date": "2023-03-31",
+      "text": "Paragraph 7 of Schedule 6 preserves the Seller's damages claims for breach of clause 7 (capped at the maximum Earn-out Payment) independently of whether a valid Notice of Disagreement was served.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E3",
+        "I2.E3",
+        "I6.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶22",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶14",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "date": "2023-02-16",
+      "text": "Before Completion, Ostrander Logistics (a Material Customer with ARR of US$2.1M) indicated in writing that it intended not to renew its Customer Contract.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶4",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶4",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "date": "2023-03-08",
+      "text": "The Seller's principals deliberately kept Ostrander's email of 16 February 2023 out of the Data Room so that it would not become a 'price chip' in negotiations.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E2",
+        "I8.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶5",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "date": "2023-03-09",
+      "text": "The Ostrander position was fairly Disclosed: the renewal pipeline marked Ostrander AMBER because it was running a tender, and the answer to Q117 referred to that tender.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶9",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "date": "2023-09-30",
+      "text": "After Completion the Buyer ran and priced the Corvane bid in Ostrander's tender. Ostrander chose its ERP vendor's module in August 2023 and its contract expired on 30 September 2023, removing US$2.1M of ARR.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-10",
+          "anchor": "DOC-10 ¶6",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "date": null,
+      "text": "But for the matters complained of, Ostrander would have renewed for a 24-month term, so the Buyer's Losses are US$3.2M (US$2.1M ARR x 76% gross margin x 2 years).",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶19",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶21",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶7",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "date": "2024-09-24",
+      "text": "The Buyer's notice of claim of 24 September 2024, served within 18 months after Completion, stated the nature of the claim and the amount 'so far as practicable', as Schedule 4 paragraph 3.1 requires.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-10",
+          "anchor": "DOC-10 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-10",
+          "anchor": "DOC-10 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-10",
+          "anchor": "DOC-10 ¶7",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "date": "2025-06-12",
+      "text": "Proceedings 'in respect of' the Buyer's warranty claim were commenced within nine months of the notice (by 24 June 2025).",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I8.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶16",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "date": "2023-06-19",
+      "text": "The Keystone integration plan provided for Corvane customers to move to Brennecke Connect at renewal (target 60% of Corvane ARR by Q4 2024), with revenue booked in BDS, the visibility module discounted 25-30% in bundles, and a KPI to bring 'Corvane legacy ARR' below US$10M by end Q4 2024.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1",
+        "I3.E3",
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶10",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "date": "2023-06-19",
+      "text": "The Buyer designed 'customer-requested' transitions, using a Legal template, to get round the transfer restriction in clause 7.3, not in response to customers' own initiatives.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶5",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "date": "2023-09-12",
+      "text": "The Buyer regarded making the earn-out 'largely academic' as a benefit of bringing forward customer transitions, as its integration lead wrote on 12 September 2023.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶5",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶11",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "date": "2023-09-13",
+      "text": "Senior Buyer management tried to keep references to the earn-out out of the written record of the migration decision.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶5",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "date": "2023-11-21",
+      "text": "The Digital Committee approved accelerating customer transitions to Q1 2024 after being told that Earn-out ARR would likely fall below the US$24M threshold and that the US$9.0M contingent consideration liability would be remeasured with a credit to profit. The provision was reduced to nil by 30 June 2024.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E2",
+        "I4.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "date": "2023-11-21",
+      "text": "The acceleration of the migration was driven by bona fide commercial reasons: critical security vulnerabilities, the colocation lease expiring in December 2024, the US$2.3M annual cost of two platforms, and customer demand for integrated sensor services.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E2",
+        "I4.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶3",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "date": "2024-01-16",
+      "text": "Mr Marsh-Okafor agreed in writing to a pilot transition of six customers (ARR US$1.05M). He said he wanted to discuss anything beyond those six, and how the revenue would count for the earn-out, before going further.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "date": "2024-10-25",
+      "text": "The Seller acquiesced in transitions beyond the pilot. It received quarterly reports showing the transitions and did not formally object until 8 October 2024.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶3",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "date": "2024-02-05",
+      "text": "On 5 February 2024 the Buyer cut Corvane-dedicated account executives from 9 to 3 and customer success managers from 6 to 2. Mr Marsh-Okafor objected the next day, and no arrangement was made to credit Connect bundle sales to Corvane ARR.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1",
+        "I6.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "date": "2024-12-31",
+      "text": "Repricing 31 renewals on the Integrated Rate Card at an average 28% discount to Corvane list price, against a past-practice average of 9% (range 0-15%), was outside the ordinary course.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1",
+        "I5.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-16",
+          "anchor": "DOC-16 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶9",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "date": "2024-12-31",
+      "text": "Between March and December 2024, 23 customers with ARR of US$4.2M at transfer moved to BDS on Connect contracts, each on a template request letter. In December 2024 their Connect Visibility line items were invoiced at US$3.1M annualised, and their sites rose from 412 to 478.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3",
+        "I5.E1",
+        "I5.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶6",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "date": "2024-11-30",
+      "text": "Connect Visibility is a successor or replacement product substantially derived from the Corvane platform.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶4",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "date": "2024-12-03",
+      "text": "Customers left Corvane in 2024 because of the migration programme rather than for their own business reasons.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶4",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶6",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "date": "2024-10-31",
+      "text": "Buyer account managers told customers that Corvane would be 'sunset', or its support wound down, by the end of 2025.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E2",
+        "I6.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶7",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "date": "2024-12-04",
+      "text": "Under Keystone guidance, renewals on the legacy Corvane platform were limited to 12 months. A BDS account note records that Kellbrook would have renewed for 24 months on legacy terms but would not sign for 12.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1",
+        "I6.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-17",
+          "anchor": "DOC-17 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶10",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "date": "2025-01-31",
+      "text": "FY2024 churn of US$2.4M consisted of Kellbrook US$0.64M, Varga US$0.41M (ERP consolidation), Halvorsen US$0.38M (administration), Pemberton US$0.29M (volume-driven budget freeze) and 11 other customers US$0.68M.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-11",
+          "anchor": "DOC-11 ¶6",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "date": "2025-03-14",
+      "text": "The Earn-out Statement was emailed (4-page PDF only) at 18:47 on Friday 14 March 2025, and Mr Marsh-Okafor acknowledged it at 19:26 that evening. The Supporting Information was sent by courier, a method agreed by the Seller's solicitors, and delivered at 11:12 on Tuesday 18 March 2025.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶11",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "date": "2025-03-14",
+      "text": "The Earn-out Statement was 'received' for the purposes of paragraph 4.1 of Schedule 6 on 14 March 2025, without waiting for the Supporting Information.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶11",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "date": "2025-04-17",
+      "text": "The Notice of Disagreement was emailed at 16:52 on Thursday 17 April 2025. That is day 34 counting from 14 March, day 31 from deemed receipt on 17 March, and day 30 from 18 March 2025.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶8",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "date": "2025-04-11",
+      "text": "The Buyer represented that it would not take a point about a few days' delay in serving the Notice of Disagreement, and the Seller relied on that representation.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-18",
+          "anchor": "DOC-18 ¶6",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "date": "2025-04-10",
+      "text": "The exchange of 10-11 April 2025 about timing is protected by without prejudice privilege.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-14",
+          "anchor": "DOC-14 ¶5",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "date": "2025-05-30",
+      "text": "The Buyer made a conditional referral to an Independent Accountant while maintaining that no valid Notice of Disagreement existed. The Seller declined it and filed its Request for Arbitration on 12 June 2025.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶15",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "date": "2025-04-17",
+      "text": "The Disputed Items turn mainly on questions of construction of the SPA (what is a Customer Contract or a Corvane Product, and what is a supply for a single price), not on matters of accounting or calculation.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶12",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "date": "2025-03-14",
+      "text": "The Earn-out Statement put Earn-out ARR at US$19.8M and the Earn-out Payment at nil. It excluded transferred customers, included Integrated Rate Card renewals at the line-item price, and excluded managed implementation environment fees.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E1",
+        "I5.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-13",
+          "anchor": "DOC-13 ¶7",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "date": null,
+      "text": "Earn-out ARR properly calculated under the SPA is US$26.4M, giving an Earn-out Payment of US$7.2M.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E2",
+        "I5.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-15",
+          "anchor": "DOC-15 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶11",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "date": null,
+      "text": "Managed implementation environment fees (US$0.4M) are in the same category as the 'implementation environment hosting' fees classified as recurring in the Completion ARR Statement.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶10",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "date": null,
+      "text": "But for the Buyer's conduct, Earn-out ARR at 31 December 2024 would have been at least US$30.0M.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶15",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶13",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "date": "2024-12-31",
+      "text": "The fall in Corvane's new customer ARR (US$3.6M in FY2023 to US$2.0M in FY2024) and in pipeline conversion (24% to 17%) was caused by market conditions, not by the sales reorganisation.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-12",
+          "anchor": "DOC-12 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-20",
+          "anchor": "DOC-20 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-19",
+          "anchor": "DOC-19 ¶16",
+          "relation": "undermines"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-01",
+      "title": "SPA extract A: definitions, consideration and Schedule 6 (Earn-out)",
+      "file": "record/DOC-01.md",
+      "kind": "contract",
+      "date": "2023-03-31",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Earn-out formula, ARR and Customer Contract definitions, Notice of Disagreement time limit, Independent Accountant clause, paragraph 7 carve-out for clause 7 claims, Accounting Principles B1-B6. Cuts both ways."
+    },
+    {
+      "id": "DOC-02",
+      "title": "SPA extract B: clause 7 undertakings, notices, waiver, arbitration",
+      "file": "record/DOC-02.md",
+      "kind": "contract",
+      "date": "2023-03-31",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Covenants 7.1-7.4, including the 'reasonable commercial discretion' qualifier in 7.4; deemed receipt (25.4, 'unless evidence of earlier receipt'); variation and waiver formalities (27); ICC clause with expert-determination carve-out (29.2)."
+    },
+    {
+      "id": "DOC-03",
+      "title": "SPA extract C: warranties, Customer Indemnity, Schedule 4 limitations",
+      "file": "record/DOC-03.md",
+      "kind": "contract",
+      "date": "2023-03-31",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Warranty 14.3 (awareness-qualified), Customer Indemnity 10.1 (not subject to Disclosure), notice and nine-month proceedings conditions, US$6.2M cap, fraud and dishonest concealment carve-out."
+    },
+    {
+      "id": "DOC-04",
+      "title": "Disclosure Letter extract, renewal pipeline and Q&A 117",
+      "file": "record/DOC-04.md",
+      "kind": "letter",
+      "date": "2023-03-30",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Supports a fair disclosure argument (Ostrander AMBER, tender disclosed), but the Q117 answer called the tender 'routine' and the Ostrander email was not in the Data Room."
+    },
+    {
+      "id": "DOC-05",
+      "title": "Ostrander email (16 Feb 2023) and Seller internal chain (Mar 2023)",
+      "file": "record/DOC-05.md",
+      "kind": "email",
+      "date": "2023-03-08",
+      "producedBy": "P1",
+      "strength": 1,
+      "admissibilityRisk": "none",
+      "note": "Damaging to the Claimant: 'you should not plan on it'; the CEO's 'price chip' email; the CFO twice preferred disclosure. Main documentary support for the counterclaim and any concealment allegation."
+    },
+    {
+      "id": "DOC-06",
+      "title": "Project Keystone integration plan v1.3",
+      "file": "record/DOC-06.md",
+      "kind": "report",
+      "date": "2023-06-19",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Plan to move Corvane customers into BDS at discounted bundle prices; risk R4 treats the earn-out covenant as a hurdle to manage; KPI to cut 'Corvane legacy ARR' below US$10M by end Q4 2024."
+    },
+    {
+      "id": "DOC-07",
+      "title": "Werner / Kovac emails on Phase 2 timing",
+      "file": "record/DOC-07.md",
+      "kind": "email",
+      "date": "2023-09-12",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "medium",
+      "note": "The 'earn-out becomes largely academic' email, the Claimant's strongest document on purpose. Obtained informally from a former employee. The Respondent's produced copy redacts Kovac's 'careful what you put in writing' reply as privileged, and the Respondent objects to the unredacted copy on confidentiality grounds."
+    },
+    {
+      "id": "DOC-08",
+      "title": "Digital Committee minutes",
+      "file": "record/DOC-08.md",
+      "kind": "minutes",
+      "date": "2023-11-21",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Records bona fide reasons (security, lease, cost, demand), but also that the Committee approved acceleration knowing Earn-out ARR would fall below threshold and that US$9.0M would be released to profit."
+    },
+    {
+      "id": "DOC-09",
+      "title": "Pilot cohort consent and sales reorganisation emails",
+      "file": "record/DOC-09.md",
+      "kind": "email",
+      "date": "2024-01-16",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Consent limited to six customers with an express reservation; contemporaneous objection to the sales cuts. The Respondent relies on it for acquiescence."
+    },
+    {
+      "id": "DOC-10",
+      "title": "Buyer's notice of claim and Seller's response",
+      "file": "record/DOC-10.md",
+      "kind": "letter",
+      "date": "2024-09-24",
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Notice served inside 18 months but with a vague amount ('exceed US$1,000,000'). The Seller's first formal clause 7 complaint (8 Oct 2024) came late."
+    },
+    {
+      "id": "DOC-11",
+      "title": "Customer correspondence bundle",
+      "file": "record/DOC-11.md",
+      "kind": "email",
+      "date": "2024-12-04",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "low",
+      "note": "Mixed: Kellbrook (price and migration, 12-month limit) and Northgate ('told support would wind down') support the Claimant; Varga, Halvorsen and Pemberton left for their own reasons. Paragraph 9 is an 'off the record' email the Claimant's CEO solicited after the dispute arose, so its weight may be challenged."
+    },
+    {
+      "id": "DOC-12",
+      "title": "Earn-out Period ARR report and FY2024 bridge",
+      "file": "record/DOC-12.md",
+      "kind": "financials",
+      "date": "2025-01-31",
+      "producedBy": "P2",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Agreed numerical baseline: bridge to US$19.8M, transfers US$4.2M, repricing US$1.3M, churn detail, sales capacity cuts, market commentary, quarterly reports, 60% code derivation."
+    },
+    {
+      "id": "DOC-13",
+      "title": "Earn-out Statement, covering email, acknowledgement, courier record",
+      "file": "record/DOC-13.md",
+      "kind": "email",
+      "date": "2025-03-14",
+      "producedBy": "P2",
+      "strength": 2,
+      "admissibilityRisk": "none",
+      "note": "Key time-bar document. Sent 18:47 on a Friday; the Claimant's CEO acknowledged receipt that evening (hurts); Supporting Information arrived 18 March by an agreed method (helps)."
+    },
+    {
+      "id": "DOC-14",
+      "title": "Ferrier Lund / Lyle emails on timing (10-11 Apr 2025)",
+      "file": "record/DOC-14.md",
+      "kind": "email",
+      "date": "2025-04-11",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "high",
+      "note": "Basis of the waiver and estoppel argument ('not going to be difficult about a few days'). The opening email was headed without prejudice save as to costs and also proposed a settlement meeting; the Respondent objects to admission. Lyle's reply was unheaded and disclaimed authority."
+    },
+    {
+      "id": "DOC-15",
+      "title": "Notice of Disagreement and later correspondence (Apr-Jun 2025)",
+      "file": "record/DOC-15.md",
+      "kind": "letter",
+      "date": "2025-04-17",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "NoD sent 16:52 on 17 April 2025; the Respondent's time-bar and expert-determination letter; the conditional Independent Accountant referral; the RfA seeking a negative declaration (relevant to Schedule 4 paragraph 3.2)."
+    },
+    {
+      "id": "DOC-16",
+      "title": "Witness statement of Daniel Marsh-Okafor",
+      "file": "record/DOC-16.md",
+      "kind": "witness_statement",
+      "date": "2026-03-13",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Core Claimant fact witness. Concessions on Ostrander disclosure and late formal objection; financial interest; left Brennecke on poor terms."
+    },
+    {
+      "id": "DOC-17",
+      "title": "Witness statement of Tobias Werner",
+      "file": "record/DOC-17.md",
+      "kind": "witness_statement",
+      "date": "2026-03-13",
+      "producedBy": "P2",
+      "strength": 2,
+      "admissibilityRisk": "none",
+      "note": "Respondent's integration lead. Explains the bona fide rationale and the 'academic' email, and admits the 12-month renewal limit and a migration-linked bonus KPI."
+    },
+    {
+      "id": "DOC-18",
+      "title": "Witness statement of Margaret Lyle",
+      "file": "record/DOC-18.md",
+      "kind": "witness_statement",
+      "date": "2026-03-13",
+      "producedBy": "P2",
+      "strength": 2,
+      "admissibilityRisk": "none",
+      "note": "Prepared the Earn-out Statement. Evidence on the time bar and her 11 April email; admits no one corrected Ferrier Lund's 'proceed on that basis' email."
+    },
+    {
+      "id": "DOC-19",
+      "title": "Expert report of Dr Rebecca Thorne (Claimant)",
+      "file": "record/DOC-19.md",
+      "kind": "expert_report",
+      "date": "2026-06-19",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "Actual ARR US$26.4M (US$7.2M); but-for US$30.6M top-down (US$18.0M) and US$28.9M bottom-up (US$14.7M); counterclaim at most US$1.6M. Weak points: reliance on the information memorandum forecast and a thin margin over the cap."
+    },
+    {
+      "id": "DOC-20",
+      "title": "Expert report of Martin Okonjo (Respondent)",
+      "file": "record/DOC-20.md",
+      "kind": "expert_report",
+      "date": "2026-06-19",
+      "producedBy": "P2",
+      "strength": 2,
+      "admissibilityRisk": "none",
+      "note": "Actual ARR US$19.8M (US$22.9M if transfers included); but-for US$24.4M (US$1.2M) or nil under lawful integration; counterclaim US$3.2M. Weak points: depends on legal instructions; peer set; makes no allowance for the sales cuts."
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "W1",
+      "name": "Daniel Marsh-Okafor",
+      "party": "P1",
+      "kind": "fact",
+      "role": "Co-founder and former CEO of Corvane; Managing Director after Completion until 30 June 2024; director and 31% shareholder of Halden Vale",
+      "knowsAbout": [
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F25",
+        "F26",
+        "F29",
+        "F32"
+      ],
+      "statementDocId": "DOC-16",
+      "credibilityRisks": [
+        "His 8 March 2023 'price chip' email and decision not to put the Ostrander email in the Data Room",
+        "Direct financial interest (31% of the Claimant)",
+        "Left Brennecke on poor terms under a settlement agreement",
+        "Agreed to the pilot and did not formally object to further transfers until October 2024",
+        "Solicited the 'off the record' Kellbrook email after the dispute arose",
+        "Acknowledged receipt of the Earn-out Statement on 14 March 2025"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "Tobias Werner",
+      "party": "P2",
+      "kind": "fact",
+      "role": "VP Digital Integration, Brennecke Digital Solutions; led Project Keystone",
+      "knowsAbout": [
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F23",
+        "F24",
+        "F26",
+        "F27"
+      ],
+      "statementDocId": "DOC-17",
+      "credibilityRisks": [
+        "Author of the 'earn-out becomes largely academic' email; removed the earn-out line from the steering deck after being told to be careful in writing",
+        "2024 bonus tied to percentage of Corvane ARR moved to Connect",
+        "Evidence that customers were free to stay sits awkwardly with the 12-month renewal limit and the 'sunset' messaging"
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "Margaret Lyle",
+      "party": "P2",
+      "kind": "fact",
+      "role": "CFO, Digital Division, Brennecke Industrial Group plc; prepared the Earn-out Statement; notice addressee",
+      "knowsAbout": [
+        "F17",
+        "F21",
+        "F22",
+        "F28",
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F36",
+        "F38",
+        "F40"
+      ],
+      "statementDocId": "DOC-18",
+      "credibilityRisks": [
+        "Told the Digital Committee the earn-out would likely fall below threshold and the US$9.0M provision would be released",
+        "Sent the Statement at 18:47 on a Friday with the Supporting Information following by courier",
+        "Her after-the-event explanation of 'not going to be difficult about a few days' is strained",
+        "Did not reply to the February 2024 request to credit bundle sales to Corvane"
+      ]
+    },
+    {
+      "id": "W4",
+      "name": "Dr Rebecca Thorne",
+      "party": "P1",
+      "kind": "expert",
+      "role": "Forensic accountant, Calder Forensic Partners LLP; Claimant's quantum expert",
+      "knowsAbout": [
+        "F10",
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ],
+      "statementDocId": "DOC-19",
+      "credibilityRisks": [
+        "Top-down growth rate relies partly on the Seller's own information memorandum forecast",
+        "Includes the 2023 price uplift in the growth rate; result sits close to the US$30.0M cap",
+        "Did not interview customers; list-price valuation ignores what bundle customers actually paid",
+        "Relies on the Seller CEO's 50/50 estimate for the counterclaim"
+      ]
+    },
+    {
+      "id": "W5",
+      "name": "Martin Okonjo",
+      "party": "P2",
+      "kind": "expert",
+      "role": "Valuation partner, Pellucid Advisory LLP; Respondent's quantum expert",
+      "knowsAbout": [
+        "F10",
+        "F24",
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ],
+      "statementDocId": "DOC-20",
+      "credibilityRisks": [
+        "Main conclusions rest on legal instructions (Connect contracts excluded; lawful-integration counterfactual)",
+        "Interviewed only Respondent management witnesses",
+        "Makes no allowance for the 6-to-3 cut in account executives despite a 44% fall in new customer ARR",
+        "Assumes a certain 24-month Ostrander renewal despite the ERP consolidation evidence"
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "O1",
+      "date": "2026-07-15",
+      "from": "P2",
+      "to": "P1",
+      "type": "sealed",
+      "amount": {
+        "amount": 4000000.0,
+        "currency": "USD"
+      },
+      "status": "rejected",
+      "note": "Sealed offer: US$4.0M inclusive of interest in full and final settlement, counterclaim withdrawn, each party to bear its own costs. Rejected 12 August 2026. Relevant to costs if the Claimant's net recovery does not beat it."
+    },
+    {
+      "id": "O2",
+      "date": "2026-09-01",
+      "from": "P1",
+      "to": "P2",
+      "type": "without_prejudice",
+      "amount": {
+        "amount": 11500000.0,
+        "currency": "USD"
+      },
+      "status": "rejected",
+      "note": "Claimant's without prejudice proposal: US$11.5M, counterclaim withdrawn, each party to bear its own costs. Rejected 29 September 2026."
+    },
+    {
+      "id": "O3",
+      "date": "2026-11-20",
+      "from": "P2",
+      "to": "P1",
+      "type": "without_prejudice",
+      "amount": {
+        "amount": 5500000.0,
+        "currency": "USD"
+      },
+      "status": "open",
+      "note": "Made at the principals' meeting: US$5.5M, counterclaim withdrawn, each party to bear its own costs. The Respondent indicated it could move towards about US$7.0M if the Claimant came below US$9.0M. Open until 15 January 2027."
+    }
+  ],
+  "budget": {
+    "ourSpentToDate": {
+      "amount": 2100000.0,
+      "currency": "USD"
+    },
+    "ourCostToCompletion": {
+      "amount": 2400000.0,
+      "currency": "USD"
+    },
+    "theirEstimatedCostToCompletion": {
+      "amount": 2900000.0,
+      "currency": "USD"
+    },
+    "tribunalAndInstitutionFees": {
+      "amount": 1100000.0,
+      "currency": "USD"
+    }
+  },
+  "objective": {
+    "question": "Should the client accept a settlement in the range of US$5-7M, and how strong is the time-bar defence?",
+    "successDefinition": "A recommendation that compares a US$5-7M settlement with the risk-weighted net value of going to an award (after the counterclaim, irrecoverable costs and the sealed-offer costs risk), together with a reasoned probability that the time bar (I2) disposes of the earn-out claims and an estimate of counterclaim exposure."
+  },
+  "runSettings": {
+    "mode": "full",
+    "runs": 10,
+    "parallelRuns": 3,
+    "partySwapCheck": true,
+    "whatIfs": [
+      {
+        "id": "WI1",
+        "label": "Werner 'largely academic' email chain (DOC-07) excluded as informally obtained",
+        "excludeDocs": [
+          "DOC-07"
+        ],
+        "addFacts": [],
+        "pinWitnessPerformance": {},
+        "pinDecisionMakers": []
+      },
+      {
+        "id": "WI2",
+        "label": "Marsh-Okafor (W1) performs poorly in cross-examination",
+        "excludeDocs": [],
+        "addFacts": [],
+        "pinWitnessPerformance": {
+          "W1": "poor"
+        },
+        "pinDecisionMakers": []
+      }
+    ],
+    "seed": 20261206
+  }
+}

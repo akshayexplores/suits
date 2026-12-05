@@ -1,0 +1,29 @@
+{
+  "admissibility" : {
+    "DOC-07" : true,
+    "DOC-11" : true,
+    "DOC-14" : false
+  },
+  "decisionMakers" : [
+    {
+      "background" : "practitioner",
+      "id" : "T1",
+      "legalTradition" : "civil_law",
+      "role" : "presiding",
+      "temperament" : "procedural"
+    }
+  ],
+  "decisionModel" : "sonnet",
+  "mode" : "quick",
+  "opposingStyle" : "settlement_minded",
+  "ourNeutralLabel" : "Party A",
+  "runIndex" : 3,
+  "seed" : 20277044,
+  "witnessPerformance" : {
+    "W1" : "strong",
+    "W2" : "mixed",
+    "W3" : "mixed",
+    "W4" : "poor",
+    "W5" : "poor"
+  }
+}
