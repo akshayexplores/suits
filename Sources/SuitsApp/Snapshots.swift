@@ -3,7 +3,7 @@ import AppKit
 import SuitsCore
 
 /// Developer aid: with SUITS_SNAPSHOT_DIR set, the app opens the sample matter, visits every step
-/// and writes a PNG of the window for each, then quits. Lets the UI be reviewed without screen-recording access.
+/// (or the matter in SUITS_SNAPSHOT_MATTER) and writes a PNG of the window for each, then quits. Lets the UI be reviewed without screen-recording access.
 enum Snapshots {
     static var dir: URL? {
         ProcessInfo.processInfo.environment["SUITS_SNAPSHOT_DIR"].map { URL(fileURLWithPath: $0) }

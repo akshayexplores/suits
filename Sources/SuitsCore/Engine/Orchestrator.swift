@@ -604,7 +604,9 @@ final class RunSimulation: @unchecked Sendable {
         \(hearing.isEmpty ? "" : "\n# CROSS-EXAMINATION\n" + hearing.joined(separator: "\n"))
 
         For each open issue name the winner ("Party A" or "Party B"). For a monetary claim or counterclaim you uphold, \
-        give the amount awarded (null if you award the full amount claimed). Give reasons, and list the argument ids that decided it.
+        give the amount awarded (null if you award the full amount claimed). If a party wins an issue only in part (for example \
+        a time bar that defeats some claims but not others), say so with partial: true, and award on the other issues only \
+        what survives. Give reasons, and list the argument ids that decided it.
         """
         return (user, open)
     }
@@ -636,7 +638,8 @@ final class RunSimulation: @unchecked Sendable {
             for (dm, b) in ballots {
                 guard let v = b.issues.first(where: { $0.issueId == issue.id }), let winner = l2p[v.winner] else { continue }
                 vs.append(Vote(memberId: dm.id, winner: winner, awardedAmount: v.awardedAmount.map { Money($0, matter.currency) },
-                               reasons: v.reasons, decisiveArgumentIds: v.decisiveArgumentIds, confidence: v.confidence))
+                               reasons: v.reasons, decisiveArgumentIds: v.decisiveArgumentIds, confidence: v.confidence,
+                               partial: v.partial))
             }
             guard let r = combine(issue: issue, votes: vs) else { continue }
             rulings.append(r)
@@ -686,8 +689,12 @@ final class RunSimulation: @unchecked Sendable {
         if winner == issue.burdenOn, let claimed = issue.amount {
             awarded = amounts.isEmpty ? claimed : Money(min(claimed.amount, amounts[amounts.count / 2]), claimed.currency)
         }
+        // Partial if most of the members who found for the winner found for it only in part.
+        let forWinner = vs.filter { $0.winner == winner }
+        let partial = forWinner.filter { $0.partial == true }.count * 2 > forWinner.count
         return IssueRuling(issueId: issue.id, winner: winner, votes: vs, unanimous: counts.count == 1, awardedAmount: awarded,
-                           decisiveArgumentIds: Array(Set(vs.filter { $0.winner == winner }.flatMap(\.decisiveArgumentIds))).sorted())
+                           decisiveArgumentIds: Array(Set(forWinner.flatMap(\.decisiveArgumentIds))).sorted(),
+                           partial: partial ? true : nil)
     }
 
     // MARK: Net award and costs (P8, in code)
@@ -768,6 +775,7 @@ public enum Netting {
     ///   counterclaim): the party relying on the gated issue must win it if it bears the burden, and must not lose it otherwise.
     /// - A dispositive procedural or defence issue won by the respondent bars the claims that depend on it (through the
     ///   gating rule above). Only a dispositive issue nothing depends on bars every claim, e.g. a jurisdiction objection.
+    /// - A gate won only in part (`partial`) blocks nothing: the decision-maker has already awarded only what survives.
     /// - A quantum issue is awarded if any one liability route among its dependencies is won (routes are alternatives);
     ///   a won claim that carries its own amount (e.g. an earn-out payment) is a fallback, never added on top.
     /// - A won counterclaim is subtracted.
@@ -778,6 +786,7 @@ public enum Netting {
             matter.issues.filter { g in
                 (g.kind == .procedural || g.kind == .defence) && (i.dependsOn.contains(g.id) || g.dependsOn.contains(i.id))
             }.allSatisfy { g in
+                if byIssue[g.id]?.partial == true { return true }
                 let w = byIssue[g.id]?.winner
                 return g.burdenOn == p ? (w == nil || w == p) : w != g.burdenOn
             }
@@ -790,7 +799,7 @@ public enum Netting {
         if caseEndedByGate { return -counterclaims }
         let barred = matter.issues.contains { i in
             i.dispositive && (i.kind == .procedural || i.kind == .defence) && byIssue[i.id]?.winner == respondentId
-                && !matter.issues.contains { $0.dependsOn.contains(i.id) }
+                && byIssue[i.id]?.partial != true && !matter.issues.contains { $0.dependsOn.contains(i.id) }
         }
         guard !barred else { return -counterclaims }
 

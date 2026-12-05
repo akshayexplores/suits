@@ -239,6 +239,75 @@ if let fx = try? MatterFolder.load(fixtureURL) {
     failures.append("sample matter missing at \(fixtureURL.path)")
 }
 
+// MARK: Partial rulings (found by the Learning Curve back-test)
+// The judge barred five un-notified warranties on the notification defence (I2) but assessed damages on the rest.
+// Before `partial`, that defence blocked the breach claim outright and the net came out at zero.
+let backtestURL = fixtureURL.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Backtest/learning-curve")
+if let bt = try? MatterFolder.load(backtestURL) {
+    func btNet(i2Partial: Bool?) -> Double {
+        let rulings = bt.matter.issues.map { i in
+            IssueRuling(issueId: i.id, winner: i.id == "I2" ? "P2" : "P1", votes: [], unanimous: true,
+                        awardedAmount: i.id == "I8" ? Money(5_144_975, "GBP") : nil, decisiveArgumentIds: [],
+                        partial: i.id == "I2" ? i2Partial : nil)
+        }
+        return Netting.net(matter: bt.matter, rulings: rulings, caseEndedByGate: false)
+    }
+    expect(btNet(i2Partial: nil) == 0, "a defence won outright still blocks the claim that depends on it")
+    expect(btNet(i2Partial: false) == 0, "a defence won outright (partial: false) still blocks the claim that depends on it")
+    expect(btNet(i2Partial: true) == 5_144_975, "a defence won only in part does not block the damages awarded (\(btNet(i2Partial: true)))")
+
+    // Re-derive the saved quick-10 runs through ReportWriter, which recomputes money from the stored rulings.
+    // Those rulings predate `partial`, so they must still decode, and I2 for P2 must still bar I6 there. With I2
+    // marked partial (the judge barred only five subsidiary warranties), the net must equal the I8 award.
+    let quick10 = backtestURL.appendingPathComponent("runs/quick-10")
+    if let forum = ForumCatalog.profile(bt.matter.forum.forumId),
+       let dirs = try? FileManager.default.contentsOfDirectory(at: quick10, includingPropertiesForKeys: nil)
+        .filter({ $0.lastPathComponent.hasPrefix("run-") }), !dirs.isEmpty {
+        let copy = tmp.appendingPathComponent("quick-10-partial")
+        try? FileManager.default.createDirectory(at: copy, withIntermediateDirectories: true)
+        for d in dirs {
+            guard let data = try? Data(contentsOf: d.appendingPathComponent("outcome.json")),
+                  var json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  var rulings = json["rulings"] as? [[String: Any]] else { continue }
+            for k in rulings.indices where rulings[k]["issueId"] as? String == "I2" && rulings[k]["winner"] as? String == "P2" {
+                rulings[k]["partial"] = true
+            }
+            json["rulings"] = rulings
+            let out = copy.appendingPathComponent(d.lastPathComponent)
+            try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+            try? JSONSerialization.data(withJSONObject: json).write(to: out.appendingPathComponent("outcome.json"))
+        }
+        let saved = ReportWriter(folder: bt, forum: forum, runsDir: quick10, backend: nil, log: nil, narrative: false).loadRuns()
+        let marked = ReportWriter(folder: bt, forum: forum, runsDir: copy, backend: nil, log: nil, narrative: false).loadRuns()
+        expect(saved.count == dirs.count, "every saved quick-10 outcome decodes (\(saved.count)/\(dirs.count))")
+        expect(marked.count == saved.count, "partial-marked copies decode")
+        var barredRuns = 0
+        for (s, m) in zip(saved, marked) {
+            let i2 = s.outcome.rulings.first { $0.issueId == "I2" }
+            let i8 = s.outcome.rulings.first { $0.issueId == "I8" && $0.winner == "P1" }?.awardedAmount?.amount ?? 0
+            let ccLost = s.outcome.rulings.contains { $0.issueId == "I13" && $0.winner == "P1" }
+            expect(i2?.partial == nil, "run \(s.outcome.runIndex): saved I2 ruling has no partial flag")
+            guard i2?.winner == "P2", ccLost, s.outcome.endReason == .decision else { continue }
+            barredRuns += 1
+            expect(s.outcome.netAwardToClaimant.amount == 0, "run \(s.outcome.runIndex): unmarked I2 for P2 still bars the claim")
+            expect(m.outcome.netAwardToClaimant.amount == i8,
+                   "run \(s.outcome.runIndex): partial I2 leaves the I8 award (\(m.outcome.netAwardToClaimant.amount) vs \(i8))")
+        }
+        expect(barredRuns == 6, "six quick-10 runs gave I2 to P2 (\(barredRuns))")
+    }
+}
+
+// Rulings written before `partial` existed still decode, and count as decided outright.
+let oldRuling = #"{"issueId":"I2","winner":"P2","unanimous":true,"decisiveArgumentIds":[],"awardedAmount":null,"#
+    + #""votes":[{"memberId":"T1","winner":"P2","reasons":"r","decisiveArgumentIds":[],"confidence":0.7}]}"#
+if let r = try? JSONDecoder().decode(IssueRuling.self, from: Data(oldRuling.utf8)) {
+    expect(r.partial == nil && r.votes.first?.partial == nil, "old ruling decodes with no partial flag")
+} else {
+    failures.append("old ruling without partial does not decode")
+}
+let oldVote = #"{"issueId":"I2","winner":"Party B","awardedAmount":null,"reasons":"r","decisiveArgumentIds":[],"confidence":0.6}"#
+expect((try? JSONDecoder().decode(IssueVoteOut.self, from: Data(oldVote.utf8)))?.partial == nil, "old ballot decodes with no partial flag")
+
 // MARK: Analysis module
 
 failures += analysisSelfTests()

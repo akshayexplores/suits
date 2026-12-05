@@ -1,0 +1,1141 @@
+{
+  "abortedRuns" : 0,
+  "analyzedRuns" : 10,
+  "baseRates" : [
+
+  ],
+  "bias" : {
+    "issuesFlipped" : 1,
+    "perIssue" : [
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I1",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 2,
+        "issueId" : "I2",
+        "rate" : 0.2
+      },
+      {
+        "checkedRuns" : 1,
+        "flips" : 0,
+        "issueId" : "I3",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I4",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I5",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 5,
+        "flips" : 0,
+        "issueId" : "I6",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I7",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I8",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 8,
+        "flips" : 0,
+        "issueId" : "I10",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I11",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I12",
+        "rate" : 0
+      },
+      {
+        "checkedRuns" : 10,
+        "flips" : 0,
+        "issueId" : "I13",
+        "rate" : 0
+      }
+    ],
+    "runsChecked" : 10,
+    "totalFlips" : 2,
+    "warning" : "Swapping the labels changed 2 of 104 issue rulings (2%), spread over 1 issue(s), at most 2 time(s) on any one issue. An issue that flips is close on the record: read its share as soft."
+  },
+  "currency" : "GBP",
+  "damages" : {
+    "currency" : "GBP",
+    "inclCosts" : {
+      "best" : 4305714,
+      "likely" : -3148250,
+      "max" : 4877075,
+      "mean" : -232185.6,
+      "min" : -3148250,
+      "positiveShare" : 0.4,
+      "runs" : 10,
+      "worst" : -3148250
+    },
+    "netAward" : {
+      "best" : 5042464,
+      "likely" : 0,
+      "max" : 5613825,
+      "mean" : 1951464.4,
+      "min" : 0,
+      "positiveShare" : 0.4,
+      "runs" : 10,
+      "worst" : 0
+    },
+    "note" : "Net monetary result for Harbourside Education Group Ltd across runs (positive = paid to us). Percentiles are nearest-rank: best = 90th, likely = median, worst = 10th. Runs that ended early count with their actual result. \"Including costs\" adds costs shifted to us and subtracts our own costs in the run.",
+    "perspective" : "P1"
+  },
+  "decisionTree" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "children" : [
+
+            ],
+            "expectedValue" : 2664072.25,
+            "id" : "root.1.1",
+            "kind" : "leaf",
+            "label" : "Granted in part; case continues",
+            "payoff" : 2664072.25,
+            "probability" : 0.4444444444444444,
+            "probabilityHigh" : 0.6965233397557542,
+            "probabilityLow" : 0.21804705127977436,
+            "runs" : 4
+          },
+          {
+            "children" : [
+
+            ],
+            "expectedValue" : 1771671,
+            "id" : "root.1.2",
+            "kind" : "leaf",
+            "label" : "Refused or not raised; case continues",
+            "payoff" : 1771671,
+            "probability" : 0.5555555555555556,
+            "probabilityHigh" : 0.7819529487202257,
+            "probabilityLow" : 0.30347666024424585,
+            "runs" : 5
+          }
+        ],
+        "expectedValue" : 2168293.777777778,
+        "id" : "root.1",
+        "kind" : "chance",
+        "label" : "Granted in part; case continues",
+        "probability" : 0.9,
+        "probabilityHigh" : 0.977365091269133,
+        "probabilityLow" : 0.6522813326641417,
+        "question" : "Early disposal and interim relief: application on I6 Breach: were the warranties relied on untrue at the SPA date? moved by Harbourside Education Group Ltd",
+        "runs" : 9
+      },
+      {
+        "children" : [
+
+        ],
+        "expectedValue" : 0,
+        "id" : "root.2",
+        "kind" : "leaf",
+        "label" : "Refused or not raised; case continues",
+        "payoff" : 0,
+        "probability" : 0.1,
+        "probabilityHigh" : 0.34771866733585843,
+        "probabilityLow" : 0.02263490873086721,
+        "runs" : 1
+      }
+    ],
+    "expectedValue" : 1951464.4000000001,
+    "id" : "root",
+    "kind" : "chance",
+    "label" : "Start",
+    "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Harbourside Education Group Ltd's side. Costs are excluded. 1 less frequent gate(s) were left out and averaged into the leaves. A variable with only one observed outcome on a path is collapsed.",
+    "probability" : 1,
+    "probabilityHigh" : 1,
+    "probabilityLow" : 1,
+    "question" : "Early disposal and interim relief: application on I3 Does the Funding Indemnity preclude a warranty claim for the Clawback? moved by Harbourside Education Group Ltd",
+    "riskNeutralValue" : [
+      {
+        "partyId" : "P1",
+        "role" : "claimant",
+        "value" : 1951464.4000000001
+      },
+      {
+        "partyId" : "P2",
+        "role" : "respondent",
+        "value" : -1951464.4000000001
+      }
+    ],
+    "runs" : 10
+  },
+  "endedEarlyRuns" : 0,
+  "forumId" : "ewhc-comm",
+  "issueStrength" : [
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I1",
+      "kind" : "procedural",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Time bar: are the claims deemed withdrawn because proceedings were not served by 14 February 2023?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 0.6483614021398783,
+      "issueId" : "I2",
+      "kind" : "defence",
+      "low" : 0.1942269918768033,
+      "ourWins" : 4,
+      "partySwapFlips" : 2,
+      "sensitivityNote" : "The party-swap check changed the winner in 2 run(s): treat this as model sensitivity, not signal. The 90% interval spans 50%: the runs do not separate the sides on this issue.",
+      "shadowRuns" : 0,
+      "share" : 0.4,
+      "title" : "Notification: were the warranty claims notified with sufficient particularity?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I3",
+      "kind" : "defence",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Does the Funding Indemnity preclude a warranty claim for the Clawback?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I4",
+      "kind" : "claim",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Vendors' knowledge: were the Vendors aware of the matters making the knowledge-qualified warranties untrue?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I5",
+      "kind" : "defence",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Disclosure: were the matters giving rise to the claims Disclosed?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I6",
+      "kind" : "claim",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Breach: were the warranties relied on untrue at the SPA date?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I7",
+      "kind" : "defence",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Purchaser's knowledge: did the Claimant have actual knowledge of the matters giving rise to the claims?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I8",
+      "kind" : "quantum",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Loss and quantum: the diminution in the value of the shares (including whether the warranty claim is worth more than the indemnity claim)",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I10",
+      "kind" : "defence",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Is the claim capped at the £6,862,240 estimate given in the notification?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I11",
+      "kind" : "defence",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Limitation cap: which Schedule 5 cap applies, and what is each Vendor's maximum liability?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I12",
+      "kind" : "defence",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Mitigation: did the Claimant fail to mitigate its loss?",
+      "unanimityRate" : 1
+    },
+    {
+      "decidedRuns" : 10,
+      "high" : 1,
+      "issueId" : "I13",
+      "kind" : "counterclaim",
+      "low" : 0.787058029916593,
+      "ourWins" : 10,
+      "partySwapFlips" : 0,
+      "sensitivityNote" : "Consistent across runs under the variations drawn; agreement across runs is not confidence.",
+      "shadowRuns" : 0,
+      "share" : 1,
+      "title" : "Counterclaim: are the Defendants entitled to repayment of the £783,325 paid under the Funding Indemnity?",
+      "unanimityRate" : 1
+    }
+  ],
+  "label" : "Simulation output, not a prediction",
+  "matterId" : "learning-curve-backtest",
+  "mode" : "quick",
+  "offerEffects" : [
+
+  ],
+  "ourRole" : "claimant",
+  "ourSide" : "P1",
+  "runs" : 10,
+  "sensitivity" : [
+    {
+      "delta" : 4878661,
+      "evIfLose" : 0,
+      "evIfWin" : 4878661,
+      "issueId" : "I2",
+      "loseRuns" : 6,
+      "lowData" : false,
+      "swing" : 4878661,
+      "title" : "Notification: were the warranty claims notified with sufficient particularity?",
+      "winRuns" : 4
+    }
+  ],
+  "settlement" : {
+    "afterGate" : [
+      {
+        "claimantEV" : -1948250,
+        "claimantShift" : -2916064.4,
+        "gate" : "application on I1 Time bar: are the claims deemed withdrawn because proceedings were not served by 14 February 2023?",
+        "issueId" : "I1",
+        "movingParty" : "P1",
+        "outcome" : "dismissed",
+        "phase" : 3,
+        "respondentEV" : -561750,
+        "respondentShift" : 2916064.4,
+        "runs" : 2,
+        "share" : 0.2
+      },
+      {
+        "claimantEV" : 1539177.5,
+        "claimantShift" : 571363.1000000001,
+        "gate" : "application on I10 Is the claim capped at the £6,862,240 estimate given in the notification?",
+        "issueId" : "I10",
+        "movingParty" : "P1",
+        "outcome" : "granted",
+        "phase" : 3,
+        "respondentEV" : -4049177.5,
+        "respondentShift" : -571363.1000000001,
+        "runs" : 2,
+        "share" : 0.2
+      },
+      {
+        "claimantEV" : 1291821.555555556,
+        "claimantShift" : 324007.15555555606,
+        "gate" : "application on I3 Does the Funding Indemnity preclude a warranty claim for the Clawback?",
+        "issueId" : "I3",
+        "movingParty" : "P1",
+        "outcome" : "granted",
+        "phase" : 3,
+        "respondentEV" : -3801821.555555556,
+        "respondentShift" : -324007.15555555606,
+        "runs" : 9,
+        "share" : 0.9
+      },
+      {
+        "claimantEV" : 1147607.7999999998,
+        "claimantShift" : 179793.3999999999,
+        "gate" : "application on I6 Breach: were the warranties relied on untrue at the SPA date?",
+        "issueId" : "I6",
+        "movingParty" : "P1",
+        "outcome" : "granted",
+        "phase" : 3,
+        "respondentEV" : -3657607.8,
+        "respondentShift" : -179793.3999999999,
+        "runs" : 5,
+        "share" : 0.5
+      }
+    ],
+    "currency" : "GBP",
+    "note" : "Risk-neutral values. EV of continuing = expected net award + expected costs shifted − own cost to completion (budget, plus half the tribunal and institution fees). Sunk costs are ignored. Remaining cost is charged in full even for runs that end early, so values are conservative. No allowance for risk appetite, interest, delay or enforcement risk. After-gate values condition on the runs with that gate result.",
+    "sides" : [
+      {
+        "evOfContinuing" : 967814.3999999999,
+        "expectedCostsShifted" : -78650,
+        "expectedNetAward" : 1951464.4,
+        "isOurSide" : true,
+        "name" : "Harbourside Education Group Ltd",
+        "partyId" : "P1",
+        "remainingCost" : 905000,
+        "reservationMeaning" : "The least Harbourside Education Group Ltd should accept to settle now.",
+        "reservationPrice" : 967814.3999999999,
+        "role" : "claimant"
+      },
+      {
+        "evOfContinuing" : -3477814.4,
+        "expectedCostsShifted" : 78650,
+        "expectedNetAward" : -1951464.4,
+        "isOurSide" : false,
+        "name" : "Owen Pritchard and Carys Doran (the Vendors)",
+        "partyId" : "P2",
+        "remainingCost" : 1605000,
+        "reservationMeaning" : "The most Owen Pritchard and Carys Doran (the Vendors) should pay to settle now.",
+        "reservationPrice" : 3477814.4,
+        "role" : "respondent"
+      }
+    ],
+    "zopa" : {
+      "high" : 3477814.4,
+      "low" : 967814.3999999999
+    }
+  },
+  "stageSurvival" : [
+    {
+      "cumulative" : 1,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Matter set-up, case theory and pre-action letters",
+      "low" : 0.787058029916593,
+      "phase" : 0,
+      "reached" : 10,
+      "share" : 1,
+      "survivalMeaning" : "Our case did not end adversely in this phase.",
+      "survived" : 10,
+      "title" : "Matter set-up and case theory"
+    },
+    {
+      "cumulative" : 1,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Claim form, particulars of claim, defence and reply",
+      "low" : 0.787058029916593,
+      "phase" : 1,
+      "reached" : 10,
+      "share" : 1,
+      "survivalMeaning" : "Our case did not end adversely in this phase.",
+      "survived" : 10,
+      "title" : "Initiation and pleadings"
+    },
+    {
+      "cumulative" : 1,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Case management conference, list of issues and disclosure model (PD 57AD)",
+      "low" : 0,
+      "phase" : 2,
+      "reached" : 0,
+      "share" : 0,
+      "survivalMeaning" : "Our case did not end adversely in this phase.",
+      "survived" : 0,
+      "title" : "Constitution and case management"
+    },
+    {
+      "cumulative" : 1,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Strike-out, summary judgment and jurisdiction",
+      "low" : 0.787058029916593,
+      "phase" : 3,
+      "reached" : 10,
+      "share" : 1,
+      "survivalMeaning" : "Our case was not ended by an application the other side moved.",
+      "survived" : 10,
+      "title" : "Early disposal and interim relief"
+    },
+    {
+      "cumulative" : 1,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Disclosure, witness statements (PD 57AC) and expert reports",
+      "low" : 0,
+      "phase" : 4,
+      "reached" : 0,
+      "share" : 0,
+      "survivalMeaning" : "Our case did not end adversely in this phase.",
+      "survived" : 0,
+      "title" : "Evidence"
+    },
+    {
+      "cumulative" : 1,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Pre-trial review",
+      "low" : 0,
+      "phase" : 5,
+      "reached" : 0,
+      "share" : 0,
+      "survivalMeaning" : "Our case was not ended by an application the other side moved.",
+      "survived" : 0,
+      "title" : "Late dispositive gates"
+    },
+    {
+      "cumulative" : 1,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Trial",
+      "low" : 0,
+      "phase" : 6,
+      "reached" : 0,
+      "share" : 0,
+      "survivalMeaning" : "Our case did not end adversely in this phase.",
+      "survived" : 0,
+      "title" : "Hearing"
+    },
+    {
+      "cumulative" : 0.4,
+      "endedAdversely" : 6,
+      "high" : 0.6483614021398783,
+      "label" : "Judgment",
+      "low" : 0.1942269918768033,
+      "phase" : 7,
+      "reached" : 10,
+      "share" : 0.4,
+      "survivalMeaning" : "We prevailed on the merits: a net award in our favour.",
+      "survived" : 4,
+      "title" : "Decision"
+    },
+    {
+      "cumulative" : 0.4,
+      "endedAdversely" : 0,
+      "high" : 1,
+      "label" : "Consequentials and costs hearing; permission to appeal",
+      "low" : 0,
+      "phase" : 8,
+      "reached" : 0,
+      "share" : 0,
+      "survivalMeaning" : "Our case did not end adversely in this phase.",
+      "survived" : 0,
+      "title" : "Post-decision"
+    }
+  ],
+  "totalCostUSD" : 54.971695000000004,
+  "totalModelCalls" : 136,
+  "unanimousButWrongNote" : "Agreement across runs is not confidence. Every run uses the same record, the same case theory and similar models, so runs can agree because they share the same blind spot. A unanimous result tells you the simulation is stable under the variations it drew, not that a real tribunal will decide that way.",
+  "vulnerabilities" : [
+    {
+      "appearances" : 10,
+      "changedRulingRate" : 0.6,
+      "description" : "Notices 1 and 2 named seven warranties 'amongst others' and reserved a right to add more later (DOC-13 ¶4, ¶5). B1.4, B2.1.2, B2.1.3, B2.2.2 and B2.5.2 were first identified in the particulars (DOC-13 ¶16; F27). The judge held that complaints about accounts, filings and material adverse change were of a different nature from the funding over-claim notified, and nothing showed they could not have been identified in April or June 2022 (DOC-11 ¶11). The fresh-notice fallback failed because proceedings must follow a notice (DOC-14 ¶23). The estoppel based on the conditional 16 June 2022 letter also failed (DOC-13 ¶17; DOC-15 ¶17). I2 is the only ruling that went against HEG. It removed the accounts warranties as an absolute fallback if B5.2.2(a) had been read as knowledge-qualified.",
+      "docIds" : [
+        "DOC-10",
+        "DOC-11",
+        "DOC-12",
+        "DOC-13",
+        "DOC-14",
+        "DOC-15",
+        "DOC-19"
+      ],
+      "elementId" : "I2.E1",
+      "exploitedBy" : [
+        "decision_maker",
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 1,
+      "id" : "V-five-warranties-unnotified",
+      "issueId" : "I2",
+      "severity" : "High",
+      "suggestedFix" : "At the time: serve a supplementary para 1.2 notice naming every warranty before the 18-month deadline (29 April 2023) and issue and serve proceedings on it within eight months (DOC-19 ¶5). For future work: notices should list every arguably engaged warranty by number, with a short explanation of why each was breached. An appeal is not realistic because the ruling rests on construction of the notices' content.",
+      "title" : "Five warranties first named in the particulars are barred for want of notice"
+    },
+    {
+      "appearances" : 10,
+      "changedRulingRate" : 0,
+      "description" : "The claim form was issued and left at the notice address at 14:57 on 14 February 2023, while the Defendants were away (DOC-12 ¶20-¶25). The Defendants argued that 'by' excluded the day, that 'unless proved otherwise' allowed them to rebut deemed delivery (DOC-11 ¶19), and that CPR 6.14 deemed service on 16 February (DOC-14 ¶13-¶14). HEG won I1, but it was the only point that could have defeated the whole claim and carried the counterclaim. Delivery to solicitors who were not authorised to accept service added nothing (DOC-14 ¶12).",
+      "docIds" : [
+        "DOC-11",
+        "DOC-12",
+        "DOC-14",
+        "DOC-19"
+      ],
+      "elementId" : "I1.E2",
+      "exploitedBy" : [
+        "opposing_counsel",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 1,
+      "id" : "V-service-on-last-day-no-margin",
+      "issueId" : "I1",
+      "severity" : "High",
+      "suggestedFix" : "Issue and serve well before the contractual deadline. Obtain written confirmation that the solicitors will accept service, or agree a further variation. Personally serve both Vendors. Keep evidence of delivery.",
+      "title" : "Issue and service left to the final day, with no margin against the clause 13.3 and CPR 6.14 arguments"
+    },
+    {
+      "appearances" : 5,
+      "changedRulingRate" : 1,
+      "description" : "HEG argued that the claim form, which identified all the warranties, was a fresh para 1.2 notice (DOC-14 ¶22; DOC-15 ¶14). The tribunal accepted that para 1.4 requires proceedings to follow a notice, and no further notice followed by proceedings was given in that order (DOC-14 ¶23; DOC-15 ¶16).",
+      "docIds" : [
+        "DOC-13",
+        "DOC-14",
+        "DOC-15",
+        "DOC-19"
+      ],
+      "elementId" : "I2.E4",
+      "exploitedBy" : [
+        "decision_maker",
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.5,
+      "id" : "V-claim-form-as-fresh-notice-back-to-front",
+      "issueId" : "I2",
+      "severity" : "High",
+      "suggestedFix" : "Serve a standalone notice naming all the warranties before the 18-month date, then commence or amend proceedings within eight months of it, so the sequence is notice first and proceedings second.",
+      "title" : "Fallback that the claim form was a fresh notice was rejected as back to front"
+    },
+    {
+      "appearances" : 5,
+      "changedRulingRate" : 1,
+      "description" : "HEG relied on the Vendors' solicitors' letter saying 'then the issue falls away' (DOC-13 ¶17). The tribunal held that the letter was conditional on pre-action protocol compliance and made no clear statement that the Vendors would not rely on para 1.2. The Defendants also invoked clause 11.4, which requires variation or waiver in writing (DOC-15 ¶17; DOC-11 ¶7). HEG treated an ambiguous letter as a reason not to serve a cheap curative notice.",
+      "docIds" : [
+        "DOC-11",
+        "DOC-13",
+        "DOC-15"
+      ],
+      "elementId" : "I2.E3",
+      "exploitedBy" : [
+        "decision_maker"
+      ],
+      "fixable" : true,
+      "frequency" : 0.5,
+      "id" : "V-estoppel-letter-conditional",
+      "issueId" : "I2",
+      "severity" : "High",
+      "suggestedFix" : "When the other side raises any point on identifying warranties, cure it at once by serving a further notice instead of relying on estoppel. Alternatively, obtain a written waiver that complies with clause 11.4.",
+      "title" : "Estoppel based on the 16 June 2022 letter failed because the letter was conditional"
+    },
+    {
+      "appearances" : 10,
+      "changedRulingRate" : 0,
+      "description" : "Both experts agree there is no direct comparable, and that synergies might support more than 3-4x (DOC-38 ¶9-¶10). Mr Hartley accepted that Birchwood and Meadowbank reflected weak infrastructure and HEG's bargaining position (DOC-36 ¶20). Mrs Ferris accepted that the clean 2018 audit was not material to agreeing 5.5x (DOC-34 ¶6). HEG moved quickly from 5.0x to 5.5x (DOC-32 ¶3). The judge applied 5.0x, Mr Lowe's floor (DOC-37 ¶19).",
+      "docIds" : [
+        "DOC-13",
+        "DOC-30",
+        "DOC-31",
+        "DOC-32",
+        "DOC-34",
+        "DOC-36",
+        "DOC-37",
+        "DOC-38"
+      ],
+      "elementId" : "I8.E3",
+      "exploitedBy" : [
+        "decision_maker"
+      ],
+      "fixable" : true,
+      "frequency" : 1,
+      "id" : "V-pleaded-3x-multiplier-unsupported",
+      "issueId" : "I8",
+      "severity" : "Medium",
+      "suggestedFix" : "Develop evidence of how the market prices risk on funding-dependent providers (broker or M&A evidence, discounts in transactions with audit findings). Present a multiplier case that does not double-count the MEBITDA adjustment.",
+      "title" : "The 3x multiple depends on Birchwood and Meadowbank, which HEG's own witnesses undermined"
+    },
+    {
+      "appearances" : 10,
+      "changedRulingRate" : 0,
+      "description" : "Paragraphs 52(d)-(e) of the particulars deduct the whole Over-Claimed Sum from MEBITDA as if it recurred forever and apply a 3x multiple (DOC-30 ¶11-¶13; F63). Mr Hartley expressly did not support that deduction (DOC-36 ¶8) and used a different route instead: a Retention Factor, GCSE costs and a net-cash deduction. HEG did not amend, despite reserving the right to do so (DOC-30 ¶13). That exposed it to the pleading objection and the 'opened his mouth too wide' argument (DOC-31 ¶19, ¶21). The judge rejected the pleaded case and assessed within the pleaded total at his own figures. The gross award was £4,578,325 against £10,180,040 claimed.",
+      "docIds" : [
+        "DOC-30",
+        "DOC-31",
+        "DOC-36",
+        "DOC-37",
+        "DOC-38"
+      ],
+      "elementId" : "I8.E2",
+      "exploitedBy" : [
+        "decision_maker"
+      ],
+      "fixable" : true,
+      "frequency" : 1,
+      "id" : "V-pleaded-mebitda-unsupported-by-own-expert",
+      "issueId" : "I8",
+      "severity" : "Medium",
+      "suggestedFix" : "Amend paragraph 52 promptly after expert reports are exchanged so the pleading follows the expert's methodology. Plead alternative MEBITDA routes (recurring retention and GCSE effects, plus a one-off net-cash adjustment) and a range of multiples.",
+      "title" : "Pleaded quantum (permanent deduction of £1,247,680 at 3x) not supported by HEG's own expert and never amended"
+    },
+    {
+      "appearances" : 10,
+      "changedRulingRate" : 0,
+      "description" : "The earn-out letter blames the ERG cessation and does not mention funding compliance (DOC-06 ¶3). The 'dead duck' email was sent before the audit findings (DOC-23 ¶3, ¶5). The Post Acquisition Review says the rationale 'remains intact' (DOC-06 ¶13). There was no goodwill impairment, and the claim was recorded as a contingent asset (DOC-37 ¶15-¶18). Mr Deane called it a 'good business' (DOC-34 ¶20). This supported Mr Lowe's 5.0x floor and no-heightened-risk view.",
+      "docIds" : [
+        "DOC-06",
+        "DOC-23",
+        "DOC-31",
+        "DOC-34",
+        "DOC-37"
+      ],
+      "elementId" : "I8.E4",
+      "exploitedBy" : [
+        "opposing_counsel",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 1,
+      "id" : "V-post-spa-documents-blame-erg",
+      "issueId" : "I8",
+      "severity" : "Medium",
+      "suggestedFix" : "Explain each document in witness evidence, separating trading effects from compliance effects. Rely on the January 2023 budget's link between the reduced contract value and the Clawback (DOC-06 ¶8).",
+      "title" : "HEG's post-completion documents attribute the downturn to ERG and describe the business as sound"
+    },
+    {
+      "appearances" : 9,
+      "changedRulingRate" : 0,
+      "description" : "His witness statement described sampling files. Orally he said he did none (DOC-26 ¶3; F45). He accepted that the PDSAT showed nesting and that H31 raised a question (DOC-26 ¶6, ¶9). Mr Deane expected him to audit English funding (DOC-26 ¶29). HEG was protected by the 'and' construction and the exclusion of constructive knowledge.",
+      "docIds" : [
+        "DOC-20",
+        "DOC-21",
+        "DOC-23",
+        "DOC-24",
+        "DOC-26",
+        "DOC-29"
+      ],
+      "elementId" : "I7.E2",
+      "exploitedBy" : [
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.9,
+      "id" : "V-ashby-mini-audit-retraction",
+      "issueId" : "I7",
+      "severity" : "Medium",
+      "suggestedFix" : "Review witness statements rigorously against documents and recollection before service, in line with PD 57AC, so there are no concessions in cross-examination.",
+      "title" : "Mr Ashby withdrew his 'mini-audit' evidence, damaging the key due-diligence witness"
+    },
+    {
+      "appearances" : 9,
+      "changedRulingRate" : 0,
+      "description" : "The 0.81451 Retention Factor comes from AY21\/22 and was not known until March 2022. The GCSE costs are annualised 2024 figures (DOC-36 ¶6-¶7, ¶11). Mr Hartley accepted that his figures would move if early leaving drove the fall in retention (DOC-36 ¶15-¶16). HEG's own witness Mr Kerr accepted that the 2022 redundancies could have been a factor in students leaving (DOC-29 ¶21). Mr Lowe added an inflation point of about 15% (DOC-37 ¶11). The judge cut the recurring MEBITDA reduction to £500,000 for these reasons.",
+      "docIds" : [
+        "DOC-02",
+        "DOC-29",
+        "DOC-31",
+        "DOC-35",
+        "DOC-36",
+        "DOC-37",
+        "DOC-38"
+      ],
+      "elementId" : "I8.E2",
+      "exploitedBy" : [
+        "decision_maker",
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.9,
+      "id" : "V-hartley-hindsight-proxies",
+      "issueId" : "I8",
+      "severity" : "Medium",
+      "suggestedFix" : "Obtain contemporaneous evidence of retention and GCSE costs that a buyer could have estimated in October 2021, ideally from an independent funding-rules expert (the gap identified at DOC-31 ¶13). Prepare Mr Kerr so he can separate the effect of the redundancies from the effect of the compliance changes.",
+      "title" : "Hartley's MEBITDA rests on post-SPA proxies (AY21\/22 Retention Factor, 2024 GCSE costs)"
+    },
+    {
+      "appearances" : 9,
+      "changedRulingRate" : 0,
+      "description" : "Notice 2 stated an unhedged figure using the 5.5 multiplier (DOC-13 ¶13), and the claim form repeated it (DOC-12 ¶20). This invited the argument for a cap (DOC-15 ¶20, ¶23). It also undercut HEG's later argument for a lower multiplier, because HEG had applied 5.5x after the audit findings.",
+      "docIds" : [
+        "DOC-12",
+        "DOC-13",
+        "DOC-15",
+        "DOC-30",
+        "DOC-31"
+      ],
+      "elementId" : "I10.E2",
+      "exploitedBy" : [
+        "decision_maker",
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.9,
+      "id" : "V-notice2-will-therefore-be",
+      "issueId" : "I10",
+      "severity" : "Medium",
+      "suggestedFix" : "Frame notified estimates as provisional minimums with an express reservation on the multiplier, and serve an updated estimate once valuation advice is available.",
+      "title" : "Notice 2 and the claim form said the claim 'will be' £6,862,240 at 5.5x"
+    },
+    {
+      "appearances" : 8,
+      "changedRulingRate" : 0,
+      "description" : "The 12 October 2021 email (DOC-18 ¶1), the decision not to audit English funding in reliance on SPA protection (DOC-21 ¶2, ¶5), and Mrs Ferris's '£30 million risk' (DOC-18 ¶10) supported the Defendants' exclusivity argument and their argument that a wider indemnity would leave price unaffected (DOC-37 ¶14). HEG won I3 on summary judgment, but the material still weighed on quantum.",
+      "docIds" : [
+        "DOC-11",
+        "DOC-16",
+        "DOC-18",
+        "DOC-21",
+        "DOC-31",
+        "DOC-36",
+        "DOC-37"
+      ],
+      "elementId" : "I3.E3",
+      "exploitedBy" : [
+        "opposing_counsel",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 0.8,
+      "id" : "V-known-risks-email-no-english-audit",
+      "issueId" : "I3",
+      "severity" : "Medium",
+      "suggestedFix" : "Draft so that negotiation correspondence describes indemnities as additional to warranty protection. At trial, put forward consistent evidence on 'generic risk' from the lawyers involved rather than from Mr Deane, who had no recollection (DOC-18 ¶5).",
+      "title" : "HEG's solicitors described the indemnity as cover for 'known risks'"
+    },
+    {
+      "appearances" : 7,
+      "changedRulingRate" : 0,
+      "description" : "The Agreed List grouped B5.2.2 as a whole with the knowledge-based warranties (DOC-24 ¶19). The Defendants also attacked HEG's inconsistency over 'and' (DOC-24 ¶20-¶21). HEG had to argue that the List was there only for convenience (DOC-25 ¶26). The judge read limb (a) as absolute (DOC-10 ¶14), but every route to recovery depended on that point.",
+      "docIds" : [
+        "DOC-10",
+        "DOC-15",
+        "DOC-18",
+        "DOC-24",
+        "DOC-25"
+      ],
+      "elementId" : "I6.E1",
+      "exploitedBy" : [
+        "opposing_counsel",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 0.7,
+      "id" : "V-agreed-list-treats-b522-as-knowledge-based",
+      "issueId" : "I6",
+      "severity" : "Medium",
+      "suggestedFix" : "Do not agree case-management documents that mischaracterise the Key Warranty. Record expressly that B5.2.2(a) is absolute and B5.2.2(b) is knowledge-based.",
+      "title" : "HEG agreed a List of Issues that treats B5.2.2 as knowledge-based"
+    },
+    {
+      "appearances" : 6,
+      "changedRulingRate" : 0,
+      "description" : "Mr Hartley deducted the full £1,247,464 from net cash and gave no credit for Unfunded Learner Value (DOC-36 ¶17-¶18). HEG's own evidence was that it obtained the offset (DOC-29 ¶4-¶5; DOC-03 ¶18). The judge measured the one-off at £783,325, the sum actually repaid. That approach also brings the indemnity credit into play and narrows the net recovery.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-11",
+        "DOC-17",
+        "DOC-23",
+        "DOC-29",
+        "DOC-31",
+        "DOC-36"
+      ],
+      "elementId" : "I8.E4",
+      "exploitedBy" : [
+        "decision_maker",
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.6,
+      "id" : "V-net-cash-gross-overclaim-no-ulv-credit",
+      "issueId" : "I8",
+      "severity" : "Medium",
+      "suggestedFix" : "Lead evidence on why a buyer in October 2021 could not have counted on the non-standard offset, and on the risk of earlier years being audited, so that the one-off reflects ex ante exposure rather than the outcome actually achieved.",
+      "title" : "Historic net-cash adjustment cut to £783,325 because the non-deduction of Unfunded Learner Value was unpersuasive"
+    },
+    {
+      "appearances" : 5,
+      "changedRulingRate" : 0,
+      "description" : "The Defendants argued that B5.2.1 covers only statute and regulation, not contractual Funding Rules (DOC-24 ¶22). B7.2.7 concerns expenditure that a contract 'involves' (DOC-10 ¶15). The judge did not decide B5.2.1. B7.2.7 succeeded only on the contractual clawback mechanism (DOC-25 ¶28). With the accounts warranties barred, HEG had little protection if B5.2.2(a) had failed.",
+      "docIds" : [
+        "DOC-10",
+        "DOC-24",
+        "DOC-25",
+        "DOC-36"
+      ],
+      "elementId" : "I6.E3",
+      "exploitedBy" : [
+        "decision_maker",
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.5,
+      "id" : "V-b521-b727-strained-fit",
+      "issueId" : "I6",
+      "severity" : "Medium",
+      "suggestedFix" : "Keep the accounts warranties alive through proper notice (see the unnotified-warranties-barred weakness). Build B5.2.1 on the statutory basis for the Agency's funding, with documents.",
+      "title" : "Absolute fallbacks B5.2.1 and B7.2.7 are an awkward fit"
+    },
+    {
+      "appearances" : 5,
+      "changedRulingRate" : 0,
+      "description" : "The judge rested the knowledge finding on Mr Pritchard's admissions about the Condition of Funding (DOC-27 ¶14, ¶20, ¶22). On planned hours he limited the finding to knowledge of the general approach, not paragraph 119. He also rejected HEG's submission that Mr Pritchard's evidence was deliberately false (DOC-25 ¶39). If B5.2.2(a) had been read as knowledge-qualified, loss linked to planned hours could have been split off.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-10",
+        "DOC-25",
+        "DOC-27",
+        "DOC-28"
+      ],
+      "elementId" : "I4.E1",
+      "exploitedBy" : [
+        "decision_maker",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 0.5,
+      "id" : "V-vendor-knowledge-limited-to-cof",
+      "issueId" : "I4",
+      "severity" : "Medium",
+      "suggestedFix" : "Develop documentary evidence (SLT minutes, Mr Kerr's account at DOC-28 ¶3-¶7) showing that Mr Pritchard knew the Diploma-planning and nesting practice. Avoid making credibility attacks that cannot be sustained.",
+      "title" : "Vendors' knowledge found mainly on Condition of Funding; planned-hours knowledge limited"
+    },
+    {
+      "appearances" : 4,
+      "changedRulingRate" : 0,
+      "description" : "HEG submitted that Mr Pritchard's evidence was deliberately false (DOC-25 ¶39) while disclaiming any allegation of fraud or dishonesty (DOC-10 ¶20; DOC-25 ¶41). The tribunal made no finding of dishonesty. The inconsistency risked HEG's credibility.",
+      "docIds" : [
+        "DOC-10",
+        "DOC-25",
+        "DOC-27",
+        "DOC-28"
+      ],
+      "elementId" : "I4.E1",
+      "exploitedBy" : [
+        "decision_maker",
+        "opposing_counsel",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 0.4,
+      "id" : "V-deliberately-false-vs-no-fraud",
+      "issueId" : "I4",
+      "severity" : "Medium",
+      "suggestedFix" : "Frame the attack as unreliable evidence or reconstruction after the event, not deliberate falsehood, unless dishonesty is properly pleaded.",
+      "title" : "Submission that Pritchard's evidence was 'deliberately false' sits uneasily with the disclaimer of any fraud allegation"
+    },
+    {
+      "appearances" : 3,
+      "changedRulingRate" : 0,
+      "description" : "The emails of 14 February and 19 March 2022 (DOC-23 ¶3, ¶7-¶8; DOC-29 ¶23) supported the argument that HEG built a claim instead of minimising loss (DOC-24 ¶31-¶32). The judge rejected the argument, but it coloured the attack on quantum.",
+      "docIds" : [
+        "DOC-23",
+        "DOC-24",
+        "DOC-29"
+      ],
+      "elementId" : "I12.E2",
+      "exploitedBy" : [
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.3,
+      "id" : "V-internal-building-a-case-emails",
+      "issueId" : "I12",
+      "severity" : "Medium",
+      "suggestedFix" : "Deal with the emails head-on in Mrs Ferris's and Mr Deane's evidence, tying them to the actual mitigation steps (DOC-29 ¶6-¶8).",
+      "title" : "Internal 'building a case for a claim' emails fed the mitigation and inflated-claim attack"
+    },
+    {
+      "appearances" : 3,
+      "changedRulingRate" : 0,
+      "description" : "HEG said it would accept the sum only on account of the entire claim, or else return it (DOC-17 ¶5, ¶7). The Defendants used this to argue that the basis of payment failed (DOC-16 ¶23). HEG won only because I1 succeeded and the SPA governed the payment.",
+      "docIds" : [
+        "DOC-16",
+        "DOC-17",
+        "DOC-19"
+      ],
+      "elementId" : "I13.E3",
+      "exploitedBy" : [
+        "opposing_counsel",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 0.3,
+      "id" : "V-on-account-letters-undermine-satisfaction",
+      "issueId" : "I13",
+      "severity" : "Medium",
+      "suggestedFix" : "Accept indemnity payments as discharging the indemnity liability, with an express reservation of the warranty claim and an acknowledgment of credit under para 4, rather than offering to return them.",
+      "title" : "HEG's letters offering to return the £783,325 weakened its defence to the counterclaim"
+    },
+    {
+      "appearances" : 3,
+      "changedRulingRate" : 0,
+      "description" : "Mr Hartley reduced net cash by £1,247,464 for one-off AY20\/21 adjustments (DOC-36 ¶17). The Particulars did not plead this, and the tribunal made 'no separate unpleaded net cash deduction'. That was a large component lost purely because of the pleading. The Defendants' points that a decision must stay within the pleaded case and that a claimant who 'opened his mouth too wide' gets little sympathy (DOC-31 ¶19, ¶21) carried weight.",
+      "docIds" : [
+        "DOC-11",
+        "DOC-30",
+        "DOC-31",
+        "DOC-36"
+      ],
+      "elementId" : "I8.E1",
+      "exploitedBy" : [
+        "decision_maker"
+      ],
+      "fixable" : true,
+      "frequency" : 0.3,
+      "id" : "V-unpleaded-net-cash-adjustment",
+      "issueId" : "I8",
+      "severity" : "Medium",
+      "suggestedFix" : "Amend the Particulars to plead the reduction in net cash for one-off liabilities as an alternative head, consistent with the expert evidence.",
+      "title" : "One-off net cash deduction refused as unpleaded"
+    },
+    {
+      "appearances" : 2,
+      "changedRulingRate" : 0,
+      "description" : "HEG's Part 18 response says there were no 538-hour learners before AY19\/20 (DOC-23 ¶13). That weakens HEG's reliance on a six-year look-back to justify a lower multiple (DOC-30 ¶16). The Vendors also say this risk was unpleaded and unexplored at trial (DOC-31 ¶20).",
+      "docIds" : [
+        "DOC-23",
+        "DOC-30",
+        "DOC-31",
+        "DOC-34"
+      ],
+      "elementId" : "I8.E3",
+      "exploitedBy" : [
+        "opposing_counsel",
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 0.2,
+      "id" : "V-earlier-year-exposure-unpleaded",
+      "issueId" : "I8",
+      "severity" : "Low",
+      "suggestedFix" : "Plead and prove the earlier-year exposure from the planned-hours and nesting practice, which on Mr Kerr's evidence went back further, rather than relying on the 538-hour figures.",
+      "title" : "HEG's own Part 18 response limits the earlier-year audit risk"
+    },
+    {
+      "appearances" : 1,
+      "changedRulingRate" : 0,
+      "description" : "The chronology does not show that what was delivered was signed or marked for the attention of the relevant party, as clause 13.1 requires (DOC-11 ¶17; DOC-12 ¶23-24). This was one of the reasons summary judgment was refused. At trial the tribunal said the record showed no developed failure on these points, so they did not change the outcome, but they left HEG's clause 13 alternative under-evidenced.",
+      "docIds" : [
+        "DOC-11",
+        "DOC-12"
+      ],
+      "elementId" : "I1.E2",
+      "exploitedBy" : [
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.1,
+      "id" : "V-clause-13-formalities-unproved",
+      "issueId" : "I1",
+      "severity" : "Low",
+      "suggestedFix" : "Obtain process-server evidence showing that a signed covering notice, marked for Mr Pritchard's attention as Vendors' Representative, accompanied each copy of the claim form.",
+      "title" : "No evidence that the delivery met the clause 13.1 signature and marking requirements"
+    },
+    {
+      "appearances" : 1,
+      "changedRulingRate" : 0,
+      "description" : "Mr Hartley applied the drop in the Retention Factor to the full £5,124,268, which includes £420,352 of Student Financial Support that is not calculated by the Funding Formula (DOC-36 ¶10; DOC-02 ¶5, ¶30). He also ignored the Unfunded Learner Value and gave no credit for the higher funding per learner after Diploma enrolment (DOC-36 ¶18; DOC-06 ¶4).",
+      "docIds" : [
+        "DOC-02",
+        "DOC-06",
+        "DOC-36"
+      ],
+      "elementId" : "I8.E2",
+      "exploitedBy" : [
+        "red_team"
+      ],
+      "fixable" : true,
+      "frequency" : 0.1,
+      "id" : "V-hartley-funding-base-and-ulv-errors",
+      "issueId" : "I8",
+      "severity" : "Low",
+      "suggestedFix" : "Have the expert correct the funding base and either credit the offsetting gains or explain why they should be excluded.",
+      "title" : "Errors in the base figures of Mr Hartley's calculation"
+    },
+    {
+      "appearances" : 1,
+      "changedRulingRate" : 0,
+      "description" : "Both valuation experts said they had no expertise in the Funding Rules and that their figures depend on factual findings (DOC-36 ¶3; DOC-37 ¶3). The Vendors criticised HEG for relying on Mr Ashby and Mr Hartley instead of a funding expert (DOC-31 ¶13). That left the judge to estimate the key inputs roughly.",
+      "docIds" : [
+        "DOC-31",
+        "DOC-36",
+        "DOC-37",
+        "DOC-38"
+      ],
+      "elementId" : "I8.E2",
+      "exploitedBy" : [
+        "opposing_counsel"
+      ],
+      "fixable" : true,
+      "frequency" : 0.1,
+      "id" : "V-no-independent-funding-expert",
+      "issueId" : "I8",
+      "severity" : "Low",
+      "suggestedFix" : "Instruct a funding expert to model the Retention Factor and funding under compliant practices as at October 2021.",
+      "title" : "No independent expert on Funding Agency funding"
+    }
+  ],
+  "warnings" : [
+
+  ]
+}

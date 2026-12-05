@@ -124,6 +124,8 @@ public struct Vote: Codable, Sendable {
     public var reasons: String
     public var decisiveArgumentIds: [String]
     public var confidence: Double?
+    /// The member found for the winner only in part (see `IssueRuling.partial`).
+    public var partial: Bool? = nil
 }
 
 public struct IssueRuling: Codable, Sendable {
@@ -133,11 +135,15 @@ public struct IssueRuling: Codable, Sendable {
     public var unanimous: Bool
     public var awardedAmount: Money?
     public var decisiveArgumentIds: [String]
+    /// The winner succeeded only in part: some of the other side's claims on this issue survive. A partial win on a
+    /// defence or procedural issue does not block the claims that depend on it; the amounts awarded on those claims
+    /// already reflect what survived.
+    public var partial: Bool?
 
     public init(issueId: String, winner: String, votes: [Vote], unanimous: Bool, awardedAmount: Money?,
-                decisiveArgumentIds: [String]) {
+                decisiveArgumentIds: [String], partial: Bool? = nil) {
         self.issueId = issueId; self.winner = winner; self.votes = votes; self.unanimous = unanimous
-        self.awardedAmount = awardedAmount; self.decisiveArgumentIds = decisiveArgumentIds
+        self.awardedAmount = awardedAmount; self.decisiveArgumentIds = decisiveArgumentIds; self.partial = partial
     }
 }
 

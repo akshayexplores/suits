@@ -138,7 +138,8 @@ struct WelcomeView: View {
             guard Snapshots.dir != nil else { return }
             try? await Task.sleep(nanoseconds: 800_000_000)
             Snapshots.capture("00-welcome")
-            state.openSample()
+            if let path = ProcessInfo.processInfo.environment["SUITS_SNAPSHOT_MATTER"] { state.open(URL(fileURLWithPath: path)) }
+            else { state.openSample() }
         }
     }
 

@@ -36,7 +36,8 @@ open build/Suits.app
 ```bash
 swift run suits validate Fixtures/icc-earnout
 swift run suits run Fixtures/icc-earnout --mock --limit 2            # offline wiring check
-swift run suits draft my-matter --text description.txt --fictional  # draft a matter from a description
+swift run suits import my-matter contract.pdf invoices.docx          # add documents to the record first
+swift run suits draft my-matter --text description.txt --fictional  # then draft the case from a description
 ```
 
 ## Repository layout

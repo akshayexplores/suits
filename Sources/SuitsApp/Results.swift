@@ -74,6 +74,10 @@ struct ResultsContext {
     let partyName: (String) -> String
     var agg: Aggregate { results.aggregate }
     var cur: String { agg.currency }
+    /// Chart unit: millions, or for rupees lakh (100,000), or crore for claims of ₹10 crore or more.
+    var chartScale: Double { cur == "INR" ? (matter.amountInDispute.amount >= 1e8 ? 1e7 : 1e5) : 1e6 }
+    var chartUnit: String { cur == "INR" ? (chartScale == 1e7 ? "₹ crore" : "₹ lakh") : "\(cur) millions" }
+    var chartSuffix: String { cur == "INR" ? (chartScale == 1e7 ? " Cr" : " L") : "M" }
     var ours: String { matter.ourSide }
     var them: String { matter.opponent?.id ?? "" }
     func money(_ v: Double) -> String { Cash.compact(v, cur) }
@@ -470,10 +474,10 @@ struct PivotChart: View {
     var body: some View {
         let solid = ctx.agg.sensitivity.filter { !$0.lowData }
         let thin = ctx.agg.sensitivity.filter(\.lowData)
-        let rows = solid.map { Row(id: $0.issueId, label: "\($0.issueId) \($0.title.shortened(38))", lose: $0.evIfLose / 1e6, win: $0.evIfWin / 1e6) }
+        let rows = solid.map { Row(id: $0.issueId, label: "\($0.issueId) \($0.title.shortened(38))", lose: $0.evIfLose / ctx.chartScale, win: $0.evIfWin / ctx.chartScale) }
         VStack(alignment: .leading, spacing: 10) {
             Heading("What moves the result",
-                    "Average merits result for \(ctx.partyName(ctx.ours)) in runs where each issue was lost (grey dot) and won (blue dot), in \(ctx.cur) millions.")
+                    "Average merits result for \(ctx.partyName(ctx.ours)) in runs where each issue was lost (grey dot) and won (blue dot), in \(ctx.chartUnit).")
             if rows.isEmpty {
                 Text("No issue went both ways often enough to compare.").foregroundStyle(.secondary)
             } else {
@@ -483,7 +487,7 @@ struct PivotChart: View {
                     PointMark(x: .value("Lost", r.lose), y: .value("Issue", r.label)).foregroundStyle(.gray).symbolSize(90)
                     PointMark(x: .value("Won", r.win), y: .value("Issue", r.label)).foregroundStyle(.blue).symbolSize(90)
                 }
-                .chartXAxis { AxisMarks { v in AxisGridLine(); AxisValueLabel { Text(String(format: "%.1fM", v.as(Double.self) ?? 0)) } } }
+                .chartXAxis { AxisMarks { v in AxisGridLine(); AxisValueLabel { Text(String(format: "%.1f", v.as(Double.self) ?? 0) + ctx.chartSuffix) } } }
                 .frame(height: CGFloat(rows.count) * 40 + 30)
             }
             if !thin.isEmpty {
@@ -506,8 +510,8 @@ struct MoneyTab: View {
     var points: [Point] {
         ctx.results.baseRuns.filter { $0.outcome.endReason != .aborted }.flatMap { r -> [Point] in
             let o = r.outcome
-            return [Point(id: "m\(o.runIndex)", series: "Merits only", value: ctx.merits(o) / 1e6, run: o.runIndex),
-                    Point(id: "c\(o.runIndex)", series: "Including costs", value: ctx.inclCosts(o) / 1e6, run: o.runIndex)]
+            return [Point(id: "m\(o.runIndex)", series: "Merits only", value: ctx.merits(o) / ctx.chartScale, run: o.runIndex),
+                    Point(id: "c\(o.runIndex)", series: "Including costs", value: ctx.inclCosts(o) / ctx.chartScale, run: o.runIndex)]
         }
     }
 
@@ -517,7 +521,7 @@ struct MoneyTab: View {
             // An offer is a payment to the claimant either way; flip it if we are the respondent.
             let toUs = ctx.ours == ctx.matter.claimant?.id ? o.amount.amount : -o.amount.amount
             return OfferMark(id: o.id, label: "\(o.id) \(o.from == ctx.ours ? "our" : "their") \(o.type.rawValue.replacingOccurrences(of: "_", with: " "))",
-                             value: toUs / 1e6)
+                             value: toUs / ctx.chartScale)
         }
     }
 
@@ -527,7 +531,7 @@ struct MoneyTab: View {
             VStack(alignment: .leading, spacing: 26) {
                 VStack(alignment: .leading, spacing: 10) {
                     Heading("Result in each run",
-                            "Each dot is one run, from \(ctx.partyName(ctx.ours))'s side (positive = paid to us), in \(ctx.cur) millions. Dashed lines mark the offers made.")
+                            "Each dot is one run, from \(ctx.partyName(ctx.ours))'s side (positive = paid to us), in \(ctx.chartUnit). Dashed lines mark the offers made.")
                     Chart {
                         RuleMark(x: .value("Zero", 0)).foregroundStyle(.secondary)
                         ForEach(offers) { o in
@@ -540,10 +544,10 @@ struct MoneyTab: View {
                                 .symbolSize(70).opacity(0.75)
                         }
                     }
-                    .chartXAxis { AxisMarks { v in AxisGridLine(); AxisValueLabel { Text(String(format: "%.0fM", v.as(Double.self) ?? 0)) } } }
+                    .chartXAxis { AxisMarks { v in AxisGridLine(); AxisValueLabel { Text(String(format: "%.0f", v.as(Double.self) ?? 0) + ctx.chartSuffix) } } }
                     .frame(height: 170)
                     if !offers.isEmpty {
-                        Text("Dashed lines: " + offers.map { "\($0.label) at \(ctx.money($0.value * 1e6))" }.joined(separator: "; ") + ".")
+                        Text("Dashed lines: " + offers.map { "\($0.label) at \(ctx.money($0.value * ctx.chartScale))" }.joined(separator: "; ") + ".")
                             .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                     }
 
@@ -620,7 +624,7 @@ struct SettlementSection: View {
             if !s.afterGate.isEmpty {
                 Text("After each application (claimant's value / respondent's value):").font(.callout).padding(.top, 4)
                 ForEach(Array(s.afterGate.enumerated()), id: \.offset) { _, g in
-                    Text("• \(g.gate.prefix(1).uppercased() + g.gate.dropFirst()), \(g.outcome.rawValue.replacingOccurrences(of: "_", with: " ")) in \(g.runs) runs: \(ctx.money(g.claimantEV)) / \(ctx.money(g.respondentEV))"
+                    Text("• \(g.gate.prefix(1).uppercased() + g.gate.dropFirst()), \(g.outcome.rawValue.replacingOccurrences(of: "_", with: " ")) in \(g.runs) run\(g.runs == 1 ? "" : "s"): \(ctx.money(g.claimantEV)) / \(ctx.money(g.respondentEV))"
                          + (g.runs < 3 ? " (few runs: anecdotal)" : ""))
                         .font(.callout).fixedSize(horizontal: false, vertical: true)
                 }

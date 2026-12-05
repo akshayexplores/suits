@@ -66,6 +66,8 @@ public struct IssueVoteOut: Codable, Sendable {
     public var reasons: String
     public var decisiveArgumentIds: [String]
     public var confidence: Double
+    /// True when the winner succeeds only in part: some of the other side's claims or heads of loss on this issue survive.
+    public var partial: Bool?
 }
 
 public struct AwardVoteOut: Codable, Sendable { public var issues: [IssueVoteOut] }
@@ -209,6 +211,10 @@ enum Schema {
     static let awardVote = render(obj(["issues": arr(obj([
         "issueId": str(), "winner": str(enumValues: ["Party A", "Party B"]),
         "awardedAmount": nullableNum("For a monetary issue won by the party claiming it: the amount awarded; else null"),
+        "partial": [
+            "type": "boolean",
+            "description": "True if the winner succeeds on this issue only in part, so that some of the other side's claims, warranties or heads of loss on it survive (for example a time bar that defeats some claims but not others); false if the issue is decided outright",
+        ],
         "reasons": str("Reasons in 3-8 sentences, citing the record"),
         "decisiveArgumentIds": arr(str()), "confidence": num(),
     ]))]))

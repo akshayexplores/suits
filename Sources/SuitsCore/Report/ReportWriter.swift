@@ -163,9 +163,15 @@ struct Memo {
     let runs: [ReportWriter.RunFiles]
     let whatIfs: [(WhatIf, Aggregate)]
 
-    /// Compact money for the memo: USD 18.00M, USD 450k, −USD 3.20M.
+    /// Compact money for the memo: USD 18.00M, USD 450k, −USD 3.20M; rupees in crore and lakh.
     func money(_ v: Double) -> String {
         let r = v.rounded(), a = abs(r)
+        if agg.currency == "INR" {
+            // Indian readers count in lakh (100,000) and crore (10,000,000): ₹1.62 Cr, ₹37.3 L.
+            let body = a >= 10_000_000 ? String(format: "%.2f Cr", a / 10_000_000)
+                : a >= 100_000 ? String(format: "%.1f L", a / 100_000) : String(format: "%.0f", a)
+            return "\(r < 0 ? "−" : "")₹\(body)"
+        }
         let body = a >= 1_000_000 ? String(format: "%.2fM", a / 1_000_000) : a >= 10_000 ? String(format: "%.0fk", a / 1000) : String(format: "%.0f", a)
         return "\(r < 0 ? "−" : "")\(agg.currency) \(body)"
     }

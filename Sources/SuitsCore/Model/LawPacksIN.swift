@@ -9,6 +9,11 @@ extension LawPacks {
 An agreement is an enforceable contract if made with the free consent of competent parties, for a lawful consideration and object, and not expressly declared void.
 Source: https://indiacode.gov.in/handle/123456789/531390
 
+## s.27 Indian Contract Act, 1872 — Agreements in restraint of trade
+An agreement that restrains anyone from exercising a lawful profession, trade or business is void to that extent. The only statutory exception lets a seller of a business's goodwill agree not to carry on a similar business within specified local limits, so long as the buyer carries on the business.
+Case law: a restraint that operates only while the contract or employment lasts is generally not caught by s.27, while restraints after it ends usually are (Niranjan Shankar Golikari v Century Spinning, SC 1967). Confidentiality obligations are treated separately from restraint of trade.
+Source: https://indiacode.gov.in/handle/123456789/496413 (whole Act)
+
 ## s.70 Indian Contract Act, 1872 — Payment for a benefit received
 Someone who lawfully does something or delivers goods for another, not intending to do so free, can claim compensation or return of the thing if the other enjoys the benefit. The usual fallback for unpaid work where there is no clear contract.
 Source: https://indiacode.gov.in/handle/123456789/531444

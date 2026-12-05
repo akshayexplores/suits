@@ -1,0 +1,81 @@
+{
+  "children" : [
+    {
+      "children" : [
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 2664072.25,
+          "id" : "root.1.1",
+          "kind" : "leaf",
+          "label" : "Granted in part; case continues",
+          "payoff" : 2664072.25,
+          "probability" : 0.4444444444444444,
+          "probabilityHigh" : 0.6965233397557542,
+          "probabilityLow" : 0.21804705127977436,
+          "runs" : 4
+        },
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 1771671,
+          "id" : "root.1.2",
+          "kind" : "leaf",
+          "label" : "Refused or not raised; case continues",
+          "payoff" : 1771671,
+          "probability" : 0.5555555555555556,
+          "probabilityHigh" : 0.7819529487202257,
+          "probabilityLow" : 0.30347666024424585,
+          "runs" : 5
+        }
+      ],
+      "expectedValue" : 2168293.777777778,
+      "id" : "root.1",
+      "kind" : "chance",
+      "label" : "Granted in part; case continues",
+      "probability" : 0.9,
+      "probabilityHigh" : 0.977365091269133,
+      "probabilityLow" : 0.6522813326641417,
+      "question" : "Early disposal and interim relief: application on I6 Breach: were the warranties relied on untrue at the SPA date? moved by Harbourside Education Group Ltd",
+      "runs" : 9
+    },
+    {
+      "children" : [
+
+      ],
+      "expectedValue" : 0,
+      "id" : "root.2",
+      "kind" : "leaf",
+      "label" : "Refused or not raised; case continues",
+      "payoff" : 0,
+      "probability" : 0.1,
+      "probabilityHigh" : 0.34771866733585843,
+      "probabilityLow" : 0.02263490873086721,
+      "runs" : 1
+    }
+  ],
+  "expectedValue" : 1951464.4000000001,
+  "id" : "root",
+  "kind" : "chance",
+  "label" : "Start",
+  "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Harbourside Education Group Ltd's side. Costs are excluded. 1 less frequent gate(s) were left out and averaged into the leaves. A variable with only one observed outcome on a path is collapsed.",
+  "probability" : 1,
+  "probabilityHigh" : 1,
+  "probabilityLow" : 1,
+  "question" : "Early disposal and interim relief: application on I3 Does the Funding Indemnity preclude a warranty claim for the Clawback? moved by Harbourside Education Group Ltd",
+  "riskNeutralValue" : [
+    {
+      "partyId" : "P1",
+      "role" : "claimant",
+      "value" : 1951464.4000000001
+    },
+    {
+      "partyId" : "P2",
+      "role" : "respondent",
+      "value" : -1951464.4000000001
+    }
+  ],
+  "runs" : 10
+}

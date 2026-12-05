@@ -264,7 +264,7 @@ enum Fmt {
         let f = NumberFormatter()
         f.numberStyle = .decimal
         f.maximumFractionDigits = 0
-        f.locale = Locale(identifier: "en_US")
+        f.locale = Locale(identifier: m.currency == "INR" ? "en_IN" : "en_US")   // INR 1,62,00,000
         return "\(m.currency) \(f.string(from: NSNumber(value: m.amount)) ?? String(m.amount))"
     }
 }

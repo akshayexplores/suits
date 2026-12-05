@@ -18,6 +18,9 @@ usage:
       --no-narrative    skip the model-written summary in the memo
       --out DIR         output folder (default: <matter>/runs/<timestamp>)
   suits report <matter-folder> <runs-folder> [--mock] [--no-narrative]
+  suits import <matter-folder> FILE... [--by P1|P2]
+                                               add documents (PDF, Word, text, Markdown, HTML) to the
+                                               record; creates the folder if needed. Default: our side
   suits draft <new-folder> --text FILE [--side claimant|respondent] [--fictional] [--mock]
                                                draft a matter from a plain description, as the app's
                                                "Describe your dispute" does
@@ -115,6 +118,28 @@ case "run":
         print("Memo: \(r.memoURL.path)")
         print("Model calls: \(log.calls), cost $\(String(format: "%.2f", log.costUSD))")
     } catch { fail("Report failed: \(error)") }
+
+case "import":
+    guard args.count >= 3 else { fail(usage) }
+    let url = URL(fileURLWithPath: args[1]).standardizedFileURL
+    try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    var m = (try? MatterFolder.load(url))?.matter
+        ?? Matter.blank(id: url.lastPathComponent.lowercased().replacingOccurrences(of: " ", with: "-"), title: "Draft")
+    let by = value(args, "--by") ?? m.ourSide
+    var skip = Set<Int>()
+    if let i = args.firstIndex(of: "--by") { skip = [i, i + 1] }
+    var problems = 0
+    for (i, path) in args.enumerated().dropFirst(2) where !skip.contains(i) {
+        let id = Ids.next("DOC-", m.documents.map(\.id), width: 2)
+        do {
+            let (ref, count) = try RecordImporter.importFile(URL(fileURLWithPath: path), into: url, id: id, producedBy: by)
+            m.documents.append(ref)
+            print("\(id): \(ref.title) (\(count) paragraphs)")
+            if count == 0 { problems += 1; print("  warning: no paragraphs found") }
+        } catch { problems += 1; print("error: \(path): \(error)") }
+    }
+    do { try MatterStore.save(m, to: url) } catch { fail("Could not save matter: \(error)") }
+    print("\(m.documents.count) documents in the record\(problems > 0 ? ", \(problems) with problems" : "").")
 
 case "draft":
     guard args.count >= 2, let textPath = value(args, "--text"),
