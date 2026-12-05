@@ -51,5 +51,9 @@ func guidedSelfTests(_ base: MatterFolder) async -> [String] {
     expect(m.currency == "EUR" && m.amountInDispute.currency == "EUR", "draft currency applied")
     expect(m.issues.first?.elements.first?.id == "I1.E1", "draft issue elements get ids")
     expect(m.facts.first?.id == "F01", "draft facts get ids")
+    expect(m.budget.ourCostToCompletion.amount == 30000 && m.budget.ourCostToCompletion.currency == "EUR", "draft cost estimates applied")
+    expect(IntakeAssistant.shortName("Brightline GmbH (Munich), acting on a resolution of its sole shareholder Brightline Technologies Pvt Ltd") == "Brightline GmbH",
+           "long party names are cut to the legal name")
+    expect(IntakeAssistant.shortName("Former managing director") == "Former managing director", "short party names are kept")
     return f
 }

@@ -45,12 +45,18 @@ public struct IntakeAssistant: Sendable {
         public var openQuestions: [String]
         public var urgentSteps: [String]
         public var plainExplanation: String
+        /// Rough legal costs to the end of the case, in the matter currency. Estimates for the user to check with a lawyer.
+        public struct DCosts: Codable, Sendable {
+            public var ourCostToCompletion: Double; public var theirCostToCompletion: Double
+            public var courtOrTribunalFees: Double; public var basis: String
+        }
+        public var costEstimate: DCosts?
     }
 
     static var schema: String {
         let S = Schema.self
         let party = S.obj([
-            "name": S.str("Name as given in the description"),
+            "name": S.str("Short legal name only, as it would appear in a case title, e.g. 'Brightline GmbH' or 'Former managing director'. At most six words: no roles, explanations or brackets (put those in goals)"),
             "role": S.str(nil, enumValues: ["claimant", "respondent"]),
             "type": S.str(nil, enumValues: ["company", "individual", "state_entity"]),
             "goals": S.arr(S.str()), "constraints": S.arr(S.str()),
@@ -93,6 +99,12 @@ public struct IntakeAssistant: Sendable {
             "openQuestions": S.arr(S.str(), "What a lawyer will need to know that the description does not say"),
             "urgentSteps": S.arr(S.str(), "Time-critical steps outside this app (preserving evidence, limitation, interim relief), if any"),
             "plainExplanation": S.str("A short paragraph for a non-lawyer: how this dispute would be framed and what will decide it"),
+            "costEstimate": S.obj([
+                "ourCostToCompletion": S.num("The user's own legal costs from now to a final decision, in the matter currency"),
+                "theirCostToCompletion": S.num("The other side's legal costs from now to a final decision"),
+                "courtOrTribunalFees": S.num("Court fees, or arbitrator and institution fees, both sides together"),
+                "basis": S.str("How the figures were estimated (forum, claim size, fee scales or typical rates), in one or two plain sentences"),
+            ]),
         ]))
     }
 
@@ -109,6 +121,10 @@ public struct IntakeAssistant: Sendable {
         - Choose the forum from the allowed list that fits the description (court country, or arbitration clause). If none \
         fits well, choose the closest and say so in forumReason.
         - Do not cite case law. You may name statutory provisions only if they appear in the law packs below.
+        - Estimate legal costs to a final decision if the description gives none: use the description's figures if any, \
+        otherwise typical costs for this forum and claim size (for German courts, the statutory fee scales; for \
+        arbitration, the institution's fee scale plus typical counsel rates). Never leave them at zero. Explain the basis.
+        - Keep party names short (the legal name only); they are repeated throughout the report.
         - Write titles in legal terms but every plainExplanation in plain English for a non-lawyer.
         - The user's side is: \(ourSideHint.isEmpty ? "infer it from the description" : ourSideHint).
         Forums available: \(ForumCatalog.all.map { "\($0.id) = \($0.name)" }.joined(separator: "; ")).
@@ -133,9 +149,9 @@ public struct IntakeAssistant: Sendable {
     public static func apply(_ d: Draft, to m: inout Matter) {
         let pid = { (i: Int) in "P\(max(0, min(i, max(0, d.parties.count - 1))) + 1)" }
         m.parties = d.parties.prefix(2).enumerated().map { i, p in
-            Party(id: "P\(i + 1)", name: p.name, role: i == 0 ? .claimant : .respondent,
+            Party(id: "P\(i + 1)", name: shortName(p.name), role: i == 0 ? .claimant : .respondent,
                   type: ["company", "individual", "state_entity"].contains(p.type) ? p.type : "company",
-                  goals: p.goals, constraints: p.constraints, riskAppetite: "medium", counsel: "", solvencyNote: p.solvencyNote)
+                  goals: (shortName(p.name) == p.name ? [] : [p.name]) + p.goals, constraints: p.constraints, riskAppetite: "medium", counsel: "", solvencyNote: p.solvencyNote)
         }
         while m.parties.count < 2 { m.parties.append(Party.blank(id: "P\(m.parties.count + 1)", role: m.parties.isEmpty ? .claimant : .respondent)) }
         m.ourSide = pid(d.ourPartyIndex)
@@ -166,6 +182,22 @@ public struct IntakeAssistant: Sendable {
         }
         if !d.question.isEmpty { m.objective.question = d.question }
         if !d.successDefinition.isEmpty { m.objective.successDefinition = d.successDefinition }
+        if let c = d.costEstimate {
+            let cur = m.currency
+            m.budget.ourCostToCompletion = Money(max(0, c.ourCostToCompletion), cur)
+            m.budget.theirEstimatedCostToCompletion = Money(max(0, c.theirCostToCompletion), cur)
+            m.budget.tribunalAndInstitutionFees = Money(max(0, c.courtOrTribunalFees), cur)
+        }
+    }
+
+    /// A party name fit for a case title: anything after a comma, bracket or "acting" is context, not the name.
+    public static func shortName(_ name: String) -> String {
+        var n = name.trimmingCharacters(in: .whitespaces)
+        guard n.count > 40 else { return n }
+        for cut in [", ", " (", " acting ", " - ", " — "] {
+            if let r = n.range(of: cut), n.distance(from: n.startIndex, to: r.lowerBound) >= 3 { n = String(n[..<r.lowerBound]) }
+        }
+        return n
     }
 
     static let mockDraft: [String: Any] = [
@@ -180,6 +212,7 @@ public struct IntakeAssistant: Sendable {
                     "amount": NSNull(), "dispositive": false, "dependsOnIssueIndexes": [], "plainExplanation": "Mock."]],
         "facts": [["text": "Mock fact", "date": NSNull(), "status": "agreed", "partyIndexes": [0]]],
         "witnesses": [], "documentsToGather": [], "openQuestions": [], "urgentSteps": [], "plainExplanation": "Mock.",
+        "costEstimate": ["ourCostToCompletion": 30000, "theirCostToCompletion": 25000, "courtOrTribunalFees": 5000, "basis": "Mock."],
     ]
 }
 
@@ -203,6 +236,9 @@ extension IntakeAssistant {
     public static func checklist(_ d: Draft) -> String {
         var md = "*Drafted by the model from your description. Check every entry.*\n\n\(d.plainExplanation)\n\n"
         md += "**Why this forum.** \(d.forumReason)\n\n"
+        if let c = d.costEstimate {
+            md += "**Estimated legal costs to a final decision.** Yours \(Int(c.ourCostToCompletion)), the other side's \(Int(c.theirCostToCompletion)), court or tribunal fees \(Int(c.courtOrTribunalFees)) (\(d.currency)). \(c.basis) Check these with your lawyer; they drive the settlement figures.\n\n"
+        }
         if !d.urgentSteps.isEmpty { md += "**Do these first (outside Suits)**\n\n" + d.urgentSteps.map { "- \($0)" }.joined(separator: "\n") + "\n\n" }
         if !d.documentsToGather.isEmpty { md += "**Documents to gather**\n\n" + d.documentsToGather.map { "- \($0)" }.joined(separator: "\n") + "\n\n" }
         if !d.openQuestions.isEmpty { md += "**Questions your lawyer will ask**\n\n" + d.openQuestions.map { "- \($0)" }.joined(separator: "\n") + "\n" }

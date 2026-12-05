@@ -65,6 +65,9 @@ public enum MatterValidator {
             for d in w.excludeDocs where !docIds.contains(d) { r.errors.append("What-if \(w.id): unknown document \(d)") }
         }
         if m.runSettings.runs < 1 { r.errors.append("runSettings.runs must be at least 1") }
+        if m.budget.ourCostToCompletion.amount == 0 && m.budget.theirEstimatedCostToCompletion.amount == 0 {
+            r.warnings.append("No legal cost estimates: settlement figures will ignore the cost of carrying on (set them under Money and offers)")
+        }
         if f.authorities.isEmpty { r.warnings.append("No authorities supplied: agents may not cite any case or statute by name") }
         if f.recordSize > 600_000 { r.warnings.append("Record is \(f.recordSize / 1000)k characters; prompts may exceed the model's context") }
         return r
