@@ -87,6 +87,14 @@ The memo's own commentary noticed this. It said a complete loss on I2 "needs exp
 
 **Recommended engine fix:** let a ruling say it succeeds only in part, for example a `scope: "partial"` flag or a list of the elements or warranties it disposes of. Then a partial defence win would no longer gate the whole claim, and netting would use the quantum awarded on the claims that survive. If that fix had been in place, every run's net would have equalled its I8 award: median £5.14m, with the actual award at the 60th percentile.
 
+**Status of the fix (later on 6 December):** the engine now has this fix:
+
+- the decision-maker can mark a ruling `partial`;
+- `Netting` no longer lets a partially won gate block anything (Orchestrator.swift, around line 778);
+- self-tests cover full and partial gate wins, decoding of old outcome files, and a re-derivation of these six runs.
+
+The saved rulings in `runs/quick-10` were written before the flag existed, so they carry no `partial` marker. Getting corrected net figures for this case needs a fresh batch.
+
 ## Caveats
 
 1. **One case.** None of this measures calibration. It is a single data point on a one-sided case.
