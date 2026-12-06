@@ -95,6 +95,127 @@ The memo's own commentary noticed this. It said a complete loss on I2 "needs exp
 
 The saved rulings in `runs/quick-10` were written before the flag existed, so they carry no `partial` marker. Getting corrected net figures for this case needs a fresh batch.
 
+## After the fix: second batch (`runs/quick-10-v2`)
+
+**Setup.**
+- **Binary:** a copy of `.build/debug/suits` taken at 16:56 on 6 December. It is newer than every SuitsCore and CLI source file, and it includes:
+  - partial rulings;
+  - the EWHC costs note;
+  - the new citation patterns in the referee;
+  - the cost and intake changes.
+- **Same inputs:** the matter, the seed and the run configurations are identical, run for run. Every judge temperament, judge model and opposing style matches the first batch.
+- **Run:** 10 of 10 runs reached a decision. The batch made 102 model calls and cost $38.52 at API rates; the first batch cost $55.39.
+
+| | First batch (`quick-10`) | Second batch (`quick-10-v2`) |
+|---|---|---|
+| Net to the buyer: median | **£0** | **£5.61m** |
+| Net: runs at £0 | 6 of 10 | 0 of 10 |
+| Actual award's percentile in the net distribution | 90th | **50th** |
+| Damages (I8): median / mean | £5.14m / £5.13m | £5.61m / £5.40m |
+| Damages range | £4.30m – £6.11m | £3.35m – £7.52m |
+| Mean absolute error vs £5,211,625 | 8.1% | 23.4% |
+| Runs within 10% of the actual award | 6 | 1 |
+| Actual award's percentile in the damages distribution | 60th | 50th |
+| Mean Brier (12 issues) | 0.030 | 0.031 |
+| Hit rate | 11 / 12 (miss: I2) | 11 / 12 (miss: I4) |
+| p(buyer wins) on I2, notification | 0.4 | 0.9 |
+| p(buyer wins) on I4, Vendors' knowledge | 1.0 | 0.4 |
+| Party-swap check: rulings that flipped | 2 of 104 (both I2) | 6 of 120 (I4: 5, I2: 1) |
+
+**The fix works.**
+- Only one judge (run 6, opus) found for the sellers on I2, and marked it `partial`. That run's net equals its damages award.
+- Every run's net now equals its damages award, because the counterclaim fails in all of them.
+- The actual award sits at the median of the net distribution. Before the fix it was at the 90th percentile.
+
+**Two things changed that the fix does not explain. Both matter for the engine.**
+
+1. **I4, Vendors' knowledge, went from 10 of 10 to 4 of 10 for the buyer.**
+   - In the first batch every judge held Mr Pritchard to his own admissions (DOC-27 ¶20).
+   - In the second, six judges ruled for the sellers. They reasoned that "knowing a practice exists is different from being aware that it breached the Funding Rules". Most began by stressing that the burden is on the Claimant and that no fraud is alleged (DOC-10 ¶20).
+   - The party-swap check flipped I4 in 5 of 10 runs, so the ruling turns on which side is presented as Party A or Party B. It is not driven by the record.
+   - The real judge found knowledge in part (¶490): the condition-of-funding breach, not the planned-hours breach. The first batch was closer to that.
+   - The record and the configurations are identical between batches, so the cause lies in the engine change. 10 of 10 against 4 of 10 is unlikely to be chance (Fisher exact test, p ≈ 0.01).
+   - The judge's instructions barely changed, apart from the standard-of-proof line and the new `partial` sentence. That sentence is framed only for defences ("a time bar that defeats some claims but not others"). It does not say how to rule on a claim proved in part, such as knowledge of one breach but not the other. Of the four buyer wins, two were marked `partial`; four of the six seller wins came from sonnet.
+
+2. **The summary-judgment stage is now always empty.**
+   - In the first batch the buyer moved for summary judgment in most runs: on I3 9 times, on I6 5 times, and on I10 and I1 2 times each. These were often granted, for example on I3 and I10 in run 1.
+   - In the second batch no party made any application in any run.
+   - Cause: `gatePhase` now tells counsel to apply "only if it has a realistic prospect under that test and is worth the cost; experienced counsel often make none".
+   - The real case had no summary judgment, so this is arguably more realistic. But 0 applications out of 20 chances is a hard switch, not a judgment call.
+   - With the early rulings gone, the sellers made fewer opening arguments (19 against 32), and fewer model calls were made overall (102 against 138).
+
+**Damages spread by judge model.** The awards divided by model:
+
+| Judge model | First batch: mean award | Second batch: mean award |
+|---|---|---|
+| opus | £5.03m | £6.62m (£6.11m – £7.52m) |
+| sonnet | £5.24m | £4.18m (£3.35m – £5.12m) |
+
+The pooled median is still close to the actual award, but any single run is now a worse estimate. With five runs per model this may partly be noise, but it is worth watching.
+
+## After the prompt fixes: third batch (`runs/quick-5-v3`)
+
+**Setup.**
+- **Binary:** `suits-v3` from commit 27f349a, copied before use. It changes two things:
+  - early applications are made where the record gives a realistic prospect, and not where the result turns on disputed facts;
+  - the partial-ruling instruction now covers an allegation proved in part.
+- **Runs:** 5 quick runs, matching the configurations of runs 1–5 of the first two batches (same seed, judge, temperament and opposing style).
+- **Cost:** 5 of 5 runs decided; 68 model calls; $22.28.
+
+Same five configurations in all three batches:
+
+| Runs 1–5 | `quick-10` | `quick-10-v2` | `quick-5-v3` |
+|---|---|---|---|
+| I4 Vendors' knowledge: buyer wins | 5 / 5 | 2 / 5 | **5 / 5, all marked partial** |
+| I4 party-swap flips | 0 | 4 | **1** |
+| I2 notification: buyer wins | 1 / 5 | 5 / 5 | **5 / 5** |
+| Early applications (granted) | 10 (9) | 0 | **8 (6)** |
+| Sellers' opening arguments | 17 | 6 | 11 |
+| Issues called correctly (12) | 11 | 11 | **12** |
+| Damages (I8): median | £5.08m | £4.58m | £6.38m |
+| Damages: mean absolute error vs £5,211,625 | 7.0% | 26.8% | **37.9%** |
+| Damages: range | £4.56m – £5.63m | £3.35m – £7.52m | £2.07m – £7.63m |
+| Net to the buyer: runs at £0 | 4 | 0 | 0 |
+
+**Both regressions are fixed.**
+
+*Vendors' knowledge (I4).*
+- The buyer won I4 in all five runs, and every judge marked it partial.
+- That matches the court, which found knowledge of the condition-of-funding breach but not the planned-hours breach (¶490).
+- The party-swap flips fell from 4 to 1.
+
+*Early applications.*
+- They came back: 8 applications, 6 granted.
+- Every one was a summary-judgment application by the buyer:
+  - on I3 four times (3 granted);
+  - on I1 three times (all granted);
+  - on I10 once (granted);
+  - on the counterclaim, I13, once (dismissed).
+- Those are construction points on agreed wording.
+- The real case had no summary judgment, so a 75% grant rate looks generous. But these are the issues the buyer won at trial.
+
+**Issue scores.**
+- All 12 issues went the right way in all 5 runs. Mean Brier is 0.00, or 0.021 if I4 is scored as a half win.
+
+**Damages are the weak point.** The individual awards are:
+
+| Run | Judge | Award | Approach |
+|---|---|---|---|
+| 1 | sonnet | £7.63m | Adopted the buyer's expert's EBITDA of £1,726,820 |
+| 2 | opus | £6.51m | |
+| 3 | sonnet | £3.35m | Took the £783,325 repaid as the EBITDA reduction, then cut the multiple |
+| 4 | opus | £6.38m | |
+| 5 | sonnet | £2.07m | Found a recurring loss unproven and priced only a one-off liability |
+
+- The same configurations produced £4.58m, £6.23m, £4.04m, £7.52m and £3.35m in the second batch.
+- **Run-to-run variance in quantum is now about ±£2.5m on a £5.2m award**, so a single run tells you little.
+- With 5 runs this cannot be pinned on the new "wins to the extent proved" sentence, though run 5's reasoning ("too uncertain to prove a recurring loss") is in its spirit.
+- A 10-run batch on v3 would settle whether the pooled median holds up near the actual award, as it did in the second batch.
+
+**Budget.**
+- £0 runs: none. The partial fix holds.
+- Spend for the whole back-test: $38.52 for the second Learning Curve batch, $18.84 for Hughes, $22.28 for this batch, and about $2 for the probes. That is about $82 against the $110 budget.
+
 ## Caveats
 
 1. **One case.** None of this measures calibration. It is a single data point on a one-sided case.

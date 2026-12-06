@@ -1,0 +1,27 @@
+{
+  "children" : [
+
+  ],
+  "expectedValue" : 0,
+  "id" : "root",
+  "kind" : "leaf",
+  "label" : "Start",
+  "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Ian Carlisle, Dermot Quigley and Sir Peter Ashworth (the Sellers' Representatives)'s side. Costs are excluded. No claim or counterclaim has a monetary amount, so the tree has no liability levels. A variable with only one observed outcome on a path is collapsed.",
+  "payoff" : 0,
+  "probability" : 1,
+  "probabilityHigh" : 1,
+  "probabilityLow" : 1,
+  "riskNeutralValue" : [
+    {
+      "partyId" : "P1",
+      "role" : "claimant",
+      "value" : 0
+    },
+    {
+      "partyId" : "P2",
+      "role" : "respondent",
+      "value" : -0
+    }
+  ],
+  "runs" : 10
+}

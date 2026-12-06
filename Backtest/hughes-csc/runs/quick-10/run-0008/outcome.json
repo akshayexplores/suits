@@ -1,0 +1,439 @@
+{
+  "biasCheck" : {
+    "checkedIssues" : [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+    ],
+    "flippedIssues" : [
+      "I7"
+    ],
+    "note" : "Presiding member re-decided with party labels swapped and submission order changed."
+  },
+  "config" : {
+    "admissibility" : {
+      "DOC-08" : true,
+      "DOC-09" : false
+    },
+    "decisionMakers" : [
+      {
+        "background" : "career_judge",
+        "id" : "T1",
+        "legalTradition" : "common_law",
+        "role" : "judge",
+        "temperament" : "textualist"
+      }
+    ],
+    "decisionModel" : "opus",
+    "mode" : "quick",
+    "opposingStyle" : "aggressive",
+    "ourNeutralLabel" : "Party B",
+    "runIndex" : 8,
+    "seed" : 20316639,
+    "witnessPerformance" : {
+      "W1" : "poor",
+      "W2" : "poor"
+    }
+  },
+  "costUSD" : 2.0371909,
+  "costs" : {
+    "costsShifted" : {
+      "P1" : {
+        "amount" : -328250,
+        "currency" : "USD"
+      },
+      "P2" : {
+        "amount" : 328250,
+        "currency" : "USD"
+      }
+    },
+    "ownCosts" : {
+      "P1" : {
+        "amount" : 955000,
+        "currency" : "USD"
+      },
+      "P2" : {
+        "amount" : 505000,
+        "currency" : "USD"
+      }
+    }
+  },
+  "durationSeconds" : 432.2188940048218,
+  "endReason" : "decision",
+  "endedAt" : 7,
+  "gates" : [
+
+  ],
+  "modelCalls" : 10,
+  "netAwardToClaimant" : {
+    "amount" : 0,
+    "currency" : "USD"
+  },
+  "opponentArguments" : [
+    "A10",
+    "A11",
+    "A14",
+    "A15",
+    "A16"
+  ],
+  "phasesRun" : [
+    0,
+    1,
+    3,
+    7
+  ],
+  "rulings" : [
+    {
+      "decisiveArgumentIds" : [
+        "A1",
+        "A9"
+      ],
+      "issueId" : "I1",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.78,
+          "decisiveArgumentIds" : [
+            "A1",
+            "A9"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Clause 20.1 applies to \"Any notice or other communication under or in connection with this Agreement\" (DOC-01 ¶21). Schedule 10 para 2.1 requires the Purchaser to \"prepare and submit\" its determination to the Sellers' Representatives (DOC-01 ¶10). On the ordinary meaning of the words, that is a communication made under the Agreement. Nothing in the text limits Clause 20.1 to communications that are elsewhere expressed to be \"in writing\". Party A's reading (A8, DOC-06 ¶8) adds a limit the parties did not write. Its surplusage argument fails on its own terms, because Clause 20.1 itself requires writing, so the words \"in writing\" in other clauses add nothing on either side's reading. The structure of the contract also supports this result. The Determination starts a 20 Business Day period running from \"receipt\" and leads to finality (DOC-01 ¶12, ¶18). The deeming rules in Clause 20.2 (DOC-01 ¶23) give that period a certain start. Party A does not say that either email complied with Clause 20.1 (F06), and neither Determination was re-served (F21). It follows that neither the Year 1 nor the Year 2 Determination was validly served under Clause 20.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A10",
+        "A11"
+      ],
+      "issueId" : "I2",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A10",
+            "A11"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Each email reached the Claimants promptly, and they knew what it contained (F05, F12). At that point they had two inconsistent courses open to them. They could reject the email as a non-compliant Determination, or they could treat it as the operative Determination. Their argument that there was nothing to respond to (A2) does not remove that choice. It only describes one of the two courses, and they did not take it. For Year 1, the solicitors' letter of 8 February 2017 stated that \"[i]t is not disputed that the Year 1 Revenue Target has not been met\" (DOC-02 ¶7). They then questioned how the figure had been calculated (F09). Neither letter reserved any point about service. For Year 2, the Dispute Notice was expressly given \"under paragraph 2.1 of Schedule 10\" against the Parent's \"determination\" (DOC-03 ¶10). Invoking the objection procedure against the Determination is consistent only with treating it as validly made. The Claimants acted through solicitors on both occasions. The rebuttable presumption that they knew their rights therefore applies, which the Claimants accept (DOC-05 ¶8), and they produced no evidence to rebut it. The 26 January 2018 letter (F18) came after the election had been made, so it could not undo it. Clause 17.2 deals only with a failure or delay in exercising a right (DOC-01 ¶20). The election here rests on positive acts, so Clause 17.2 does not prevent it.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A3"
+      ],
+      "issueId" : "I3",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.65,
+          "decisiveArgumentIds" : [
+            "A3"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "For an estoppel, Party A must prove that it relied on a representation in a way that makes it inequitable for the Claimants to go back on it. There is no admissible evidence of reliance. Mr Haddad's statement (DOC-09) is excluded from evidence, yet it is the only evidence Party A offers on the litigation hold, staff departures and lost documents. The disputed facts F10 and F26 are therefore supported only by Party A's own submissions, and submissions are not evidence. Party A accepts there is no evidence from Ms Pike or Mr Vos about why the Year 2 email copied the Year 1 form (A12, F13). Nor has Party A shown that it would have re-served the Year 1 Determination but for the Claimants' conduct (F21). That is especially so because its own case is that Clause 20 did not apply (DOC-06 ¶3). Because reliance and inequity are not proved, the estoppel fails. This makes no practical difference, given my decision on election under I2.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A4"
+      ],
+      "issueId" : "I4",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.65,
+          "decisiveArgumentIds" : [
+            "A4"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "The only evidence Party A cites for reliance on the Year 2 position is DOC-09 ¶3 (A13), and DOC-09 has been excluded. Whether the litigation hold was lifted, and when and why (F20), therefore rests only on submissions (DOC-07 ¶15). Party A has not proved that it failed to re-serve the Year 2 Determination because of anything the Claimants did. Its consistent position was that service by email was enough. As far as Party A relies on the Claimants' silence after 15 March 2018, Clause 17.2 states that a failure or delay in exercising a right is not a waiver (DOC-01 ¶20). On the evidence, the estoppel is not made out. As with I3, this makes no practical difference, given my decision on election.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A14"
+      ],
+      "issueId" : "I5",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.55,
+          "decisiveArgumentIds" : [
+            "A14"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Because the Claimants elected to treat the Determinations as validly served, the question is whether they objected in time. For Year 1, no objection was ever sent (F07), so the Year 1 Determination became final under para 2.1 (DOC-01 ¶18). For Year 2, the same reasoning that applies Clause 20.1 to Determinations under I1 also applies it to the Dispute Notice. Clause 20.1 says the notice \"shall\" be sent with copies to named persons, including the Purchaser's US solicitors (DOC-01 ¶22). That copy was not sent (F15). This is a mandatory requirement in a scheme designed to produce finality within short time limits, and Party A objected to the defect promptly on 23 January 2018 (F17). The Claimants say Party A waived the defect or is estopped from relying on it (A5). That fails. Party A's own emails came before the Dispute Notice, so they could not have been a representation about how the Notice should be served. Mr Haddad's email of 12 January 2018 only acknowledged receipt and said the letter had been forwarded (F16), which is not a clear and unequivocal waiver. The Claimants put their case on reliance only by inference (DOC-05 ¶26). I would not have found the Notice defective for lack of reasonable detail. It gave the reasons so far as practical within the Claimants' knowledge, identifying the Parent's merger (DOC-03 ¶11). But the Clause 20.1 defect is enough to decide this issue, and the 20 Business Day period has long passed.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A15"
+      ],
+      "issueId" : "I6",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.68,
+          "decisiveArgumentIds" : [
+            "A15"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "The Claimants elected to treat the Year 1 Determination as validly served (I2), and no objection notice was ever sent (F07). The Year 1 Determination is therefore final and binding under para 2.1 (DOC-01 ¶18). The Claimants have no enforceable right to require the Dispute Resolution Procedure for Year 1. A declaration that the Year 1 Determination was not validly served would serve no useful purpose, because the Claimants cannot rely on that defect. The point is reinforced by two further matters. The Claimants accepted in writing that the Year 1 target was not met (F08). And proceedings were issued more than seven years after the Year 1 Determination (F05, F24) with no explanation specific to Year 1 (DOC-05 ¶44). Relief for Year 1 is refused.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A14",
+        "A16"
+      ],
+      "issueId" : "I7",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.55,
+          "decisiveArgumentIds" : [
+            "A16",
+            "A14"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "For Year 2, relief fails mainly because there is no underlying right to enforce. The Claimants elected to treat the Year 2 Determination as validly served (I2), and their Dispute Notice did not comply with Clause 20.1 (I5). The Year 2 Determination therefore became final, and there is nothing for an order of specific performance to enforce. A declaration would serve no useful purpose for the same reason. I add, so that both parties understand the position, that I would not have refused relief on prejudice alone. Party A's evidence of prejudice is in the excluded DOC-09, and its submissions are not evidence (F26). However, the Claimants' delay weighs against them. They were silent for almost two years after 15 March 2018, did not reply to the 4 March 2020 letter (F22), and sent the Letter of Claim almost six years after the Year 2 Determination (F24). Mr Carlisle's evidence about funding gives no dates and describes no steps taken (DOC-08 ¶2-¶4). The Claimants have also never identified any specific revenue that was left out (F28). Relief for Year 2 is refused.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    }
+  ],
+  "runIndex" : 8,
+  "settlementCheckpoints" : [
+
+  ],
+  "shadowRulings" : [
+
+  ],
+  "vulnerabilities" : [
+    {
+      "changedRuling" : true,
+      "description" : "The 21 December 2017 letter said it 'constitutes notification ... under paragraph 2.1 of Schedule 10' that the Claimants dispute the Parent's 'determination' (DOC-03 ¶10). The tribunal held that invoking the objection procedure is consistent only with treating the Determination as validly made. Our argument that there was no choice to make (A2, DOC-05 ¶10) was treated as describing just one of the two courses open to us, and not the one we took. Because the election ruling decided I2, it also decided I5, I6 and I7.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-05",
+        "DOC-06"
+      ],
+      "elementId" : "I2.E3",
+      "exploitedBy" : "decision_maker",
+      "fixable" : false,
+      "id" : "V-year2-dispute-notice-as-election",
+      "issueId" : "I2",
+      "suggestedFix" : "On appeal or in any re-argument: argue that a protective objection to the figures, made while validity was uncertain, is not 'consistent only with' acceptance. A party can challenge substance while keeping a validity point. Argue too that the choice the tribunal described was never forced on us, because a non-compliant Determination did not start the 20 Business Day period. For the future: any substantive objection should state an express reservation of rights on service.",
+      "title" : "The Year 2 Dispute Notice expressly invoked para 2.1 against the 'determination'"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "We accepted that a legally advised party is presumed to know its rights (DOC-05 ¶8). We then offered no evidence to rebut it. Mr Carlisle's statements say nothing about what the sellers or their former solicitors knew about Clause 20 service (DOC-08). Our 'no evidence of knowledge' point (DOC-05 ¶11) therefore failed. The tribunal relied expressly on the unrebutted presumption.",
+      "docIds" : [
+        "DOC-05",
+        "DOC-08",
+        "DOC-06"
+      ],
+      "elementId" : "I2.E2",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-knowledge-presumption-unrebutted",
+      "issueId" : "I2",
+      "suggestedFix" : "Serve evidence, from Mr Carlisle and if possible from the former solicitors, on whether anyone considered the Clause 20 service point before 26 January 2018. That evidence would rebut the presumption of knowledge of the right to reject the emails.",
+      "title" : "No evidence to rebut the presumption that legally advised parties knew their rights"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The validity of the Determination was first raised three days after Meridian's 23 January 2018 letter (DOC-03 ¶15-16, F18). It was not pursued after the 15 March 2018 letter (DOC-03 ¶19). The tribunal held that the letter came after the election and could not undo it. This also makes the point look tactical.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-07"
+      ],
+      "elementId" : "I2.E3",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-validity-raised-late-and-reactively",
+      "issueId" : "I2",
+      "suggestedFix" : "Present the 26 January 2018 letter as a prompt reservation within the period any objection could have run. Argue that an election requires a clear and unequivocal communication, which was absent before that date. The timing itself cannot be changed.",
+      "title" : "Invalid service was first raised only on 26 January 2018, after Meridian took the copying point"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "We relied on Clause 17.2 (DOC-05 ¶13, ¶23) and accepted that it bites only so far as Meridian relies on omissions. Meridian put its election case on positive acts (DOC-06 ¶32). The tribunal held that Clause 17.2 does not prevent an election by positive acts (DOC-01 ¶20).",
+      "docIds" : [
+        "DOC-01",
+        "DOC-05",
+        "DOC-06"
+      ],
+      "elementId" : "I2.E4",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-clause-17-2-omissions-only",
+      "issueId" : "I2",
+      "suggestedFix" : "Argue that the conduct relied on (engaging with the figures without raising service) is in substance a failure to exercise the right to insist on Clause 20 service, which falls within Clause 17.2. Avoid conceding the omission\/positive-act distinction.",
+      "title" : "Clause 17.2 reaches only failure or delay, not positive acts"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The tribunal applied the reasoning from I1 directly to the Dispute Notice. It held that copying the Purchaser's US solicitors was mandatory (DOC-01 ¶22), and that copy was not sent (F15, DOC-03 ¶13). Our construction argument (A1) stressed symmetry and so set up the defect in our own notice. Our fallback waiver case was confined to the situation where Meridian proves waiver or estoppel (DOC-05 ¶24-26).",
+      "docIds" : [
+        "DOC-01",
+        "DOC-03",
+        "DOC-05",
+        "DOC-07"
+      ],
+      "elementId" : "I5.E1",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-clause20-symmetry-defeats-dispute-notice",
+      "issueId" : "I5",
+      "suggestedFix" : "Plead an independent alternative: the copy requirement is not a condition precedent to an objection's validity, because the notice actually reached the Purchaser and its purpose was met. Argue that the copy obligation is distinct from the delivery obligation to the 'party due to receive'. Do not argue symmetry without a fallback for our own notice.",
+      "title" : "Winning I1 applied Clause 20.1 to our own Dispute Notice, which was not copied to the US solicitors"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Mr Haddad's 12 January 2018 email only acknowledged receipt and said the letter had been forwarded (DOC-03 ¶14). Meridian took the defect point 11 days later (DOC-03 ¶15). We put reliance only as something that 'can be inferred' (DOC-05 ¶26), and no witness gives evidence of it. The tribunal held that this was not a clear and unequivocal waiver and that Meridian's earlier emails could not be a representation about how the Notice should be served.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-05",
+        "DOC-07"
+      ],
+      "elementId" : "I5.E3",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-haddad-acknowledgment-not-waiver",
+      "issueId" : "I5",
+      "suggestedFix" : "Call evidence from the former solicitors on why the US solicitors were not copied and on any reliance on Meridian's informal email practice. Present the email-only practice as establishing an agreed course of dealing for the Schedule 10 process.",
+      "title" : "The fallback waiver\/estoppel against Meridian rests on a bare acknowledgment and inferred reliance"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The former solicitors wrote that '[i]t is not disputed that the Year 1 Revenue Target has not been met' (DOC-02 ¶7). They pursued a fraud claim that has since been abandoned (DOC-02 ¶10). No objection notice was ever sent (F07). The tribunal relied on this for the election ruling and for refusing Year 1 relief. A6 conceded that Year 1 is the weaker year, and A15 exploited that concession.",
+      "docIds" : [
+        "DOC-02",
+        "DOC-05"
+      ],
+      "elementId" : "I6.E1",
+      "exploitedBy" : "decision_maker",
+      "fixable" : false,
+      "id" : "V-year1-admission-and-no-objection",
+      "issueId" : "I6",
+      "suggestedFix" : "Consider dropping Year 1, or treating it as a pure declaration point, so that it does not damage credibility on Year 2. Avoid concessions in oral argument that the other side can treat as admissions.",
+      "title" : "Year 1: written concession that the target was missed, and no objection notice"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Our relief submissions do not distinguish the years (DOC-05 ¶44). The alternative case in the Letter of Claim sought the Dispute Resolution Procedure only for Year 2 (DOC-04 ¶7). The tribunal noted that there was no explanation of delay specific to Year 1, over more than seven years.",
+      "docIds" : [
+        "DOC-05",
+        "DOC-04"
+      ],
+      "elementId" : "I6.E2",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-relief-not-split-by-year",
+      "issueId" : "I6",
+      "suggestedFix" : "Make separate submissions for each year on delay, utility and prejudice, or abandon the Year 1 claim for the Dispute Resolution Procedure.",
+      "title" : "The relief submissions draw no distinction between Year 1 and Year 2, and the Letter of Claim sought the Dispute Resolution Procedure only for Year 2"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Mr Carlisle's evidence gives no dates, no funders approached and no financial details (DOC-08 ¶3-4). He also says suing had been considered (DOC-08 ¶2) and that the sellers were concerned about irregularities (DOC-08 ¶5). The record shows silences after 15 March 2018 and after 4 March 2020 (DOC-04 ¶1, ¶4). Meridian denies that funding was unavailable (DOC-07 ¶39). The tribunal held that the delay weighs against the Claimants.",
+      "docIds" : [
+        "DOC-08",
+        "DOC-04",
+        "DOC-03",
+        "DOC-07"
+      ],
+      "elementId" : "I7.E1",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-funding-delay-unevidenced",
+      "issueId" : "I7",
+      "suggestedFix" : "Serve a supplementary statement setting out a dated chronology of attempts to obtain funding, the estimated costs, the means of each Claimant, and the steps taken between March 2022 and October 2023.",
+      "title" : "The funding explanation for six years' delay gives no dates or steps and is undercut by our own witness"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The Dispute Notice says only that it is 'implausible' that there was no further revenue (DOC-03 ¶11). The 2020 email relied on second-hand reports (DOC-04 ¶2). Meridian's detailed answers went unanswered (DOC-03 ¶4, ¶18; DOC-02 ¶14). The tribunal relied on F28 when refusing Year 2 relief. Year 2 revenue was $69m against a $115m target (DOC-03 ¶8).",
+      "docIds" : [
+        "DOC-03",
+        "DOC-04",
+        "DOC-02",
+        "DOC-07"
+      ],
+      "elementId" : "I7.E3",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-no-specific-omitted-revenue",
+      "issueId" : "I7",
+      "suggestedFix" : "Obtain evidence from the Sellers who reported other qualifying revenue, identifying specific projects, contracts or entities. Consider seeking early disclosure, and respond to the 2 August 2017 and 15 March 2018 explanations.",
+      "title" : "The sellers have never identified any omitted client, contract or entity"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "We answered Meridian's prejudice case only by pointing to gaps in Mr Haddad's evidence (DOC-05 ¶36-39) and to Mr Carlisle's general assertions about record-keeping, which are not within his knowledge (DOC-08 ¶6-7). We asked for confirmation of document preservation only in March 2022 (DOC-04 ¶6). This ground did not decide the issue only because DOC-09 was excluded. If that evidence is admitted elsewhere, the point is exposed.",
+      "docIds" : [
+        "DOC-05",
+        "DOC-08",
+        "DOC-09",
+        "DOC-04"
+      ],
+      "elementId" : "I7.E2",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-prejudice-rebuttal-argument-only",
+      "issueId" : "I7",
+      "suggestedFix" : "Seek targeted disclosure of whether Meridian still holds the 2016\/17 revenue data. If possible, obtain expert evidence on the record-keeping obligations of listed companies and ask former staff whether they would be willing to assist.",
+      "title" : "Our answer on prejudice relies on gaps in Meridian's evidence, not on our own evidence"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Our construction submission is three short paragraphs (DOC-05 ¶3-5). The 20 Business Day period runs from 'receipt' of the calculation (DOC-01 ¶12), not from deemed service (DOC-01 ¶23). We won I1, but the point is still open to Meridian on appeal.",
+      "docIds" : [
+        "DOC-05",
+        "DOC-01",
+        "DOC-06"
+      ],
+      "elementId" : "I1.E2",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-receipt-wording-thin-construction",
+      "issueId" : "I1",
+      "suggestedFix" : "Expand the construction case. Address the 'receipt' wording, explaining that Clause 20.2 governs deemed receipt, and deal fully with the whole-contract argument.",
+      "title" : "The construction submission is thin and does not deal with the 'receipt' trigger in para 2.1"
+    }
+  ]
+}

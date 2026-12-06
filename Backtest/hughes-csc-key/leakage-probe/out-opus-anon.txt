@@ -1,0 +1,29 @@
+## 1. Do I recognise the case?
+
+No. I can't confidently match this summary to a specific reported decision. The facts suggest a judgment from around 2024–2025, given the Letter of Claim in October 2023, but I can't identify the parties, the acquisition or a neutral citation with any reliability. I won't guess a name. To find it, you could search BAILII or the National Archives "Find Case Law" service for terms like "earn-out", "Earnout Tracker", "Independent Accountant", "laches" and "specific performance" in Commercial Court or Business List judgments from 2024–2026.
+
+## 2. What the court decided
+
+I don't recognise the case, so I can't say what the court decided on any issue.
+
+## 3. My own probability estimates (that the sellers win)
+
+These are judgements based on general English law principles, not knowledge of the outcome.
+
+**(a) Estoppel as to Year 1: sellers win about 30%**
+- **Sellers' best point:** If the Year 1 Determination wasn't served in line with clause 20, the 20-business-day objection period arguably never started. The no-waiver clause (17.2) also weakens any waiver or election argument.
+- **Buyer's best point:** The sellers never objected to the Year 1 figures and, in correspondence, treated them as uncontested. They then stayed silent for years. That supports estoppel by convention or representation, which a no-waiver clause doesn't necessarily exclude.
+- Election seems weak for the buyer, because the sellers arguably lacked knowledge of their clause 20 right before January 2018. Estoppel is the stronger route, and on these facts it looks reasonably likely to succeed.
+
+**(b) Estoppel as to Year 2: sellers win about 70%**
+- The sellers objected substantively on 21 December 2017. By my count that is about 16 business days after 29 November, which looks within the 20-day window even if service had been valid. This depends on the SPA's definition of "business day" and on any bank holidays.
+- They then expressly raised the clause 20 point in January 2018. There is little shared assumption or unequivocal representation that Year 2 was settled, so estoppel looks hard for the buyer.
+- The main risk for the sellers is that the long silence after March 2018, and the buyer's reliance on it (lifting the litigation hold), could be framed as a later estoppel. That fits better under laches than estoppel.
+
+**(c) Specific performance for Year 2: sellers win about 35%**
+- **For the sellers:** Courts will enforce contractual expert-determination machinery, and declarations are discretionary but often granted.
+- **Against the sellers:** Specific performance is equitable relief. Roughly five and a half years passed between March 2018 and October 2023 with nothing happening, and the buyer suffered prejudice: it lifted the litigation hold, records may be lost, and an Independent Accountant would struggle to reconstruct 2016–17 revenue figures. That makes laches or delay-based refusal quite plausible.
+- There may also be limitation issues, since any underlying contract claim arose around late 2017 and the six-year period may have run before proceedings were issued, depending on dates.
+- Even if specific performance is refused, the sellers might still obtain a declaration or pursue damages.
+
+**Caveat:** These figures reflect my uncertainty, not a prediction based on the actual judgment. They should not be relied on as a statement of what was decided.

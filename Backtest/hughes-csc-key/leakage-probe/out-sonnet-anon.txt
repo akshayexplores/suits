@@ -1,0 +1,13 @@
+**1. Recognition.** I don't recognise this as a specific decided case, and I won't guess a name or citation. The facts (2015 IT services acquisition, Schedule 10 earn-out determinations, clause 20 notices, delay until a 2023 Letter of Claim) resemble a type of dispute, but nothing here lets me identify a real judgment reliably.
+
+**2. What the court decided.** I can't say, because I don't recognise the case.
+
+**3. My own estimates.** I read "sellers win" as the sellers defeating the buyer's defence on that issue, or obtaining the relief sought. These are judgment calls from the summary alone, not recalled outcomes.
+
+| Issue | Sellers win | Reasoning |
+|---|---|---|
+| (a) Estoppel, Year 1 | ~25% | The sellers never objected to the Year 1 figures. Their correspondence treated the numbers as uncontested, and nothing happened for years. That supports estoppel by convention or representation, or at least acquiescence. The buyer also likely changed position, for example by closing its files. The sellers' best answer is that clause 17.2 (no waiver) and the clause 20 formalities mean the Determination was never validly served, so time never ran. Courts often limit how far such clauses block estoppel. |
+| (b) Estoppel, Year 2 | ~50% | This is closer. The sellers objected on 21 December 2017, which was arguably within 20 business days. They raised the clause 20 service defect in January 2018. The buyer's reliance is weaker because it knew a dispute existed. Against the sellers, the buyer replied in March 2018 and the sellers then said nothing until 2020, with a Letter of Claim only in October 2023. Silence alone rarely founds estoppel, but years of silence after a clear rejection, plus the buyer's reliance (lifting its litigation hold), carries real weight. |
+| (c) Specific performance, Year 2 | ~30% | Specific performance is discretionary. Even if the Determination was never validly served, delay of roughly five years after the March 2018 reply, with prejudice to the buyer, makes laches or acquiescence a serious barrier to equitable relief. Declarations about the contractual position are more likely to succeed than an order compelling the dispute procedure. |
+
+The Year 1 and Year 2 results are linked. If the court finds the clause 20 argument strong on the contract, the sellers' position improves on both years. Equitable defences are what make Year 1 weak and Year 2 uncertain.

@@ -1,0 +1,912 @@
+[
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "Any notice or other communication under or in connection with this Agreement",
+        "ref" : "DOC-01 ¶21"
+      },
+      {
+        "kind" : "record",
+        "quote" : "the Purchaser shall prepare and submit to the Sellers' Representatives",
+        "ref" : "DOC-01 ¶10"
+      },
+      {
+        "kind" : "record",
+        "quote" : "within 20 Business Days of receipt of the Purchaser's calculation of the relevant amount",
+        "ref" : "DOC-01 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶12"
+      },
+      {
+        "kind" : "record",
+        "quote" : "was not copied to the firm specified as acting for the Defendant in clause 20 of the SPA",
+        "ref" : "DOC-07 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶16"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F05"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F12"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F06"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-01 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶9"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A1",
+    "issueId" : "I1",
+    "moveId" : "R6.P1.M10",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Clause 20 applies to the Determinations, and neither was validly served. This is agreed to be a question of construction (DOC-04 ¶16). Start with the words. Clause 20.1 catches \"[a]ny notice or other communication under or in connection…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶10"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶21"
+      },
+      {
+        "kind" : "record",
+        "quote" : "shall not constitute a waiver of the right or remedy",
+        "ref" : "DOC-01 ¶20"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶32"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F04"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F08"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F09"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶13"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A2",
+    "issueId" : "I2",
+    "moveId" : "R6.P1.M11",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Election fails. Meridian bears the burden. (1) There were no two mutually exclusive courses. If, as is agreed on the premise of Clause 20, no valid Determination was served, the Claimants had nothing to accept or reject and no duty to…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶20"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶9"
+      },
+      {
+        "kind" : "fact",
+        "quote" : "[i]t is not disputed that the Year 1 Revenue Target has not been met",
+        "ref" : "F08"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F09"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F04"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A3",
+    "issueId" : "I3",
+    "moveId" : "R6.P1.M12",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Year 1 estoppel is not made out. Meridian bears the burden on each element. Representation (I3.E1): the 8 February 2017 letter said \"[i]t is not disputed that the Year 1 Revenue Target has not been met\" but ran a fraud case, now abandoned…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶26"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶17"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F18"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F19"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F13"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F20"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F23"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F04"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶21"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶3"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A4",
+    "issueId" : "I4",
+    "moveId" : "R6.P1.M13",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Year 2 estoppel is weaker still. Representation (I4.E1): Meridian treats the Dispute Notice as an implied acceptance of valid service (DOC-06 ¶26). The Claimants served it on 21 December 2017 under para 2.1 to protect their position…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶11"
+      },
+      {
+        "kind" : "record",
+        "quote" : "so far as practical within the knowledge of the Sellers' Representatives",
+        "ref" : "DOC-01 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶28"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F16"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F17"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶26"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶29"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A5",
+    "issueId" : "I5",
+    "moveId" : "R6.P1.M14",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "This issue arises only if a Determination is treated as validly served. If Meridian establishes waiver or estoppel in its favour, it cannot hold the Claimants to Clause 20 formalities while disclaiming them itself (I5.E3). On Meridian's…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "within 20 Business Days of receipt of the Purchaser's calculation of the relevant amount",
+        "ref" : "DOC-01 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶33"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶30"
+      },
+      {
+        "kind" : "record",
+        "quote" : "investigating whether it even still holds the underlying financial data",
+        "ref" : "DOC-09 ¶7"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F07"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F25"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F23"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶42"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A6",
+    "issueId" : "I6",
+    "moveId" : "R6.P1.M15",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "defeated",
+    "summary" : "Year 1 relief. If Clause 20 applies, the Year 1 Determination was never validly served (F05, F06, F21). The 20 Business Day objection period runs from receipt of the Determination (DOC-01 ¶12), so it never began to run. The absence of an…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "investigating whether it even still holds the underlying financial data",
+        "ref" : "DOC-09 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶33"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶41"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F18"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F20"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F23"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F24"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F25"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F27"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F28"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F01"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶39"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶36"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶42"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A7",
+    "issueId" : "I7",
+    "moveId" : "R6.P1.M16",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Year 2 relief. The Year 2 Determination was not validly served (F12, F06). The Claimants nonetheless sent a Dispute Notice (F14), and raised validity on 26 January 2018 (F18). They seek an order that the parties engage in the Dispute…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A7"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶30"
+      },
+      {
+        "kind" : "record",
+        "quote" : "The Claimants did not respond to the 15 March 2018 letter.",
+        "ref" : "DOC-03 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-04 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F24"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F26"
+      },
+      {
+        "kind" : "record",
+        "quote" : "[Meridian] is investigating whether it even still holds the underlying financial data",
+        "ref" : "DOC-09 ¶7"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F28"
+      },
+      {
+        "kind" : "record",
+        "quote" : "do not draw a separate distinction between Year 1 and Year 2",
+        "ref" : "DOC-05 ¶44"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-08 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶35"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A8",
+    "issueId" : "I7",
+    "moveId" : "R6.P1.M17",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Relief is the Defendant's lead point and answers both years. The Claimants accept that laches applies to specific performance and that the test is the balance of justice (DOC-05 ¶30-¶31). The last substantive exchange was Meridian's letter…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A6"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F05"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F07"
+      },
+      {
+        "kind" : "record",
+        "quote" : "[i]t is not disputed that the Year 1 Revenue Target has not been met",
+        "ref" : "DOC-02 ¶7"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F09"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶13"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F23"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F28"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶34"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A9",
+    "issueId" : "I6",
+    "moveId" : "R6.P1.M18",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "standing",
+    "summary" : "Year 1 is the cleanest answer for Meridian. A6 says the 20 Business Day period never began to run if Clause 20 applies. But the Claimants received the Year 1 Determination by email the day it was sent (F05; DOC-02 ¶3). They sent no…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A3"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "[i]t is not disputed that the Year 1 Revenue Target has not been met",
+        "ref" : "DOC-02 ¶7"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F09"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶32"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F04"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-02 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶9"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A10",
+    "issueId" : "I3",
+    "moveId" : "R6.P1.M19",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Claimants' conduct on Year 1 was a representation by positive acts, not silence. A3 treats the 8 February 2017 letter as irrelevant to service. But the letter was written with legal advice, it dealt with the Year 1 Determination, and…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A2"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶21"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶29"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶8"
+      },
+      {
+        "kind" : "record",
+        "quote" : "that they dispute [the Parent]'s determination of the relevant amount in relation to the Year 2 Earnout",
+        "ref" : "DOC-03 ¶10"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶32"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A11",
+    "issueId" : "I2",
+    "moveId" : "R6.P1.M20",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "A2 says there were no mutually exclusive courses because, if Clause 20 applies, no valid Determination was served. That assumes its conclusion. The Claimants received each Determination promptly and had a written record (DOC-06 ¶29). They…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A4"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶10"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-09 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-05 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶17"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A12",
+    "issueId" : "I4",
+    "moveId" : "R6.P1.M21",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "A4 says the Dispute Notice was withdrawn as a representation within 36 days. The Defendant accepts that the 26 January 2018 letter raised the validity of service for the first time (F18; DOC-03 ¶16). But the Claimants' own 21 December 2017…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A1"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "prepare and submit",
+        "ref" : "DOC-01 ¶10"
+      },
+      {
+        "kind" : "record",
+        "quote" : "notify the Purchaser in writing of its objections",
+        "ref" : "DOC-01 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶11"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F06"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-06 ¶12"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A13",
+    "issueId" : "I1",
+    "moveId" : "R6.P1.M22",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Defendant keeps Clause 20 short, in third place. Schedule 10 para 2.1 requires only that the Purchaser \"prepare and submit\" its determination (DOC-01 ¶10). It places no requirement on form. By contrast, objections must be notified \"in…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A5"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶21"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶28"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F17"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶26"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-07 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-03 ¶14"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A14",
+    "issueId" : "I5",
+    "moveId" : "R6.P1.M23",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "This issue arises only if a Determination is treated as validly served. The Defendant's case on it is secondary. The Dispute Notice was not copied to the Purchaser's US solicitors (F15). Meridian received it late because Mr Haddad's…",
+    "supports" : [
+
+    ]
+  }
+]

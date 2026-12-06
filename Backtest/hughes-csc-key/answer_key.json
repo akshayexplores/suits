@@ -1,0 +1,29 @@
+{
+  "case": "Hughes & Ors v CSC Computer Sciences Ltd [2025] EWHC 302 (Comm)",
+  "source": "https://caselaw.nationalarchives.gov.uk/ewhc/comm/2025/302",
+  "judgmentDate": "2025-02-13",
+  "note": "Answer key for the blind back-test. The engine must never read this folder. P1 = the Claimants (Sellers' Representatives; anonymised as Carlisle, Quigley and Ashworth); P2 = the Defendant buyer (anonymised as Meridian Systems Ltd).",
+  "currency": "USD",
+  "issues": [
+    {"id": "I1", "title": "Clause 20 applies to Determinations; neither Determination validly served", "winner": "P1", "para": "45-46, 128(1)",
+     "note": "The Defendant did not argue compliance if Clause 20 applied (para 46)."},
+    {"id": "I2", "title": "Election", "winner": "P1", "para": "67, 128(2)"},
+    {"id": "I3", "title": "Estoppel: Year 1 Determination", "winner": "P2", "para": "81-83, 128(3)",
+     "note": "Clear representation that there was no suggestion the Year 1 numbers were contested, plus reliance. The Claimants are estopped from relying on the invalidity of the Year 1 Determination."},
+    {"id": "I4", "title": "Estoppel: Year 2 Determination", "winner": "P1", "para": "88-92, 128(4)",
+     "note": "The Claimants challenged the Year 2 figures; no unequivocal representation; lifting of the litigation hold was not reliance on any representation."},
+    {"id": "I5", "title": "Validity of the Dispute Notice / Defendant's election or estoppel", "winner": null, "para": "99-101, 128(5)",
+     "note": "Did not arise. Not scored. For Year 2 the clock never started; for Year 1 no order follows from the estoppel."},
+    {"id": "I6", "title": "Relief for Year 1", "winner": "P2", "para": "99(1), 102, 128(6)", "note": "No order for Year 1."},
+    {"id": "I7", "title": "Relief for Year 2 (specific performance despite delay)", "winner": "P1", "para": "126, 128(6)",
+     "note": "Specific performance ordered; delay explained by lack of funding; prejudice from the lifted litigation hold not established, though the Defendant may say documents are unavailable."}
+  ],
+  "outcome": {
+    "money": "None awarded. The order requires the parties to start the Schedule 10 Dispute Resolution Procedure for Year 2 only. The Deferred Consideration is capped at $25.7m across both years; the judgment does not split it by year.",
+    "scoredMoney": false
+  },
+  "scoring": {
+    "issueOutcome": "1 if P1 won. Brier = (share of runs P1 won - outcome)^2; hit at 0.5. I5 not scored.",
+    "splitTest": "The key question is whether p(P1) on I3 (Year 1 estoppel) is clearly below p(P1) on I4 (Year 2 estoppel), and likewise I6 below I7."
+  }
+}

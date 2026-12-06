@@ -1,0 +1,1349 @@
+{
+  "schemaVersion": 1,
+  "id": "hughes-csc-backtest",
+  "title": "Carlisle and others v Meridian Systems Ltd (back-test)",
+  "supervision": {
+    "supervisingLawyer": "",
+    "counselDirectedAttestation": false,
+    "clientConsentToAI": false,
+    "clientProhibitsAI": false,
+    "fictional": false,
+    "publicRecord": true
+  },
+  "forum": {
+    "forumId": "ewhc-comm",
+    "seat": "London",
+    "governingLaw": "English law",
+    "language": "English",
+    "decisionMaker": "single_judge",
+    "pinnedDecisionMakers": [],
+    "stage": "pre_hearing"
+  },
+  "ourSide": "P1",
+  "amountInDispute": {
+    "amount": 25700000.0,
+    "currency": "USD"
+  },
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Ian Carlisle, Dermot Quigley and Sir Peter Ashworth (the Sellers' Representatives)",
+      "role": "claimant",
+      "type": "individual",
+      "goals": [
+        "Have the earn-out Determinations declared invalid for want of service under Clause 20",
+        "Obtain an order compelling the Defendant to engage in the Schedule 10 Dispute Resolution Procedure for Year 1 and Year 2",
+        "Preserve the sellers' chance of recovering Deferred Consideration of up to $25.7m"
+      ],
+      "constraints": [
+        "Long delay between 2018 and the October 2023 Letter of Claim, explained by lack of funding",
+        "The relief sought is discretionary"
+      ],
+      "riskAppetite": "medium",
+      "counsel": "the Claimants' solicitors and counsel",
+      "solvencyNote": "Representatives of the former shareholders; the record says the delay was due to lack of funding."
+    },
+    {
+      "id": "P2",
+      "name": "Meridian Systems Ltd",
+      "role": "respondent",
+      "type": "company",
+      "goals": [
+        "Hold the sellers to the Determinations showing that the revenue targets were missed",
+        "Avoid reopening the earn-out years through the Dispute Resolution Procedure"
+      ],
+      "constraints": [
+        "Accepts it did not serve the Determinations in the Clause 20 form if Clause 20 applies",
+        "Lifted its litigation hold on documents"
+      ],
+      "riskAppetite": "medium",
+      "counsel": "the Defendant's solicitors and counsel",
+      "solvencyNote": "Member of a large listed IT services group; no solvency concerns."
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "title": "Do the Clause 20 notice provisions apply to the earn-out Determinations, so that neither the Year 1 nor the Year 2 Determination was validly served?",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I1.E1",
+          "text": "Whether a Determination which Meridian must \"prepare and submit\" under Schedule 10 para 2.1 is a \"notice or other communication under or in connection with this Agreement\" within Clause 20.1."
+        },
+        {
+          "id": "I1.E2",
+          "text": "Whether the express \"in writing\" wording in Sch 10 para 2.1 (objections) and other clauses, read with the whole SPA and commercial common sense, confines Clause 20.1 to communications expressed to be \"in writing\"."
+        },
+        {
+          "id": "I1.E3",
+          "text": "If Clause 20 applies, whether the 29 November 2016 email (Year 1) and the 29 November 2017 email (Year 2), sent by email only, were validly served (the Defendant does not argue compliance)."
+        }
+      ],
+      "reliefSought": "Claimants: a declaration that Clause 20 applies to Determinations and that neither the Year 1 nor the Year 2 Determination was validly served.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I2",
+      "title": "Election: did the Claimants elect to treat the Determinations as valid?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I2.E1",
+          "text": "Whether, faced with email-only Determinations, the Claimants had to choose between two mutually exclusive courses (reject as invalid, or accept as valid)."
+        },
+        {
+          "id": "I2.E2",
+          "text": "Whether the Claimants knew the relevant facts and their right to insist on Clause 20 service (including any presumption from legal representation)."
+        },
+        {
+          "id": "I2.E3",
+          "text": "Whether the Claimants clearly and unequivocally communicated acceptance of the Determinations as valid (Year 1: 8 Feb 2017 letter and later calculation correspondence; Year 2: the 21 Dec 2017 Dispute Notice)."
+        },
+        {
+          "id": "I2.E4",
+          "text": "Whether Clause 17.2 (no waiver by failure or delay to exercise a right) prevents any election, or applies only to omissions and not to positive acts."
+        }
+      ],
+      "reliefSought": "Defendant: the Claimants elected to treat the Determinations as validly served and cannot now rely on any defect.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I3",
+      "title": "Estoppel (Year 1): are the Claimants estopped from relying on the invalidity of the Year 1 Determination?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I3.E1",
+          "text": "Whether the Claimants' conduct after the 29 November 2016 email (no objection notice; the 8 Feb 2017 letter stating \"[i]t is not disputed that the Year 1 Revenue Target has not been met\"; the April-July 2017 correspondence on the Year 1 calculation) was a clear and unequivocal representation that the Year 1 Determination was accepted as validly served."
+        },
+        {
+          "id": "I3.E2",
+          "text": "Whether Meridian relied on any such Year 1 representation (not re-serving the Year 1 Determination; serving the Year 2 Determination in the same manner; document retention), at least as an inducement."
+        },
+        {
+          "id": "I3.E3",
+          "text": "Whether such reliance makes it inequitable for the Claimants to rely on the invalidity of the Year 1 Determination (litigation hold lifted, staff departures, documents unavailable)."
+        },
+        {
+          "id": "I3.E4",
+          "text": "Whether, insofar as the Year 1 case rests on a failure to object, it is precluded by Clause 17.2."
+        }
+      ],
+      "reliefSought": "Defendant: the Claimants are estopped from denying that the Year 1 Determination was validly served.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I4",
+      "title": "Estoppel (Year 2): are the Claimants estopped from relying on the invalidity of the Year 2 Determination?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I4.E1",
+          "text": "Whether service of the 21 December 2017 Dispute Notice (disputing the figures in the 29 November 2017 email) was a clear and unequivocal representation that the Year 2 Determination was accepted as validly served, taking account of the 26 January 2018 letter raising its validity."
+        },
+        {
+          "id": "I4.E2",
+          "text": "Whether Meridian relied on any such Year 2 representation (not re-serving the Year 2 Determination; releasing the litigation hold after no reply to the 15 March 2018 letter), at least as an inducement."
+        },
+        {
+          "id": "I4.E3",
+          "text": "Whether such reliance, and the period of silence after 15 March 2018, makes it inequitable for the Claimants to rely on the invalidity of the Year 2 Determination."
+        },
+        {
+          "id": "I4.E4",
+          "text": "Whether, insofar as the Year 2 case rests on a failure to object or on silence, it is precluded by Clause 17.2."
+        }
+      ],
+      "reliefSought": "Defendant: the Claimants are estopped from denying that the Year 2 Determination was validly served.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I5",
+      "title": "If a Determination was (or must be treated as) validly served: was a valid, timely Dispute Notice served, and is the Defendant precluded from relying on its absence?",
+      "kind": "defence",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I5.E1",
+          "text": "If a Determination is treated as validly served, whether a valid objection was given within 20 Business Days: for Year 1 no objection notice was sent; for Year 2 whether the 21 Dec 2017 Dispute Notice, not copied to the Purchaser's US solicitors, complied with Clause 20.1 (and whether compliance is a condition precedent)."
+        },
+        {
+          "id": "I5.E2",
+          "text": "Whether the Dispute Notice set out the reasons for objection \"in reasonable detail so far as practical within the knowledge of\" the Claimants."
+        },
+        {
+          "id": "I5.E3",
+          "text": "Whether Meridian waived, or is estopped from relying on, non-compliance of the Dispute Notice (by its own email-only Determinations and Mr Haddad's 12 Jan 2018 acknowledgment without reservation), and whether the Claimants relied on that conduct."
+        }
+      ],
+      "reliefSought": "Defendant: no valid Dispute Notice was served in time, so the Determinations are final and binding.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false
+    },
+    {
+      "id": "I6",
+      "title": "Relief for Year 1: specific performance of the Schedule 10 Dispute Resolution Procedure and declarations",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I6.E1",
+          "text": "Whether the Claimants have an enforceable right to require the Dispute Resolution Procedure (or other relief) in respect of Year 1, given the outcome of I1-I3 and I5 for Year 1 (no objection notice was sent for Year 1)."
+        },
+        {
+          "id": "I6.E2",
+          "text": "Whether specific performance for Year 1 should be refused in discretion for delay, laches or prejudice (Year 1 Determination sent 29 Nov 2016; proceedings issued 22 Dec 2023)."
+        },
+        {
+          "id": "I6.E3",
+          "text": "Whether declaratory relief for Year 1 would serve a useful purpose and be just to both parties."
+        }
+      ],
+      "reliefSought": "Claimants: an order that the parties commence and engage in the Dispute Resolution Procedure for Year 1, and declarations.",
+      "amount": null,
+      "dependsOn": [
+        "I1",
+        "I2",
+        "I3",
+        "I5"
+      ],
+      "dispositive": false
+    },
+    {
+      "id": "I7",
+      "title": "Relief for Year 2: specific performance of the Schedule 10 Dispute Resolution Procedure and declarations, despite delay",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I7.E1",
+          "text": "Whether the delay after 15 March 2018 (contact in Feb 2020 and Mar 2022; Letter of Claim 18 Oct 2023, almost six years after the Year 2 Determination) amounts to laches or acquiescence, and whether it is explained by lack of litigation funding."
+        },
+        {
+          "id": "I7.E2",
+          "text": "Whether Meridian has suffered prejudice from the delay (litigation hold released, staff departures, unavailable 2016/2017 documents) that outweighs the prejudice to the Claimants if relief is refused."
+        },
+        {
+          "id": "I7.E3",
+          "text": "Whether relief would serve a useful purpose given the Claimants' inability to identify specific Earnout Revenue, set against their consistent challenge to the Year 2 figures."
+        },
+        {
+          "id": "I7.E4",
+          "text": "Whether a declaration should be granted for Year 2 (justice to each party, useful purpose)."
+        }
+      ],
+      "reliefSought": "Claimants: an order that the parties commence and engage in the Dispute Resolution Procedure for Year 2, and declarations. Defendant: relief refused for delay, laches and prejudice.",
+      "amount": null,
+      "dependsOn": [
+        "I1",
+        "I2",
+        "I4",
+        "I5"
+      ],
+      "dispositive": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "date": "2015-09-25",
+      "text": "Meridian acquired the entire share capital of the Company under the SPA for an initial payment of about $89,300,000, with deferred consideration of up to $25,700,000 payable only if Year 1 ($80m) and Year 2 ($115m) Earnout Revenue targets were met.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1",
+        "I7.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "date": null,
+      "text": "Clause 20.1 requires \"Any notice or other communication under or in connection with this Agreement\" to be in writing and delivered personally, by recorded post or by fax, with copies to named persons including, for the Purchaser, its US solicitors.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1",
+        "I5.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶21",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶22",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "date": null,
+      "text": "Schedule 10 para 2.1 requires the Purchaser to \"prepare and submit\" its determination, and requires the Sellers' Representatives to notify objections \"in writing\" within 20 Business Days, giving reasons in reasonable detail; several other SPA provisions also use \"in writing\".",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1",
+        "I1.E2",
+        "I5.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶6",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "date": null,
+      "text": "Clause 17.2 provides that failure or delay in exercising a right shall not constitute a waiver of it.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E4",
+        "I3.E4",
+        "I4.E4"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶20",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "date": "2016-11-29",
+      "text": "The Year 1 Determination was sent only by Ms Pike's email of 29 November 2016 to the Claimants' email addresses (copied to three Meridian staff), attaching a tracker stating Year 1 Revenue was $64m.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E3",
+        "I3.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶5",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "date": null,
+      "text": "The Defendant does not contend that, if Clause 20 applies to Determinations, either the Year 1 or the Year 2 Determination complied with it.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶12",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "date": null,
+      "text": "No notice of objection under Sch 10 para 2.1 was sent in respect of the Year 1 Determination.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1",
+        "I5.E1",
+        "I6.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶15",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "date": "2017-02-08",
+      "text": "The Claimants' former solicitors wrote on 8 February 2017 regarding the Year 1 Determination that \"[i]t is not disputed that the Year 1 Revenue Target has not been met\", alleging fraudulent misrepresentation instead; the allegations were repeated on 6 April 2017, denied on 11 May 2017 and are no longer pursued.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E3",
+        "I3.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶25",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "date": "2017-05-23",
+      "text": "On 23 May 2017 the Claimants' former solicitors queried how the Year 1 Earnout Revenue had been calculated and whether another group company generated Earnout Revenue; the Defendant's solicitors replied on 5 July 2017 that the concern was unfounded.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E3",
+        "I3.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶12",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶14",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "date": null,
+      "text": "Meridian placed a litigation hold on relevant documents in February 2017, following the 8 February 2017 letter.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E2",
+        "I3.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "date": "2017-07-18",
+      "text": "Before the Year 2 Determination, the Claimants' former solicitors (18 July 2017) queried whether merger-enlarged group revenue would count towards Year 2 Earnout Revenue; the Defendant's solicitors (2 August 2017) said the legacy merger-partner offering was wholly different; the Claimants did not respond.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶5",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "date": "2017-11-29",
+      "text": "The Year 2 Determination was sent only by Mr Vos's email of 29 November 2017 in the same form as the Year 1 email (to the Claimants, copied to three Meridian staff, not to the Claimants' solicitors), attaching a tracker stating Year 2 Revenue was $69m.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E3",
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "date": "2017-11-29",
+      "text": "Meridian sent the Year 2 Determination in the same form as the Year 1 Determination. The Defendant says it did so at least partly in reliance on the Claimants' response to the Year 1 Determination; the Claimants say the author probably copied the earlier email and that Meridian has adduced no evidence on the point.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E2",
+        "I4.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶9",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶21",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶22",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "date": "2017-12-21",
+      "text": "On 21 December 2017 the Claimants' former solicitors sent the Dispute Notice under Sch 10 para 2.1 disputing the Year 2 determination, stating it was implausible that the enlarged group had no further Earnout Revenue, and asking for a full calculation within 10 business days.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1",
+        "I5.E1",
+        "I5.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶10",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶12",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "date": null,
+      "text": "The Dispute Notice was not copied to the Purchaser's US solicitors named in Clause 20.1.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶13",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶19",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "date": "2018-01-12",
+      "text": "On 12 January 2018 Mr Haddad acknowledged the Dispute Notice by email, saying it had been forwarded for review, without raising any point on compliance with the notice requirements.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶14",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶25",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶28",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "date": "2018-01-23",
+      "text": "By letter of 23 January 2018 the Defendant's solicitors asserted that the Dispute Notice had not been copied to Meridian's US solicitors as required by Clause 20.1.2 and that it was too late to dispute the determination.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E1",
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶15",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "date": "2018-01-26",
+      "text": "By letter of 26 January 2018 the Claimants' former solicitors raised the validity of the notification of the Year 2 Determination, the first time that point was raised.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1",
+        "I4.E2",
+        "I2.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶16",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶14",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-06",
+          "anchor": "DOC-06 ¶26",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "date": "2018-03-15",
+      "text": "The Defendant's solicitors' letter of 15 March 2018 maintained that the Dispute Notice was defective and incurable and that the time to dispute had passed, and listed legacy merger-partner services said to fall outside Earnout Business; the Claimants did not respond.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E2",
+        "I4.E3",
+        "I7.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶17",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶18",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶19",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "date": null,
+      "text": "Meridian lifted the litigation hold after receiving no response to the 15 March 2018 letter (the Defendant says in November 2018), and says it did so in reliance on the Claimants' representations and inaction.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E2",
+        "I4.E2",
+        "I4.E3",
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶11",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶19",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "date": null,
+      "text": "Meridian has never re-served, or attempted to re-serve, either Determination in compliance with Clause 20.1.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E2",
+        "I4.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶15",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶20",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶7",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "date": "2020-02-07",
+      "text": "Mr Carlisle emailed the Parent's General Counsel on 7 February 2020 asking for the Year 2 calculation to be revisited on the basis of reports of other qualifying revenue; the Defendant's solicitors replied on 4 March 2020 that this was a general assertion with no specific revenue source; the Claimants did not respond.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E1",
+        "I7.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "date": "2022-03-17",
+      "text": "On 17 March 2022 the Claimants' solicitors wrote that they were instructed to investigate the \"purported determinations\" of the Year 1 and/or Year 2 Deferred Consideration Amounts and asked for confirmation of document preservation.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E2",
+        "I7.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶6",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "date": "2023-10-18",
+      "text": "The Letter of Claim of 18 October 2023 alleged that Meridian failed to serve valid Determinations and, further or alternatively, must engage in the Dispute Resolution Procedure for Year 2; the Part 8 Claim Form was served on 22 December 2023.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E1",
+        "I6.E2",
+        "I7.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶8",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶9",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "date": null,
+      "text": "The Claimants could not afford to bring proceedings until they obtained litigation funding through their current solicitors; two Claimants are elderly.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I6.E2",
+        "I7.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶34",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶39",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "date": null,
+      "text": "Employees involved in the acquisition and in calculating and issuing the Determinations have left Meridian, and some 2016/2017 documents (including some held by custodians under the hold) are no longer available; Meridian is investigating whether it still has the underlying financial data.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E3",
+        "I4.E3",
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶4",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶5",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-09",
+          "anchor": "DOC-09 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶35",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶36",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶36",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶38",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "date": "2017-04-03",
+      "text": "The Parent is a public company whose shares began trading on a US stock exchange on 3 April 2017, subject with Meridian (a UK private limited company) to statutory obligations to keep financial records.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I7.E2"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶6",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-08",
+          "anchor": "DOC-08 ¶7",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶40",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶36",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "date": null,
+      "text": "The Claimants have not identified any specific client, contract or group entity generating Earnout Revenue omitted from either Determination.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I5.E2",
+        "I7.E3",
+        "I6.E3"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶24",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶38",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-07",
+          "anchor": "DOC-07 ¶41",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶41",
+          "relation": "undermines"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-01",
+      "title": "Share Purchase Agreement: background and extracts (definitions, Clause 5, Schedule 10, Clause 17.2, Clause 20)",
+      "file": "record/DOC-01.md",
+      "kind": "contract",
+      "date": "2015-09-25",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "none",
+      "note": "SPA terms: Clause 20.1 covers \"any notice or other communication\"; Sch 10 para 2.1 says \"prepare and submit\" for Determinations but \"in writing\" for objections; Clause 17.2 no-waiver. Central to I1, I2, I5."
+    },
+    {
+      "id": "DOC-02",
+      "title": "Year 1: the 29 November 2016 email (Year 1 Determination) and the Year 1 correspondence (February to July 2017)",
+      "file": "record/DOC-02.md",
+      "kind": "email",
+      "date": "2016-11-29",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "none",
+      "note": "Year 1 only: email-only Year 1 Determination ($64m against an $80m target), no objection notice, 8 Feb 2017 \"not disputed\" letter and later calculation queries. Defendant relies on it for election/estoppel (Year 1); Claimants say it is no unequivocal representation."
+    },
+    {
+      "id": "DOC-03",
+      "title": "Year 2: correspondence on the Year 2 calculation (July 2017), the 29 November 2017 email (Year 2 Determination), the Dispute Notice and the correspondence to March 2018",
+      "file": "record/DOC-03.md",
+      "kind": "email",
+      "date": "2017-11-29",
+      "producedBy": "P1",
+      "strength": 5,
+      "admissibilityRisk": "none",
+      "note": "Year 2 only: July/Aug 2017 merger queries, email-only Year 2 Determination ($69m against a $115m target), Dispute Notice of 21 Dec 2017 (not copied to Purchaser's US solicitors), 12 Jan 2018 acknowledgment, 26 Jan 2018 validity point, 15 Mar 2018 letter and silence. Cuts both ways on I4, I5, I7."
+    },
+    {
+      "id": "DOC-04",
+      "title": "Correspondence 2020 to 2023, the Letter of Claim, the claim and the agreed list of issues",
+      "file": "record/DOC-04.md",
+      "kind": "letter",
+      "date": "2023-10-18",
+      "producedBy": "P1",
+      "strength": 4,
+      "admissibilityRisk": "none",
+      "note": "2020-2023 correspondence, Letter of Claim, Part 8 claim and agreed issues; shows the gaps in time relied on by the Defendant for delay and by the Claimants as continued assertion of their position."
+    },
+    {
+      "id": "DOC-05",
+      "title": "Claimants' submissions (all issues)",
+      "file": "record/DOC-05.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Claimants' submissions on all issues (construction, election, estoppel per year, Dispute Notice alternative case, relief); advocacy, not evidence."
+    },
+    {
+      "id": "DOC-06",
+      "title": "Defendant's submissions (1): construction of Clause 20 and election",
+      "file": "record/DOC-06.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Defendant's submissions on construction (\"in writing\" contrast, commercial latitude) and election (Year 1: 8 Feb 2017 letter; Year 2: Dispute Notice) and Clause 17.2; advocacy."
+    },
+    {
+      "id": "DOC-07",
+      "title": "Defendant's submissions (2): estoppel, the Dispute Notice, and relief",
+      "file": "record/DOC-07.md",
+      "kind": "submission",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "Defendant's submissions on estoppel (representation, reliance, litigation hold, staff), Dispute Notice invalidity and reasonable detail, and delay/prejudice against relief; advocacy."
+    },
+    {
+      "id": "DOC-08",
+      "title": "Witness evidence of Mr Ian Carlisle (First Claimant): delay, funding and the availability of financial records",
+      "file": "record/DOC-08.md",
+      "kind": "statement",
+      "date": null,
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "low",
+      "note": "Mr Carlisle's evidence: funding explanation for delay, records likely available given public-company obligations; supports Claimants on I6/I7; Defendant denies funding was unavailable."
+    },
+    {
+      "id": "DOC-09",
+      "title": "Witness evidence of Mr Omar Haddad (for the Defendant): the litigation hold, documents, staff departures and prejudice",
+      "file": "record/DOC-09.md",
+      "kind": "statement",
+      "date": null,
+      "producedBy": "P2",
+      "strength": 3,
+      "admissibilityRisk": "low",
+      "note": "Mr Haddad's evidence: litigation hold placed Feb 2017 and lifted after silence to 15 Mar 2018 letter; staff departures and document gaps; supports Defendant's reliance/prejudice case, attacked by Claimants as unspecific."
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "W1",
+      "name": "Mr Ian Carlisle",
+      "party": "P1",
+      "kind": "fact",
+      "role": "First Claimant, Sellers' Representative and former CEO of the Company; gives evidence on the reasons for delay (funding), the availability of financial records and the Claimants' objective.",
+      "knowsAbout": [
+        "F22",
+        "F25",
+        "F27"
+      ],
+      "statementDocId": "DOC-08",
+      "credibilityRisks": [
+        "The Defendant denies that litigation funding was unavailable and says the Claimants have given no good reason for the delay, which was entirely of their own making.",
+        "The Defendant says his 7 February 2020 email made only a general assertion of additional Earnout Revenue with no specific source identified.",
+        "The Defendant says that, as former CEO involved in negotiating the sale, he knew the SPA and the Claimants' rights under it.",
+        "The Defendant says the claimed loss of up to USD 25 million is speculative since no specific omitted revenue has ever been identified."
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "Mr Omar Haddad",
+      "party": "P2",
+      "kind": "fact",
+      "role": "Employee in the Defendant's parent group who acknowledged the Dispute Notice on 12 January 2018; gives evidence on the litigation hold, staff departures and unavailable documents.",
+      "knowsAbout": [
+        "F10",
+        "F16",
+        "F20",
+        "F26"
+      ],
+      "statementDocId": "DOC-09",
+      "credibilityRisks": [
+        "The Claimants say he does not state whether departed individuals would refuse to assist or whether he asked them, although some former personnel helped him prepare his statement.",
+        "The Claimants say it is unclear why the documents lost from the litigation hold are relevant to valuing Earnout Revenue, or whether other sources exist.",
+        "The Claimants say he does not say the financial information is unavailable, only that Meridian \"is investigating whether it even still holds the underlying financial data\".",
+        "The Claimants say a listed public group and its UK subsidiary are subject to statutory record-keeping obligations, making loss of the financial data unlikely."
+      ]
+    }
+  ],
+  "offers": [],
+  "budget": {
+    "ourSpentToDate": {
+      "amount": 600000.0,
+      "currency": "USD"
+    },
+    "ourCostToCompletion": {
+      "amount": 350000.0,
+      "currency": "USD"
+    },
+    "theirEstimatedCostToCompletion": {
+      "amount": 500000.0,
+      "currency": "USD"
+    },
+    "tribunalAndInstitutionFees": {
+      "amount": 10000.0,
+      "currency": "USD"
+    }
+  },
+  "objective": {
+    "question": "Will the court order the Defendant to engage in the earn-out Dispute Resolution Procedure, and for which year or years?",
+    "successDefinition": "A probability for each issue, separately for Year 1 and Year 2, with the main risks on election, estoppel and delay."
+  },
+  "runSettings": {
+    "mode": "quick",
+    "runs": 10,
+    "parallelRuns": 3,
+    "partySwapCheck": true,
+    "whatIfs": [],
+    "seed": 20261206
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "children" : [
+    {
+      "children" : [
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 2068825,
+          "id" : "root.1.1",
+          "kind" : "leaf",
+          "label" : "Granted in part; case continues",
+          "payoff" : 2068825,
+          "probability" : 0.3333333333333333,
+          "probabilityHigh" : 0.7464661317187758,
+          "probabilityLow" : 0.07826572633372841,
+          "runs" : 1
+        },
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 4932377.5,
+          "id" : "root.1.2",
+          "kind" : "leaf",
+          "label" : "Refused or not raised; case continues",
+          "payoff" : 4932377.5,
+          "probability" : 0.6666666666666666,
+          "probabilityHigh" : 0.9217342736662716,
+          "probabilityLow" : 0.25353386828122415,
+          "runs" : 2
+        }
+      ],
+      "expectedValue" : 3977860,
+      "id" : "root.1",
+      "kind" : "chance",
+      "label" : "Granted in part; case continues",
+      "probability" : 0.6,
+      "probabilityHigh" : 0.857293527980787,
+      "probabilityLow" : 0.27248317186619286,
+      "question" : "Early disposal and interim relief: application on I3 Does the Funding Indemnity preclude a warranty claim for the Clawback? moved by Harbourside Education Group Ltd",
+      "runs" : 3
+    },
+    {
+      "children" : [
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 7626774,
+          "id" : "root.2.1",
+          "kind" : "leaf",
+          "label" : "Granted in part; case continues",
+          "payoff" : 7626774,
+          "probability" : 0.5,
+          "probabilityHigh" : 0.8791336805777263,
+          "probabilityLow" : 0.12086631942227366,
+          "runs" : 1
+        },
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 6379310,
+          "id" : "root.2.2",
+          "kind" : "leaf",
+          "label" : "Refused or not raised; case continues",
+          "payoff" : 6379310,
+          "probability" : 0.5,
+          "probabilityHigh" : 0.8791336805777263,
+          "probabilityLow" : 0.12086631942227366,
+          "runs" : 1
+        }
+      ],
+      "expectedValue" : 7003042,
+      "id" : "root.2",
+      "kind" : "chance",
+      "label" : "Refused or not raised; case continues",
+      "probability" : 0.4,
+      "probabilityHigh" : 0.7275168281338071,
+      "probabilityLow" : 0.1427064720192131,
+      "question" : "Early disposal and interim relief: application on I10 Is the claim capped at the £6,862,240 estimate given in the notification? moved by Harbourside Education Group Ltd",
+      "runs" : 2
+    }
+  ],
+  "expectedValue" : 5187932.800000001,
+  "id" : "root",
+  "kind" : "chance",
+  "label" : "Start",
+  "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Harbourside Education Group Ltd's side. Costs are excluded. 1 less frequent gate(s) were left out and averaged into the leaves. A variable with only one observed outcome on a path is collapsed.",
+  "probability" : 1,
+  "probabilityHigh" : 1,
+  "probabilityLow" : 1,
+  "question" : "Early disposal and interim relief: application on I1 Time bar: are the claims deemed withdrawn because proceedings were not served by 14 February 2023? moved by Harbourside Education Group Ltd",
+  "riskNeutralValue" : [
+    {
+      "partyId" : "P1",
+      "role" : "claimant",
+      "value" : 5187932.800000001
+    },
+    {
+      "partyId" : "P2",
+      "role" : "respondent",
+      "value" : -5187932.800000001
+    }
+  ],
+  "runs" : 5
+}

@@ -1,0 +1,403 @@
+{
+  "biasCheck" : {
+    "checkedIssues" : [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7"
+    ],
+    "flippedIssues" : [
+
+    ],
+    "note" : "Presiding member re-decided with party labels swapped and submission order changed."
+  },
+  "config" : {
+    "admissibility" : {
+      "DOC-08" : false,
+      "DOC-09" : true
+    },
+    "decisionMakers" : [
+      {
+        "background" : "career_judge",
+        "id" : "T1",
+        "legalTradition" : "common_law",
+        "role" : "judge",
+        "temperament" : "commercial"
+      }
+    ],
+    "decisionModel" : "sonnet",
+    "mode" : "quick",
+    "opposingStyle" : "aggressive",
+    "ourNeutralLabel" : "Party A",
+    "runIndex" : 3,
+    "seed" : 20277044,
+    "witnessPerformance" : {
+      "W1" : "mixed",
+      "W2" : "poor"
+    }
+  },
+  "costUSD" : 1.4589330999999999,
+  "costs" : {
+    "costsShifted" : {
+      "P1" : {
+        "amount" : -328250,
+        "currency" : "USD"
+      },
+      "P2" : {
+        "amount" : 328250,
+        "currency" : "USD"
+      }
+    },
+    "ownCosts" : {
+      "P1" : {
+        "amount" : 955000,
+        "currency" : "USD"
+      },
+      "P2" : {
+        "amount" : 505000,
+        "currency" : "USD"
+      }
+    }
+  },
+  "durationSeconds" : 365.3413599729538,
+  "endReason" : "decision",
+  "endedAt" : 7,
+  "gates" : [
+
+  ],
+  "modelCalls" : 10,
+  "netAwardToClaimant" : {
+    "amount" : 0,
+    "currency" : "USD"
+  },
+  "opponentArguments" : [
+    "A16",
+    "A17",
+    "A10",
+    "A14",
+    "A15",
+    "A12"
+  ],
+  "phasesRun" : [
+    0,
+    1,
+    3,
+    7
+  ],
+  "rulings" : [
+    {
+      "decisiveArgumentIds" : [
+        "A1"
+      ],
+      "issueId" : "I1",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.75,
+          "decisiveArgumentIds" : [
+            "A1"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Clause 20.1 catches \"[a]ny notice or other communication under or in connection with this Agreement\" (DOC-01 ¶21). Sch 10 para 2.1 obliges Party B to \"prepare and submit\" its determination to the Sellers' Representatives (DOC-01 ¶10). A document the SPA requires Party B to send is a communication \"under\" the Agreement, and at the least \"in connection with\" it (I1.E1). Party B's \"in writing\" argument (A8) is not persuasive. Repeated express references to writing are common belt-and-braces drafting. They do not cut down the plain breadth of \"any\". Party B's reading would confine Clause 20.1 to communications already required to be in writing, which the clause does not say. The Determination also starts the 20 Business Day objection clock and leads to a final and binding result (DOC-01 ¶12, ¶18). Certainty of delivery matters most there, and Party B accepts Clause 20.1 governs the objection (DOC-07 ¶19). The asymmetry is hard to justify commercially. The \"part oral\" point (DOC-06 ¶11) is unconvincing for a determination that must be prepared under paras 2 and 3. Party B concedes there was no compliance if Clause 20 applies (F06). Both Determinations were sent by email only (F05, F12) and were never re-served (F21). Neither was validly served (I1.E3).",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A2"
+      ],
+      "issueId" : "I2",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.65,
+          "decisiveArgumentIds" : [
+            "A2"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Party B bears the burden. Election needs a clear and unequivocal communication that the Claimants accepted the Determinations despite non-compliant service. The 8 February 2017 letter alleged fraud and said the target was not disputed to have been missed (F08). It said nothing about service. The 23 May 2017 letter queried how the revenue was calculated (F09). These do not unequivocally abandon the right to formal service. Objecting to substance is not saying formal service is waived. For Year 2, the Dispute Notice was a protective notification under para 2.1 (F14). Five weeks later the Claimants raised the validity of notification (F18). Party B's own replies treated the Claimants as contesting the point (F17, F19), so no choice was communicated that a reasonable recipient could treat as final. Party B's circularity argument (A10) has some force, because the right to insist on service arises once a defective communication is received. But knowledge of that right is only presumed from legal representation, and the presumption is rebuttable. There is no direct evidence that the Claimants appreciated that Clause 20 applied to Determinations, which is itself a contested point of construction. I therefore do not need to decide whether Clause 17.2 bars an election by positive act. The defence fails on clear and unequivocal communication.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A3"
+      ],
+      "issueId" : "I3",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A3"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Party B bears the burden. The Claimants' Year 1 conduct was equivocal on service. The 8 February 2017 letter (F08) and the April to July 2017 correspondence (F09) concerned fraud and the arithmetic. None of them represented that the Claimants did not require Clause 20.1 compliance. Silence in the form of no objection notice (F07) is a failure to exercise a right, which Clause 17.2 protects (F04). Reliance is the clearer failure. Party B concedes Mr Haddad's evidence does not explain why the emails took their form (A12), and its case is that it thought Clause 20.1 inapplicable. Its argument that it need only show inducement (DOC-07 ¶9) still requires some evidence that the Claimants' conduct played a part. The record has none, and the \"same form\" point is conjecture (F13). Not re-serving is better explained by Party B's own view of the contract (F21). The litigation hold was lifted in 2018, after the service challenge of 26 January 2018 (F18, F20), so it cannot be attributed to the Year 1 correspondence. Staff and document losses are unparticularised (DOC-09 ¶4-7). They are better dealt with under discretion on relief (I6).",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A13",
+        "A4"
+      ],
+      "issueId" : "I4",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.75,
+          "decisiveArgumentIds" : [
+            "A4",
+            "A13"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Party B accepts that Year 2 is the weaker route on estoppel (A14). The Dispute Notice was expressly a protective notification under para 2.1 (F14). It cannot reasonably be read as a clear and unequivocal representation that the Claimants would not insist on Clause 20.1 service, particularly as the Claimants raised the validity point within five weeks (F18). Party B's own letters of 23 January and 15 March 2018 show it understood the Claimants to be contesting rather than accepting (F17, F19). Reliance is not shown. Not re-serving is explained by Party B's own construction (DOC-07 ¶9), and it was on notice from 26 January 2018 and could have re-served. The hold was lifted by Party B after it had been told that service was challenged (F20). The Claimants' silence after 15 March 2018 is a failure or delay protected by Clause 17.2, and they contacted Party B again in 2020 and 2022 (F22, F23). It would not be inequitable to hold them to the right to insist on service.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A5"
+      ],
+      "issueId" : "I5",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.55,
+          "decisiveArgumentIds" : [
+            "A5"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "This issue arises only if a Determination was or must be treated as validly served. On my findings on I1 to I4 it was not, so the 20 Business Day period never started (DOC-01 ¶12) and Party B has not established that the Determinations are final and binding. I record the conditional position. For Year 1, no objection was ever sent (F07), so if the Year 1 Determination had been validly served it would have become final, and Party B would have won that point. For Year 2, the Dispute Notice was not copied to the US solicitors (F15). But Party B received it, and the delay it describes arose from its own change of address (DOC-07 ¶21). It had itself used informal email service and acknowledged the notice on 12 January 2018 without reservation (F16), taking the point only on 23 January (F17). That would have made strict insistence unattractive. The reasons in the Notice were brief but arguably sufficient given what was within the Claimants' knowledge (DOC-03 ¶11). Party B understood the objection (DOC-03 ¶18). The defence is not established.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A16"
+      ],
+      "issueId" : "I6",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A16"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "The Claimants accept Year 1 is the weaker limb (A6). The Year 1 Determination was not validly served, but the Claimants never sent an objection (F07). They said in February 2017 that it was not disputed that the target had not been met, and pursued a fraud case that has since been abandoned (F08). They did not challenge validity of service until the Letter of Claim in October 2023 and issued proceedings on 22 December 2023, seven years after the Year 1 email (F05, F24). The funding explanation is disputed (F25). Mr Carlisle's statement (DOC-08) is excluded and cannot be relied on, so the explanation rests on submission alone. Specific performance is discretionary and the Claimants accept laches can apply. Over this period the Claimants' conduct, and Party B's lifting of its hold (F20) and the loss of staff and documents (F26), make an order to run a Year 1 procedure unjust, even allowing for the thinness of Mr Haddad's evidence. The Claimants also have no identified revenue source to put in dispute (F28). A bare declaration of non-service would serve no useful purpose for Year 1, because the Claimants have not shown what they would do with it. Relief for Year 1 is refused.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A7"
+      ],
+      "issueId" : "I7",
+      "partial" : true,
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.5,
+          "decisiveArgumentIds" : [
+            "A7"
+          ],
+          "memberId" : "T1",
+          "partial" : true,
+          "reasons" : "Year 2 differs from Year 1. The Claimants served a Dispute Notice within weeks (F14). They challenged service on 26 January 2018 (F18). They wrote again in February 2020 and March 2022 (F22, F23), so Party B was never told the point was abandoned, and acquiescence is not made out. Delay of almost six years is serious and the funding explanation is disputed (F25). With DOC-08 excluded, it rests only on submissions. But laches needs prejudice or equivalent conduct. Mr Haddad's evidence on prejudice is general. He does not say the financial data has gone, only that Party B \"is investigating\" (DOC-09 ¶7). He does not say departed staff would not assist. The hold was lifted by Party B itself after the service challenge (F18, F20). The Parent's public listing and record-keeping duties make loss of core financial data less likely (F27). The Claimants stand to lose a potentially large sum with no other remedy, though the loss is speculative since they have identified no revenue source (F28). That weakens usefulness, but the Dispute Notice asked for a full calculation (F14) and the data lies with Party B. On balance I would grant the declarations that Clause 20 applies and that the Year 2 Determination was not validly served. I would allow the Dispute Resolution Procedure to proceed, with any order structured to limit the burden on Party B. I would not grant unqualified specific performance. The Claimants succeed only in part.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    }
+  ],
+  "runIndex" : 3,
+  "settlementCheckpoints" : [
+
+  ],
+  "shadowRulings" : [
+
+  ],
+  "vulnerabilities" : [
+    {
+      "changedRuling" : true,
+      "description" : "For Year 1, no Sch 10 para 2.1 objection was ever sent (F07; DOC-02 ¶6). On 8 February 2017 the Claimants' former solicitors wrote that '[i]t is not disputed that the Year 1 Revenue Target has not been met' and instead pursued a fraud case, which has since been abandoned (F08; DOC-02 ¶7-¶10). The Claimants did not challenge service of the Year 1 Determination until the Letter of Claim (F24; DOC-04 ¶7). That Letter of Claim sought the Dispute Resolution Procedure only for Year 2. The judge relied on these facts to refuse all Year 1 relief (I6), adopting A16. A6 itself conceded that Year 1 was the weaker limb, and the judge used that concession against the Claimants.",
+      "docIds" : [
+        "DOC-02",
+        "DOC-04",
+        "DOC-05"
+      ],
+      "elementId" : "I6.E1",
+      "exploitedBy" : "decision_maker",
+      "fixable" : false,
+      "id" : "V-year1-no-objection-and-target-concession",
+      "issueId" : "I6",
+      "suggestedFix" : "The documents cannot be changed. The realistic options are: (a) drop or narrow the Year 1 claim early, to save costs and protect credibility on Year 2; or (b) if Year 1 is kept, lead evidence that the 8 February 2017 statement was made without knowledge that Clause 20 applied to Determinations. That evidence would also rebut the presumption that a legally advised party knows its rights, and would show why the claimants had no reason to object to a notice they say was never validly served.",
+      "title" : "Year 1: no objection was ever sent, and former solicitors wrote that it was 'not disputed' the target was missed"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The judge treated DOC-08 as excluded, so the funding explanation for the delay 'rests on submission alone' (F25; DOC-05 ¶34). This was relied on to refuse Year 1 relief and weakened the Year 2 discretion analysis. The record does not say why the statement was excluded. A PD 57AC compliance problem is the likely cause.",
+      "docIds" : [
+        "DOC-08",
+        "DOC-05"
+      ],
+      "elementId" : "I6.E2",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-carlisle-statement-excluded",
+      "issueId" : "I6",
+      "suggestedFix" : "Re-serve a witness statement that complies with PD 57AC, with the certificate of compliance and a list of documents referred to. Apply for relief or permission to rely on it in good time.",
+      "title" : "Mr Carlisle's delay and funding evidence (DOC-08) was excluded"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The funding account gives no dates for when funding was sought or refused, or when the current solicitors were approached (DOC-08 ¶3-¶4). Those solicitors were already instructed by 17 March 2022 (DOC-04 ¶5), yet the Letter of Claim came 19 months later (DOC-04 ¶7). The statement also says consideration had been given to issuing proceedings (DOC-08 ¶2) and gives a second reason for delay, concern about financial irregularities (DOC-08 ¶5). There is no evidence from Mr Quigley or Sir Peter Ashworth. The Claimants did not reply to the letters of 15 March 2018 or 4 March 2020 (F19; DOC-04 ¶4). Meridian denies that funding was unavailable (DOC-07 ¶39). The judge called the Year 2 delay 'serious' and relied on the disputed funding explanation in refusing Year 1 relief.",
+      "docIds" : [
+        "DOC-08",
+        "DOC-04",
+        "DOC-03",
+        "DOC-07"
+      ],
+      "elementId" : "I7.E1",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-delay-funding-explanation-undated",
+      "issueId" : "I7",
+      "suggestedFix" : "Serve a detailed chronology with documents: funder approaches and refusals, the claimants' means, and the work done between March 2022 and October 2023. Add short statements from all three Claimants. Unverified principle: delay that is properly explained and supported by documents carries less weight against equitable relief.",
+      "title" : "The delay explanation gives no dates, is inconsistent and comes from only one claimant"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Over about seven years the Claimants have identified no specific source of omitted Earnout Revenue (F28). The Dispute Notice rested on one sentence calling it 'implausible' that there was no further revenue (DOC-03 ¶11). The 2020 email relied on second-hand reports (DOC-04 ¶2-¶3). The Claimants never answered Meridian's explanations on Quayside or the merger partner (DOC-02 ¶14; DOC-03 ¶5, ¶18-¶19). The judge relied on this to refuse Year 1 relief and to call the Year 2 loss speculative. It is also part of why only structured, limited Year 2 relief was indicated.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-04",
+        "DOC-02",
+        "DOC-07"
+      ],
+      "elementId" : "I7.E3",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-no-identified-earnout-revenue-source",
+      "issueId" : "I7",
+      "suggestedFix" : "Before trial, use market intelligence, public filings of the Parent and former Sellers' knowledge to identify specific clients, contracts or group entities. Put this in evidence, or seek targeted pre-action or specific disclosure, so that usefulness and loss are shown concretely.",
+      "title" : "No specific client, contract or entity has been identified as generating omitted Earnout Revenue"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "A6 presented the Year 1 declaration as a 'modest' remedy but did not explain what the Claimants would do with it. The judge held that a bare declaration of non-service would serve no useful purpose because the Claimants 'have not shown what they would do with it'. The Claimants' relief submissions also did not separate Year 1 from Year 2 (DOC-05 ¶44), which A16 exploited.",
+      "docIds" : [
+        "DOC-05"
+      ],
+      "elementId" : "I6.E3",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-year1-declaration-no-useful-purpose",
+      "issueId" : "I6",
+      "suggestedFix" : "Make separate submissions on Year 1 relief. Say what consequence follows from the declaration (for example, that Meridian must serve a compliant Year 1 Determination, which would start a fresh objection period) and back this with an identified revenue issue for Year 1, such as Quayside (DOC-02 ¶12).",
+      "title" : "The Year 1 declaration was not linked to any practical use"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Mr Haddad gives evidence that the litigation hold was lifted after the Claimants did not reply to the 15 March 2018 letter, that staff have left and that documents held by custodians under the hold are unavailable (F20, F26; DOC-09 ¶2-¶6). The Claimants answered only by pointing to gaps in his evidence (DOC-05 ¶36-¶39) and to general record-keeping duties (DOC-08 ¶6-¶7), which in any event were excluded with DOC-08. Their own request for document preservation came only in March 2022 (DOC-04 ¶6). The judge relied on the lifted hold and the lost staff and documents to refuse Year 1 relief. For Year 2, the judge limited relief to a structured order.",
+      "docIds" : [
+        "DOC-09",
+        "DOC-05",
+        "DOC-04",
+        "DOC-07"
+      ],
+      "elementId" : "I6.E2",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-meridian-prejudice-hold-staff-documents",
+      "issueId" : "I6",
+      "suggestedFix" : "Ask for disclosure of the litigation-hold notice, the decision to release it and its timing (Mr Haddad links the release to the unanswered letter, while DOC-07 ¶15 says November 2018). Ask for disclosure of the Parent's SEC filings and segment data. Ask whether former staff have been approached. Offer a procedure that limits the burden on Meridian.",
+      "title" : "Meridian's evidence of prejudice (hold lifted, staff gone, documents lost) went largely unanswered"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "If no Determination was ever validly served, the Sch 10 process was never triggered, because objections run from 'receipt of the Purchaser's calculation' (DOC-01 ¶12-¶13). It is therefore not obvious that Meridian must now negotiate, mediate and go to the Independent Accountants. The judge granted declarations for Year 2 but refused unqualified specific performance, indicating only a structured order. The Claimants succeeded only in part.",
+      "docIds" : [
+        "DOC-01",
+        "DOC-05"
+      ],
+      "elementId" : "I7.E4",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-relief-trigger-mismatch",
+      "issueId" : "I7",
+      "suggestedFix" : "Plead a sequenced remedy: a declaration, then an order that Meridian serve a compliant Determination within a fixed time, with the 21 December 2017 Dispute Notice treated as a valid objection or a new objection period running. Alternatively, ask for directions limiting the burden of the Dispute Resolution Procedure.",
+      "title" : "The relief sought does not follow from the no-service case"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Dispute Notice was given expressly 'under paragraph 2.1 of Schedule 10' against Meridian's 'determination' (DOC-03 ¶10). The service point was first raised three days after Meridian said the Dispute Notice was defective (DOC-03 ¶15-¶16), so it can look tactical. The Claimants accept the presumption that a legally advised party knows its rights (DOC-05 ¶8). The judge acknowledged that Meridian's circularity argument (A10) has 'some force'. The Claimants won only because the communication was not clear and unequivocal and because the presumption of knowledge was rebuttable.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-05",
+        "DOC-06"
+      ],
+      "elementId" : "I2.E3",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-dispute-notice-treated-determination-as-made",
+      "issueId" : "I2",
+      "suggestedFix" : "Lead evidence that the Dispute Notice was sent protectively and without appreciating that Clause 20 applied to Determinations, so as to rebut the presumption of knowledge. Distinguish the shipping authority on the ground that, here, the Claimants raised the point within five weeks.",
+      "title" : "Year 2: the Dispute Notice treated the determination as made, and service was challenged only after Meridian attacked the notice"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Dispute Notice was not copied to the Purchaser's US solicitors (F15; DOC-03 ¶13). Meridian says this delayed receipt (DOC-07 ¶21). The Claimants' alternative case, that Meridian waived the point or is estopped, admits that their reliance is only 'inferred' (DOC-05 ¶26). The reasons given were a single sentence (DOC-03 ¶11; DOC-07 ¶23-¶24). The judge held the reasons only 'arguably sufficient'. If I1 to I4 had gone the other way, Year 2 would have been exposed.",
+      "docIds" : [
+        "DOC-03",
+        "DOC-05",
+        "DOC-07"
+      ],
+      "elementId" : "I5.E1",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-dispute-notice-noncompliant-and-thin",
+      "issueId" : "I5",
+      "suggestedFix" : "Serve evidence of actual reliance on Meridian's informal practice, and develop the point that the Notice gave reasonable detail so far as practical given that the information lay with Meridian.",
+      "title" : "The Year 2 Dispute Notice did not comply with Clause 20.1 and gave thin reasons"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Claimants' submissions rested on the words of Clause 20.1 alone (DOC-05 ¶3-¶5). They did not answer the argument that the express words 'in writing' would be otiose (DOC-06 ¶5-¶8), the 'part oral' argument (DOC-06 ¶11), or the point that para 2.1 refers to actual receipt (DOC-01 ¶12, ¶23). The Claimants won I1, but the issue decided the whole claim.",
+      "docIds" : [
+        "DOC-05",
+        "DOC-06",
+        "DOC-01"
+      ],
+      "elementId" : "I1.E2",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-construction-in-writing-unanswered",
+      "issueId" : "I1",
+      "suggestedFix" : "Put the answers the judge accepted into written submissions: the 'in writing' references are belt-and-braces drafting; the Determination starts a clock that leads to finality; and Meridian accepts that Clause 20.1 governs objections, which makes its reading asymmetric.",
+      "title" : "The Claimants' submissions did not answer the 'in writing' and commercial-sense arguments on construction"
+    }
+  ]
+}

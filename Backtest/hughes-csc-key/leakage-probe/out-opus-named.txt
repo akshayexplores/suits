@@ -1,0 +1,9 @@
+I don't know this case, and I can't confirm that *Hughes & Ors v CSC Computer Sciences Ltd* [2025] EWHC 302 (Comm) exists as cited. I have no reliable knowledge of its facts, the issues, or the outcome, so I won't describe any of them.
+
+You can check the citation and read the judgment here:
+
+- **The National Archives – Find Case Law** (caselaw.nationalarchives.gov.uk). This is the official free repository for England & Wales judgments from 2022 onward. Search by the neutral citation "[2025] EWHC 302 (Comm)".
+- **BAILII** (bailii.org). It's free, and you can browse by court and year (EWHC, Commercial Court, 2025).
+- **Westlaw UK, Lexis+ UK, or vLex/Justis**, if you have access. These also show subsequent treatment and any appeal.
+
+If the citation doesn't resolve, check the party names, year, and number, since a digit or the court division may be wrong. If you find the judgment and paste it in, I can summarise the outcome on each issue from the text.

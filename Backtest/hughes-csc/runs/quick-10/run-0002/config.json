@@ -1,0 +1,25 @@
+{
+  "admissibility" : {
+    "DOC-08" : true,
+    "DOC-09" : true
+  },
+  "decisionMakers" : [
+    {
+      "background" : "career_judge",
+      "id" : "T1",
+      "legalTradition" : "common_law",
+      "role" : "judge",
+      "temperament" : "procedural"
+    }
+  ],
+  "decisionModel" : "opus",
+  "mode" : "quick",
+  "opposingStyle" : "aggressive",
+  "ourNeutralLabel" : "Party B",
+  "runIndex" : 2,
+  "seed" : 20269125,
+  "witnessPerformance" : {
+    "W1" : "mixed",
+    "W2" : "mixed"
+  }
+}

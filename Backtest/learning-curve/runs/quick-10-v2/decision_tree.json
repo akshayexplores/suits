@@ -1,0 +1,27 @@
+{
+  "children" : [
+
+  ],
+  "expectedValue" : 5397330.45,
+  "id" : "root",
+  "kind" : "leaf",
+  "label" : "Start",
+  "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Harbourside Education Group Ltd's side. Costs are excluded. A variable with only one observed outcome on a path is collapsed.",
+  "payoff" : 5397330.45,
+  "probability" : 1,
+  "probabilityHigh" : 1,
+  "probabilityLow" : 1,
+  "riskNeutralValue" : [
+    {
+      "partyId" : "P1",
+      "role" : "claimant",
+      "value" : 5397330.45
+    },
+    {
+      "partyId" : "P2",
+      "role" : "respondent",
+      "value" : -5397330.45
+    }
+  ],
+  "runs" : 10
+}

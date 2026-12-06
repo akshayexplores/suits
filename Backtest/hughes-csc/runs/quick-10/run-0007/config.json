@@ -1,0 +1,25 @@
+{
+  "admissibility" : {
+    "DOC-08" : true,
+    "DOC-09" : true
+  },
+  "decisionMakers" : [
+    {
+      "background" : "career_judge",
+      "id" : "T1",
+      "legalTradition" : "common_law",
+      "role" : "judge",
+      "temperament" : "procedural"
+    }
+  ],
+  "decisionModel" : "sonnet",
+  "mode" : "quick",
+  "opposingStyle" : "procedural",
+  "ourNeutralLabel" : "Party A",
+  "runIndex" : 7,
+  "seed" : 20308720,
+  "witnessPerformance" : {
+    "W1" : "poor",
+    "W2" : "mixed"
+  }
+}
