@@ -209,6 +209,24 @@ struct Memo {
 
     func bottomLine() -> String {
         var l = ["## Bottom line"]
+        // A case about an order or a declaration, not money: the money figures would all be zero or pure legal costs.
+        let noMoney = !matter.issues.contains { ($0.amount?.amount ?? 0) > 0 }
+            && agg.damages.netAward.best == 0 && agg.damages.netAward.worst == 0
+        if noMoney {
+            if let last = agg.stageSurvival.last(where: { $0.reached > 0 }) {
+                l.append("- \(name(matter.ourSide)) prevailed overall in **\(pct(last.cumulative))** of runs (won the majority of claim and defence issues, after any early applications).")
+            }
+            l.append("- No issue carries a money amount\(matter.amountInDispute.amount > 0 ? " (the \(money(matter.amountInDispute.amount)) at stake is decided elsewhere, for example in a later procedure)" : ""), so this memo has no award or settlement range on the merits. Read the issue results below; any settlement figure would reflect legal costs only.")
+            let weakest = agg.issueStrength.filter { $0.decidedRuns > 0 }.sorted { $0.share < $1.share }.prefix(2)
+            if !weakest.isEmpty {
+                let items = weakest.map { "**\($0.issueId) \($0.title)** (won in \(range($0.share, $0.low, $0.high)) of runs)" }
+                l.append("- Weakest issue\(items.count > 1 ? "s" : ""): " + items.joined(separator: "; ") + ".")
+            }
+            if let v = agg.vulnerabilities.first {
+                l.append("- Most frequent vulnerability: **\(v.title)** (in \(pct(v.frequency)) of runs\(v.fixable ? "; fixable" : "")).")
+            }
+            return l.joined(separator: "\n")
+        }
         if let side = agg.settlement.sides.first(where: { $0.isOurSide }) {
             l.append("- Value of continuing to the end for \(side.name), after remaining costs: **\(money(side.evOfContinuing))** (risk-neutral average across runs).")
             l.append("- Walk-away point for \(side.name): **\(money(side.reservationPrice))**. \(side.reservationMeaning)")
@@ -235,7 +253,8 @@ struct Memo {
         var l = ["## Issue by issue", "Share of runs in which \(name(matter.ourSide)) won each issue, with a 90% interval. Low interval width needs more runs, not more confidence.",
                  "", "| Issue | Kind | Won by us | Runs | Unanimous | Swap flips |", "|---|---|---|---|---|---|"]
         for i in agg.issueStrength {
-            l.append("| \(i.issueId) \(i.title) | \(i.kind.rawValue) | \(range(i.share, i.low, i.high)) | \(i.decidedRuns)\(i.shadowRuns > 0 ? " + \(i.shadowRuns) shadow" : "") | \(pct(i.unanimityRate)) | \(i.partySwapFlips) |")
+            let won = i.decidedRuns == 0 && (i.notReachedRuns ?? 0) > 0 ? "did not arise" : range(i.share, i.low, i.high)
+            l.append("| \(i.issueId) \(i.title) | \(i.kind.rawValue) | \(won) | \(i.decidedRuns)\(i.shadowRuns > 0 ? " + \(i.shadowRuns) shadow" : "") | \(pct(i.unanimityRate)) | \(i.partySwapFlips) |")
         }
         let notes = agg.issueStrength.filter { !$0.sensitivityNote.isEmpty }.map { "\($0.issueId): \($0.sensitivityNote)" }
         if !notes.isEmpty { l.append(""); l += notes.map { "- \($0)" } }

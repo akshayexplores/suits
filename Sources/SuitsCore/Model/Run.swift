@@ -126,6 +126,8 @@ public struct Vote: Codable, Sendable {
     public var confidence: Double?
     /// The member found for the winner only in part (see `IssueRuling.partial`).
     public var partial: Bool? = nil
+    /// The member held that the issue does not arise (see `IssueRuling.notReached`).
+    public var notReached: Bool? = nil
 }
 
 public struct IssueRuling: Codable, Sendable {
@@ -139,11 +141,15 @@ public struct IssueRuling: Codable, Sendable {
     /// defence or procedural issue does not block the claims that depend on it; the amounts awarded on those claims
     /// already reflect what survived.
     public var partial: Bool?
+    /// The issue did not arise, because it depends on a finding that went the other way. `winner` is then the party that
+    /// does not bear the burden, so nothing is awarded on it; it blocks no other issue and is left out of issue win rates.
+    public var notReached: Bool?
 
     public init(issueId: String, winner: String, votes: [Vote], unanimous: Bool, awardedAmount: Money?,
-                decisiveArgumentIds: [String], partial: Bool? = nil) {
+                decisiveArgumentIds: [String], partial: Bool? = nil, notReached: Bool? = nil) {
         self.issueId = issueId; self.winner = winner; self.votes = votes; self.unanimous = unanimous
         self.awardedAmount = awardedAmount; self.decisiveArgumentIds = decisiveArgumentIds; self.partial = partial
+        self.notReached = notReached
     }
 }
 

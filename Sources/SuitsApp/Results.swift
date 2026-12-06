@@ -80,6 +80,10 @@ struct ResultsContext {
     var chartSuffix: String { cur == "INR" ? (chartScale == 1e7 ? " Cr" : " L") : "M" }
     var ours: String { matter.ourSide }
     var them: String { matter.opponent?.id ?? "" }
+    /// A case about an order or a declaration: no issue carries money and no run produced an award.
+    var noMoney: Bool {
+        !matter.issues.contains { ($0.amount?.amount ?? 0) > 0 } && agg.damages.netAward.best == 0 && agg.damages.netAward.worst == 0
+    }
     func money(_ v: Double) -> String { Cash.compact(v, cur) }
     func issueTitle(_ id: String) -> String { matter.issues.first { $0.id == id }?.title ?? id }
 
@@ -305,6 +309,20 @@ struct SummaryTab: View {
                     }
                 }
 
+                if ctx.noMoney {
+                    let decided = agg.issueStrength.filter { $0.decidedRuns > 0 }
+                    let overall = agg.stageSurvival.last { $0.reached > 0 }?.cumulative ?? 0
+                    FigureStrip {
+                        MetricCard(title: "Prevailed overall", value: pct(overall),
+                                   detail: "Share of runs in which \(ctx.partyName(ctx.ours)) won most of the claim and defence issues, after any early applications.")
+                        FigureDivider()
+                        MetricCard(title: "Issues won in most runs", value: "\(decided.filter { $0.share > 0.5 }.count) of \(decided.count)",
+                                   detail: "Issues that did not arise are left out. See the Issues tab for each one.")
+                        FigureDivider()
+                        MetricCard(title: "Legal costs still to spend", value: us.map { ctx.money($0.remainingCost) } ?? "–",
+                                   detail: "No issue carries a money amount, so there is no award or settlement range on the merits.")
+                    }
+                } else {
                 FigureStrip {
                     MetricCard(title: "Value of carrying on",
                                value: us.map { ctx.money($0.evOfContinuing) } ?? "–",
@@ -327,6 +345,7 @@ struct SummaryTab: View {
                                detail: "Median run after costs shifted and our own costs. Positive in \(pct(agg.damages.inclCosts.positiveShare)) of runs.",
                                tint: agg.damages.inclCosts.likely < 0 ? .red : .primary, term: "inclCosts")
                 }
+                }
 
                 PlainExplanationBlock(ctx: ctx, model: model)
 
@@ -342,7 +361,7 @@ struct SummaryTab: View {
                 HStack(alignment: .top, spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {
                         Heading("Issues, weakest first")
-                        ForEach(agg.issueStrength.sorted { $0.share < $1.share }, id: \.issueId) { s in
+                        ForEach(agg.issueStrength.filter { $0.decidedRuns > 0 }.sorted { $0.share < $1.share }, id: \.issueId) { s in
                             IssueBarRow(s: s)
                         }
                         Button("All issue detail") { open(.issues) }.buttonStyle(.link)
@@ -413,7 +432,7 @@ struct IssuesTab: View {
     let ctx: ResultsContext
 
     var rows: [IssueChartRow] {
-        ctx.agg.issueStrength.map {
+        ctx.agg.issueStrength.filter { $0.decidedRuns > 0 }.map {
             IssueChartRow(id: $0.issueId, label: "\($0.issueId) \($0.title.shortened(38))",
                           share: $0.share * 100, low: $0.low * 100, high: $0.high * 100)
         }
@@ -450,9 +469,13 @@ struct IssuesTab: View {
                             Text(s.kind.rawValue).font(.caption).padding(.horizontal, 6).padding(.vertical, 1)
                                 .background(Capsule().fill(.quaternary))
                         }
+                        if s.decidedRuns == 0 {
+                            Text((s.notReachedRuns ?? 0) > 0 ? "Did not arise in any run." : "Not decided in any run.")
+                        } else {
                         Text("Won in \(s.ourWins) of \(s.decidedRuns) runs (\(pct(s.share)), interval \(pct(s.low))–\(pct(s.high))). Unanimous in \(pct(s.unanimityRate)). Party-swap flips: \(s.partySwapFlips)."
                              + (s.shadowRuns > 0 ? " \(s.shadowRuns) of these come from runs that ended earlier, decided as if they had not." : ""))
                             .monospacedDigit()
+                        }
                         Text(s.sensitivityNote).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.vertical, 4)

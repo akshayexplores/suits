@@ -681,7 +681,9 @@ final class RunSimulation: @unchecked Sendable {
         This applies both ways: a defence that succeeds in part (for example a time bar that defeats some claims but not \
         others), where you award on the other issues only what survives; and an allegation proved in part (for example \
         knowledge of one breach but not another), where the party asserting it wins the issue to the extent proved. Do not \
-        rule against a party only because it failed to prove everything it alleged. Give reasons, and list the argument ids that decided it.
+        rule against a party only because it failed to prove everything it alleged. If an issue is expressly conditional on \
+        another finding and that finding went the other way, so the issue does not arise, set notReached: true instead of \
+        deciding it. Give reasons, and list the argument ids that decided it.
         """
         return (user, open)
     }
@@ -711,10 +713,13 @@ final class RunSimulation: @unchecked Sendable {
         for issue in matter.issues where fixedRulings[issue.id] == nil {
             var vs: [Vote] = []
             for (dm, b) in ballots {
-                guard let v = b.issues.first(where: { $0.issueId == issue.id }), let winner = l2p[v.winner] else { continue }
-                vs.append(Vote(memberId: dm.id, winner: winner, awardedAmount: v.awardedAmount.map { Money($0, matter.currency) },
+                guard let v = b.issues.first(where: { $0.issueId == issue.id }), let named = l2p[v.winner] else { continue }
+                // An issue that does not arise goes to the party without the burden, whoever the member named.
+                let winner = v.notReached == true ? notReachedWinner(issue) : named
+                vs.append(Vote(memberId: dm.id, winner: winner,
+                               awardedAmount: v.notReached == true ? nil : v.awardedAmount.map { Money($0, matter.currency) },
                                reasons: v.reasons, decisiveArgumentIds: v.decisiveArgumentIds, confidence: v.confidence,
-                               partial: v.partial))
+                               partial: v.notReached == true ? nil : v.partial, notReached: v.notReached == true ? true : nil))
             }
             guard let r = combine(issue: issue, votes: vs) else { continue }
             rulings.append(r)
@@ -734,8 +739,10 @@ final class RunSimulation: @unchecked Sendable {
             var flipped: [String] = [], checked: [String] = []
             if let original = ballots.first(where: { $0.0.id == presiding.id })?.1, let swapBallot {
                 for v in original.issues {
-                    guard let w1 = l2p[v.winner], let s = swapBallot.issues.first(where: { $0.issueId == v.issueId }),
-                          let w2 = s2p[s.winner] else { continue }
+                    guard let named1 = l2p[v.winner], let s = swapBallot.issues.first(where: { $0.issueId == v.issueId }),
+                          let named2 = s2p[s.winner], let iss = matter.issues.first(where: { $0.id == v.issueId }) else { continue }
+                    let w1 = v.notReached == true ? notReachedWinner(iss) : named1
+                    let w2 = s.notReached == true ? notReachedWinner(iss) : named2
                     checked.append(v.issueId)
                     if w1 != w2 { flipped.append(v.issueId) }
                 }
@@ -747,8 +754,20 @@ final class RunSimulation: @unchecked Sendable {
     }
 
     /// Combines independent votes by the forum's decision rule. The amount is the median of the members who found for the winner.
+    /// The party an issue goes to when it does not arise: the one that does not bear the burden on it.
+    func notReachedWinner(_ issue: Issue) -> String {
+        let ids = matter.parties.map(\.id)
+        return ids.first { $0 != issue.burdenOn } ?? issue.burdenOn
+    }
+
     func combine(issue: Issue, votes vs: [Vote]) -> IssueRuling? {
         guard !vs.isEmpty else { return nil }
+        // Most members held that the issue does not arise.
+        if vs.filter({ $0.notReached == true }).count * 2 > vs.count {
+            return IssueRuling(issueId: issue.id, winner: notReachedWinner(issue), votes: vs,
+                               unanimous: vs.allSatisfy { $0.notReached == true }, awardedAmount: nil,
+                               decisiveArgumentIds: [], notReached: true)
+        }
         let counts = Dictionary(grouping: vs, by: \.winner)
         var winner: String
         switch forum.decisionRule {
@@ -851,6 +870,7 @@ public enum Netting {
     /// - A dispositive procedural or defence issue won by the respondent bars the claims that depend on it (through the
     ///   gating rule above). Only a dispositive issue nothing depends on bars every claim, e.g. a jurisdiction objection.
     /// - A gate won only in part (`partial`) blocks nothing: the decision-maker has already awarded only what survives.
+    /// - An issue that did not arise (`notReached`) blocks nothing and awards nothing.
     /// - A quantum issue is awarded if any one liability route among its dependencies is won (routes are alternatives);
     ///   a won claim that carries its own amount (e.g. an earn-out payment) is a fallback, never added on top.
     /// - A won counterclaim is subtracted.
@@ -861,7 +881,7 @@ public enum Netting {
             matter.issues.filter { g in
                 (g.kind == .procedural || g.kind == .defence) && (i.dependsOn.contains(g.id) || g.dependsOn.contains(i.id))
             }.allSatisfy { g in
-                if byIssue[g.id]?.partial == true { return true }
+                if byIssue[g.id]?.partial == true || byIssue[g.id]?.notReached == true { return true }
                 let w = byIssue[g.id]?.winner
                 return g.burdenOn == p ? (w == nil || w == p) : w != g.burdenOn
             }
@@ -874,7 +894,7 @@ public enum Netting {
         if caseEndedByGate { return -counterclaims }
         let barred = matter.issues.contains { i in
             i.dispositive && (i.kind == .procedural || i.kind == .defence) && byIssue[i.id]?.winner == respondentId
-                && byIssue[i.id]?.partial != true && !matter.issues.contains { $0.dependsOn.contains(i.id) }
+                && byIssue[i.id]?.partial != true && byIssue[i.id]?.notReached != true && !matter.issues.contains { $0.dependsOn.contains(i.id) }
         }
         guard !barred else { return -counterclaims }
 

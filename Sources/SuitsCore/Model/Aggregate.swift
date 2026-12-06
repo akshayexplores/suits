@@ -63,6 +63,8 @@ public struct IssueStrength: Codable, Sendable {
     /// Runs in which the party-swap check flipped this issue.
     public var partySwapFlips: Int
     public var sensitivityNote: String
+    /// Runs in which the issue did not arise; they are not counted in `decidedRuns`.
+    public var notReachedRuns: Int? = nil
 }
 
 // MARK: Stage survival

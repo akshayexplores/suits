@@ -68,6 +68,8 @@ public struct IssueVoteOut: Codable, Sendable {
     public var confidence: Double
     /// True when the winner succeeds only in part: some of the other side's claims or heads of loss on this issue survive.
     public var partial: Bool?
+    /// True when the issue does not arise, because it depends on a finding that went the other way.
+    public var notReached: Bool?
 }
 
 public struct AwardVoteOut: Codable, Sendable { public var issues: [IssueVoteOut] }
@@ -214,6 +216,10 @@ enum Schema {
         "partial": [
             "type": "boolean",
             "description": "True if the winner succeeds on this issue only in part: a defence that defeats some of the other side's claims but not others (for example a time bar), or an allegation proved only to some extent (for example knowledge of one breach but not another); false if the issue is decided outright",
+        ],
+        "notReached": [
+            "type": "boolean",
+            "description": "True only if this issue does not arise because it is expressly conditional on another finding that went the other way; name as winner the party that does not bear the burden on it. False otherwise",
         ],
         "reasons": str("Reasons in 3-8 sentences, citing the record"),
         "decisiveArgumentIds": arr(str()), "confidence": num(),

@@ -256,6 +256,17 @@ if let bt = try? MatterFolder.load(backtestURL) {
     expect(btNet(i2Partial: false) == 0, "a defence won outright (partial: false) still blocks the claim that depends on it")
     expect(btNet(i2Partial: true) == 5_144_975, "a defence won only in part does not block the damages awarded (\(btNet(i2Partial: true)))")
 
+    // A defence that did not arise blocks nothing (found by the Hughes back-test: conditional issues need that outcome).
+    let nrRulings = bt.matter.issues.map { i in
+        IssueRuling(issueId: i.id, winner: i.id == "I2" ? "P2" : "P1", votes: [], unanimous: true,
+                    awardedAmount: i.id == "I8" ? Money(5_144_975, "GBP") : nil, decisiveArgumentIds: [],
+                    notReached: i.id == "I2" ? true : nil)
+    }
+    expect(Netting.net(matter: bt.matter, rulings: nrRulings, caseEndedByGate: false) == 5_144_975,
+           "a defence that did not arise does not block the claim")
+    let nrRun = try? JSONDecoder().decode(IssueRuling.self, from: Data(#"{"issueId":"I2","winner":"P1","votes":[],"unanimous":true,"decisiveArgumentIds":[],"notReached":true}"#.utf8))
+    expect(nrRun?.notReached == true, "a not-reached ruling decodes")
+
     // Re-derive the saved quick-10 runs through ReportWriter, which recomputes money from the stored rulings.
     // Those rulings predate `partial`, so they must still decode, and I2 for P2 must still bar I6 there. With I2
     // marked partial (the judge barred only five subsidiary warranties), the net must equal the I8 award.
@@ -294,6 +305,20 @@ if let bt = try? MatterFolder.load(backtestURL) {
                    "run \(s.outcome.runIndex): partial I2 leaves the I8 award (\(m.outcome.netAwardToClaimant.amount) vs \(i8))")
         }
         expect(barredRuns == 6, "six quick-10 runs gave I2 to P2 (\(barredRuns))")
+    }
+}
+
+// MARK: Non-money cases (found by the Hughes back-test)
+// The case is about an order to start an expert procedure: USD 25.7M is at stake, but no issue awards money. The
+// sellers won the Year 2 order in most runs, so they must not show as losing every run.
+let hughesURL = fixtureURL.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Backtest/hughes-csc")
+if let hu = try? MatterFolder.load(hughesURL), let forum = ForumCatalog.profile(hu.matter.forum.forumId) {
+    let runs = ReportWriter(folder: hu, forum: forum, runsDir: hughesURL.appendingPathComponent("runs/quick-10"),
+                            backend: nil, log: nil, narrative: false).loadRuns().map(\.outcome)
+    if !runs.isEmpty {
+        let agg = DecisionAnalysis.aggregate(matter: hu.matter, forum: forum, outcomes: runs)
+        let overall = agg.stageSurvival.last { $0.reached > 0 }?.cumulative ?? 0
+        expect(overall > 0.5, "a case with no money issue is judged on its issues, not on a zero award (\(overall))")
     }
 }
 

@@ -170,9 +170,10 @@ private struct Context {
         return nil
     }
 
+    /// Whether the merits produce money. The amount in dispute alone does not count: a case about an order (for example
+    /// to start an expert determination) can have millions at stake without any issue awarding money.
     var usesMoney: Bool {
         matter.issues.contains { ($0.amount?.amount ?? 0) > 0 }
-            || f(matter.amountInDispute.amount) > 0
             || runs.contains { f($0.netAwardToClaimant.amount) != 0 }
     }
 
@@ -184,7 +185,7 @@ private struct Context {
         }
         // Non-monetary matter: majority of claim, counterclaim and defence rulings.
         let relevant = r.rulings.filter { ruling in
-            guard let issue = matter.issues.first(where: { $0.id == ruling.issueId }) else { return false }
+            guard ruling.notReached != true, let issue = matter.issues.first(where: { $0.id == ruling.issueId }) else { return false }
             return issue.kind == .claim || issue.kind == .counterclaim || issue.kind == .defence
         }
         let wins = relevant.filter { $0.winner == ourSide }.count
@@ -196,9 +197,10 @@ private struct Context {
 
     func issueStrength() -> [IssueStrength] {
         matter.issues.map { issue in
-            var decided = 0, shadow = 0, wins = 0, unanimous = 0
+            var decided = 0, shadow = 0, wins = 0, unanimous = 0, notReached = 0
             for r in runs {
                 guard let (rul, isShadow) = ruling(r, issue.id) else { continue }
+                if rul.notReached == true { notReached += 1; continue }
                 decided += 1
                 if isShadow { shadow += 1 }
                 if rul.winner == ourSide { wins += 1 }
@@ -208,12 +210,13 @@ private struct Context {
             let ci = AnalysisStats.wilson(successes: wins, n: decided)
             let share = AnalysisStats.share(wins, decided)
             let unanimity = AnalysisStats.share(unanimous, decided)
+            var note = issueNote(decided: decided, shadow: shadow, low: ci.low, high: ci.high, unanimity: unanimity, flips: flips)
+            if notReached > 0 { note = "Did not arise in \(notReached) run(s), which are left out of the win rate. " + note }
             return IssueStrength(
                 issueId: issue.id, title: issue.title, kind: issue.kind,
                 decidedRuns: decided, shadowRuns: shadow, ourWins: wins, share: share,
                 low: ci.low, high: ci.high, unanimityRate: unanimity, partySwapFlips: flips,
-                sensitivityNote: issueNote(decided: decided, shadow: shadow, low: ci.low, high: ci.high,
-                                           unanimity: unanimity, flips: flips))
+                sensitivityNote: note, notReachedRuns: notReached > 0 ? notReached : nil)
         }
     }
 
