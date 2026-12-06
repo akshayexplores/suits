@@ -48,3 +48,7 @@ swift run suits draft my-matter --text description.txt --fictional  # then draft
 - `Sources/suits-selftest`: the self-tests.
 - `Fixtures/icc-earnout`: a fully fictional sample matter, with a 10-run result.
 - `Backtest/`: a blind back-test against a published English judgment (Learning Curve (NE) Group Ltd v Lewis & Probert [2025] EWHC 1889 (Comm)). Includes the anonymised record and, kept separately, the answer key and scoring script.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
