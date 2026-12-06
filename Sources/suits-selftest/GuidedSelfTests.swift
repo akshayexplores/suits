@@ -70,6 +70,19 @@ func guidedSelfTests(_ base: MatterFolder) async -> [String] {
     let hiS = hi.costsShifted.values.map { abs($0.amount) }.max() ?? 0, loS = lo.costsShifted.values.map { abs($0.amount) }.max() ?? 0
     expect(hiS > loS, "a higher recovery shifts more costs (\(hiS) vs \(loS))")
 
+    // An outdated installed pack is refreshed when packs are installed again.
+    let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("suits-pack-\(UUID().uuidString)")
+    if let inPack = LawPacks.forCountry("india").first {
+        try? LawPacks.install(inPack, into: tmp)
+        let file = tmp.appendingPathComponent("authorities").appendingPathComponent(inPack.fileName)
+        try? "# old pack".write(to: file, atomically: true, encoding: .utf8)
+        expect(LawPacks.isOutdated(inPack, in: tmp), "an old pack copy is detected")
+        var im = Matter.blank(id: "p", title: "p"); im.forum.forumId = "in-nclt"
+        IntakeAssistant.installPacks(for: im, in: tmp)
+        expect(!LawPacks.isOutdated(inPack, in: tmp), "installing again refreshes an old pack copy")
+    }
+    try? FileManager.default.removeItem(at: tmp)
+
     // The intake assistant's draft maps onto a valid matter.
     let (draft, _) = try! await MockBackend().structured(
         LLMRequest(kind: .intake, purpose: "test", model: "x", systemPrompt: "", userPrompt: "", schema: nil),

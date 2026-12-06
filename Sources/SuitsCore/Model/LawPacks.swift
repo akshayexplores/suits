@@ -29,10 +29,9 @@ public enum LawPacks {
         installedFiles(in: folder).contains(p.fileName)
     }
 
-    public static func install(_ p: LawPack, into folder: URL) throws {
-        let dir = folder.appendingPathComponent("authorities")
-        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let text = """
+    /// The file text a pack is installed as.
+    public static func rendered(_ p: LawPack) -> String {
+        """
         # \(p.title)
 
         \(p.summary) Summaries of the provisions, not their full text; current as of \(p.asOf). \
@@ -40,7 +39,19 @@ public enum LawPacks {
 
         \(p.body)
         """
-        try text.write(to: dir.appendingPathComponent(p.fileName), atomically: true, encoding: .utf8)
+    }
+
+    public static func install(_ p: LawPack, into folder: URL) throws {
+        let dir = folder.appendingPathComponent("authorities")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        try rendered(p).write(to: dir.appendingPathComponent(p.fileName), atomically: true, encoding: .utf8)
+    }
+
+    /// True when the installed copy differs from the pack this version of Suits ships.
+    public static func isOutdated(_ p: LawPack, in folder: URL) -> Bool {
+        let url = folder.appendingPathComponent("authorities").appendingPathComponent(p.fileName)
+        guard let text = try? String(contentsOf: url, encoding: .utf8) else { return false }
+        return text != rendered(p)
     }
 
     public static func remove(file: String, from folder: URL) throws {

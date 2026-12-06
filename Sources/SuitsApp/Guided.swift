@@ -325,6 +325,10 @@ struct LawSection: View {
                     Image(systemName: "book.closed").foregroundStyle(.secondary)
                     Text(LawPacks.all.first { $0.fileName == file }?.title ?? file)
                     Spacer()
+                    if let pack = LawPacks.all.first(where: { $0.fileName == file }), LawPacks.isOutdated(pack, in: model.folder) {
+                        Button("Update") { try? LawPacks.install(pack, into: model.folder); model.refresh() }
+                            .help("A newer version of this law pack ships with Suits")
+                    }
                     Button { NSWorkspace.shared.open(model.folder.appendingPathComponent("authorities").appendingPathComponent(file)) } label: {
                         Image(systemName: "arrow.up.forward.square")
                     }.buttonStyle(.borderless).help("Open the file")
