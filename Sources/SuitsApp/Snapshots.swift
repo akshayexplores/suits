@@ -65,7 +65,7 @@ enum Snapshots {
                 capture(String(format: "%02d-%@", i + 1, step.rawValue))
             }
             if step == .forum, let setForum {
-                for id in ["de-lg", "in-commercial", "in-arb"] {
+                for id in ["de-lg", "in-commercial", "in-arb", "in-nclt"] {
                     setForum(id)
                     try? await Task.sleep(nanoseconds: 1_200_000_000)
                     capture(String(format: "%02d-%@-%@", i + 1, step.rawValue, id))

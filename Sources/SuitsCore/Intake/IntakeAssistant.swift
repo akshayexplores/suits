@@ -128,6 +128,7 @@ public struct IntakeAssistant: Sendable {
         - Write titles in legal terms but every plainExplanation in plain English for a non-lawyer.
         - The user's side is: \(ourSideHint.isEmpty ? "infer it from the description" : ourSideHint).
         Forums available: \(ForumCatalog.all.map { "\($0.id) = \($0.name)" }.joined(separator: "; ")).
+        - Suggest in-nclt only for a shareholder's complaint of oppression or mismanagement inside an Indian company (Companies Act s.241); a money claim between companies belongs in in-commercial or in-arb. For in-nclt, state each issue's amount as the money at stake in the remedy sought (a buy-out price, or gains a director must repay).
         """
         let user = """
         ## The user's description

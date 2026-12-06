@@ -63,9 +63,16 @@ public struct BaseRate: Codable, Sendable {
     public var key: String
     public var label: String
     public var value: Double           // 0...1 for shares; months for durations
-    public var unit: String            // "share" | "months"
+    public var unit: String            // "share", or a unit of time such as "months" or "years"
     public var source: String
     public var asOf: String
+
+    /// The value for display: a share as a percentage, anything else as a number with its unit.
+    public var display: String {
+        if unit == "share" { return String(format: value < 0.1 ? "%.1f%%" : "%.0f%%", value * 100) }
+        let n = value.rounded() == value ? String(format: "%.0f", value) : String(format: "%.1f", value)
+        return "\(n) \(unit)"
+    }
 }
 
 public struct PanelMember: Codable, Sendable {
@@ -101,6 +108,8 @@ public struct ForumProfile: Codable, Sendable {
     /// For a court that can sit as a panel of three: each member's role and background, presiding member first
     /// (e.g. a German commercial chamber: one career judge and two lay commercial judges with equal votes).
     public var courtPanel: [PanelMember] = []
+    /// A statutory tribunal (such as India's NCLT): costs at its discretion, but not an arbitration, and always a full bench.
+    public var statutoryTribunal: Bool? = nil
 
     public func spec(_ phase: PhaseKind) -> PhaseSpec? { phases.first { $0.phase == phase } }
     public func isEnabled(_ phase: PhaseKind) -> Bool { spec(phase)?.enabled ?? false }
@@ -118,16 +127,26 @@ extension ForumProfile {
 
 extension ForumProfile {
     /// Whether this forum is arbitration (the tribunal allocates costs) rather than a state court.
-    public var isArbitration: Bool { costsRule == .tribunalDiscretion }
+    public var isArbitration: Bool { costsRule == .tribunalDiscretion && statutoryTribunal != true }
 
     /// Keeps the decision-maker consistent with the forum when the forum changes: a single-judge court gets a judge,
     /// an arbitration never gets a "judge", and a court never gets an arbitrator. A user choice that fits is kept.
     public func fittingDecisionMaker(_ current: DecisionMakerKind) -> DecisionMakerKind {
         if decisionRule == .single { return .singleJudge }
+        if statutoryTribunal == true { return .threeMemberTribunal }
         if isArbitration {
             if current == .singleJudge { return id == "in-arb" ? .soleArbitrator : .threeMemberTribunal }
             return current
         }
         return current == .soleArbitrator ? .singleJudge : current
+    }
+}
+
+extension ForumCatalog {
+    /// The forum profile for a matter, with the matter's own cost-recovery figure applied when it has one.
+    public static func effective(for m: Matter) -> ForumProfile? {
+        guard var f = profile(m.forum.forumId) else { return nil }
+        if let r = m.forum.costRecovery, r >= 0, r <= 1 { f.costRecovery = r }
+        return f
     }
 }

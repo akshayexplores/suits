@@ -66,6 +66,7 @@ enum Glossary {
         "valueOfCarryingOn": ("Value of carrying on", "Roughly what continuing the case is worth to you on average, after the legal costs still to spend. If it is below an offer on the table, the offer is worth a serious look."),
         "settlementRange": ("Settlement range", "Amounts at which settling would leave both sides better off than fighting on, on these figures."),
         "merits": ("Result on the merits", "What the judge awards, before anyone's legal costs."),
+        "costRecovery": ("Costs the winner gets back", "When the loser must pay the winner's legal costs, courts rarely order all of them: they cut hourly rates, cap fees or allow only official scales. This is the share of the winner's actual spend that is paid back. It changes how much carrying on is worth."),
         "inclCosts": ("Including costs", "The award, plus any costs the other side must pay you, minus your own legal costs."),
     ]
 }
@@ -382,7 +383,7 @@ final class ExplainModel: ObservableObject {
             defer { running = false }
             do {
                 let f = try MatterFolder.load(folder)
-                guard let forum = ForumCatalog.profile(f.matter.forum.forumId) else { return }
+                guard let forum = ForumCatalog.effective(for: f.matter) else { return }
                 let cli = try ClaudeCLIBackend()
                 let apiKey = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"]?.isEmpty == false
                 let problems = ComplianceGate.check(f.matter, auth: await cli.authStatus(), apiKey: apiKey)

@@ -2,8 +2,8 @@
 // Points from case law are marked as such. Criminal provisions are context only: Suits does not simulate prosecutions.
 extension LawPacks {
     static let indianPacks: [LawPack] = [LawPack(
-        id: "in-corporate-contract", title: "Indian law: contract, company, limitation, commercial courts and arbitration", country: "india",
-        summary: "Core provisions for a commercial or company dispute in an Indian commercial court or an India-seated arbitration.",
+        id: "in-corporate-contract", title: "Indian law: contract, company, oppression, limitation, commercial courts and arbitration", country: "india",
+        summary: "Core provisions for a commercial or company dispute in an Indian commercial court, an India-seated arbitration or the NCLT.",
         asOf: "6 December 2026", body: #"""
 ## s.10 Indian Contract Act, 1872 — What makes an agreement a contract
 An agreement is an enforceable contract if made with the free consent of competent parties, for a lawful consideration and object, and not expressly declared void.
@@ -42,9 +42,57 @@ Source: https://indiacode.gov.in/handle/123456789/537728
 The Board exercises the company's powers, subject to the Act, the memorandum and articles, and matters reserved to shareholders. Certain powers need a resolution at a Board meeting (s.179(3)): borrowing, investing the company's funds, granting loans, giving guarantees or security, and approving financial statements, among others. A benchmark for whether spending was authorised.
 Source: https://indiacode.gov.in/handle/123456789/537738
 
-## s.241 Companies Act, 2013, s.242 Companies Act, 2013 and s.244 Companies Act, 2013 — Oppression and mismanagement (NCLT)
-Members can apply to the National Company Law Tribunal (NCLT) where the company's affairs are conducted oppressively or prejudicially (s.241). Standing needs 100 members, a tenth of members or a tenth of the share capital, which the NCLT can waive (s.244). Remedies are wide, including removing directors and recovering undue gains (s.242). Civil courts cannot hear matters the NCLT can decide (s.430). Appeal to the NCLAT within 45 days, then the Supreme Court on law. Suits does not model NCLT proceedings.
-Source: https://indiacode.gov.in/handle/123456789/537800 ; https://indiacode.gov.in/handle/123456789/537801 ; https://indiacode.gov.in/handle/123456789/537803 ; https://indiacode.gov.in/handle/123456789/537958
+## s.241 Companies Act, 2013 — Application for relief from oppression and mismanagement (NCLT)
+A member with standing may apply to the National Company Law Tribunal (NCLT) where the company's affairs have been or are being conducted in a way prejudicial to the public interest, oppressive or prejudicial to them or other members, or prejudicial to the company; or where a material change in management or control makes that likely. The Central Government may also apply.
+Case law: the core of oppression is a lack of probity and fair dealing that prejudices some members in exercising their rights as shareholders; a single unwise or careless act is not enough (Shailja Krishna v Satori Global, 2025 INSC 1065, citing Needle Industries, SC 1981). Conduct may be past or present, but not of a distant past (TCS v Cyrus Investments, 2021 INSC 217, para 15.27).
+Source: https://indiacode.gov.in/handle/123456789/537800
+
+## s.242 Companies Act, 2013 — Powers of the Tribunal
+If the Tribunal finds oppression or mismanagement and that winding up would unfairly prejudice the members, although the facts would justify a just and equitable winding up, it may make any order to end the matters complained of: regulating future conduct; a buy-out of shares by members or the company; restricting share transfers or allotments; setting aside agreements and recent transfers; removing directors; recovering undue gains from directors; appointing directors who report to it; costs. It may make interim orders regulating the company's affairs (s.242(4)).
+Case law: a mere lack of confidence, or being outvoted, does not meet the just-and-equitable limb; removal of a director is not oppression on its own (TCS v Cyrus Investments, 2021 INSC 217, paras 16.23-16.52). Interim relief needs a prima facie case, balance of convenience and irreparable injury (Jaideep Halwasiya v A.A. Infraproperties, NCLAT 2020).
+Source: https://indiacode.gov.in/handle/123456789/537801
+
+## s.243 Companies Act, 2013 — Effect of terminating a director's agreement
+A managing director or director whose agreement is ended by an order under s.242 gets no compensation for loss of office and cannot be reappointed for 5 years without the Tribunal's leave.
+Source: https://indiacode.gov.in/handle/123456789/537802
+
+## s.244 Companies Act, 2013 — Who may apply
+In a company with share capital: at least 100 members or a tenth of the members, whichever is less, or members holding a tenth of the issued share capital, with all calls paid. The Tribunal may waive these requirements.
+Case law: issued share capital includes preference shares; a waiver needs a reasoned order and an exceptional circumstance, and the merits are not decided at that stage (Cyrus Investments v Tata Sons, NCLAT 2017).
+Source: https://indiacode.gov.in/handle/123456789/537803
+
+## s.245 Companies Act, 2013 — Class action
+Members or depositors meeting set thresholds may bring a class action against the company, its directors, auditors or advisers. A frivolous or vexatious class application is rejected with costs of up to Rs 1 lakh.
+Source: https://indiacode.gov.in/handle/123456789/537804
+
+## s.419 Companies Act, 2013 and s.420 Companies Act, 2013 — Benches and orders
+The NCLT sits in benches of two members, one judicial and one technical; single judicial members may hear specified classes of case. If the two members are equally divided, the points of difference go to one or more other members and are decided by the majority of all who heard the case (s.419(5)). The Tribunal decides after hearing the parties and may correct mistakes apparent on the record within 2 years, unless an appeal has been filed (s.420).
+Source: https://indiacode.gov.in/handle/123456789/537947 ; https://indiacode.gov.in/handle/123456789/537948
+
+## s.421 Companies Act, 2013, s.422 Companies Act, 2013 and s.423 Companies Act, 2013 — Appeals and time limits
+Appeal to the NCLAT within 45 days of a copy of the order being made available, plus up to 45 more for sufficient cause; no appeal from a consent order (s.421). The NCLT and NCLAT should decide within 3 months, extendable by 90 days with recorded reasons (s.422). Further appeal to the Supreme Court on a question of law within 60 days, plus up to 60 more (s.423).
+Source: https://indiacode.gov.in/handle/123456789/537949 ; https://indiacode.gov.in/handle/123456789/537950 ; https://indiacode.gov.in/handle/123456789/537951
+
+## s.424 Companies Act, 2013 — Procedure before the NCLT
+The Tribunal is not bound by the CPC, follows natural justice and regulates its own procedure. It has civil-court powers to summon witnesses, order discovery, receive affidavit evidence and requisition records. Its orders are enforced like decrees.
+Source: https://indiacode.gov.in/handle/123456789/537952
+
+## s.430 Companies Act, 2013 — Civil courts barred
+No civil court may hear a suit on a matter the NCLT or NCLAT is empowered to decide, or grant an injunction against action taken under the Act by them.
+Case law: the bar applies where the dispute squarely falls within the NCLT's exclusive domain (Chalasani Udaya Shankar v Lexus Technologies, 2024 INSC 671, para 33). A genuine oppression petition cannot be referred to arbitration; whether a petition is a contract dispute dressed up as oppression is for the NCLT to decide (Vidya Drolia v Durga Trading, SC 2020; Anupam Mittal v People Interactive, Bombay HC 2023).
+Source: https://indiacode.gov.in/handle/123456789/537958
+
+## s.433 Companies Act, 2013 — Limitation before the NCLT
+The Limitation Act, 1963 applies to NCLT and NCLAT proceedings as far as may be.
+Source: https://indiacode.gov.in/handle/123456789/537961
+
+## s.442 Companies Act, 2013 — Mediation and Conciliation Panel
+Any party may apply, or the Tribunal may on its own refer a pending matter, to the Mediation and Conciliation Panel, which reports within 3 months; parties may object to its recommendations.
+Source: https://indiacode.gov.in/handle/123456789/537970
+
+## National Company Law Tribunal Rules, 2016 — Procedure, evidence and costs
+Petition in Form NCLT-1 (r.81); notice and reply on affidavit, with specific admissions or denials (rr.37, 41); rejoinder only with the Bench's leave (r.42); evidence by affidavit, with cross-examination only where the Tribunal finds it necessary for natural justice (r.39); order within 30 days of the final hearing (r.150); costs at the Tribunal's discretion (r.149); withdrawal only with leave (r.82).
+Source: https://indiacode.gov.in/handle/123456789/508714
 
 ## s.447 Companies Act, 2013 — Fraud (criminal, context only)
 Fraud in company affairs, broadly defined. Where at least Rs 10 lakh or 1% of turnover is involved: 6 months to 10 years' imprisonment and a fine of one to three times the amount. Tried by Special Courts. A criminal complaint is a separate track from the civil claim.

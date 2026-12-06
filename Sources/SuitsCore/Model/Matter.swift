@@ -73,6 +73,9 @@ public struct ForumSelection: Codable, Sendable {
     /// Optional pinned profiles. Empty means the orchestrator samples personas.
     public var pinnedDecisionMakers: [DecisionMakerProfile]
     public var stage: String           // "pre_dispute" | "pleadings" | "evidence" | "pre_hearing"
+    /// Share of the winner's legal costs the loser is expected to pay, if the user or their lawyer has a better figure
+    /// than the forum's planning assumption. Nil means use the forum's assumption.
+    public var costRecovery: Double?
 }
 
 public enum PartyRole: String, Codable, Sendable {

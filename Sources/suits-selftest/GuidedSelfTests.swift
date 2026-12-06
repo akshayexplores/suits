@@ -37,9 +37,38 @@ func guidedSelfTests(_ base: MatterFolder) async -> [String] {
         expect(packReasons("Relying on \(cite).").isEmpty, "law packs verify \(cite)")
     }
     expect(!packReasons("Relying on § 999 BGB.").isEmpty, "law packs do not verify a section they lack")
-    expect(ForumCatalog.all.filter { $0.country == "india" }.count == 2, "two Indian forums")
+    expect(ForumCatalog.all.filter { $0.country == "india" }.count == 3, "three Indian forums")
+    if let nclt = ForumCatalog.profile("in-nclt") {
+        expect(!nclt.isArbitration, "the NCLT is a statutory tribunal, not an arbitration")
+        expect(nclt.fittingDecisionMaker(.singleJudge) == .threeMemberTribunal, "the NCLT always sits as a bench")
+        expect(nclt.courtPanel.count == 3 && nclt.costRecovery == 0.1, "NCLT bench and cost assumption")
+        var nm = Matter.blank(id: "n", title: "n"); nm.forum.forumId = "in-nclt"; nm.forum.decisionMaker = .threeMemberTribunal
+        var rng = SeededRNG(seed: 1)
+        let dms = Variation.decisionMakers(nm.forum, &rng)
+        expect(dms.map(\.role).first == "judicial member" && dms[1].role == "technical member", "NCLT bench uses its own members")
+    } else { f.append("in-nclt forum exists") }
+    for p in ForumCatalog.all { for r in p.baseRates {
+        expect(r.unit == "share" ? r.display.hasSuffix("%") : r.display.hasSuffix(r.unit), "\(p.id) \(r.key) displays in its unit (\(r.display))")
+    } }
+    expect(ForumCatalog.profile("in-arb")!.isArbitration && !ForumCatalog.profile("in-commercial")!.isArbitration, "arbitration flag")
+    for cite in ["s.241 Companies Act, 2013", "s.430 Companies Act, 2013", "2021 INSC 217"] {
+        expect(packReasons("Relying on \(cite).").isEmpty, "law packs verify \(cite)")
+    }
     expect(ForumCatalog.all.allSatisfy { !LawPacks.forCountry($0.country).isEmpty || !["germany", "india"].contains($0.country) },
            "German and Indian forums have a law pack")
+
+    // A matter's own cost-recovery figure overrides the forum's planning assumption, and changes the costs shifted.
+    var cr = base.matter
+    cr.forum.forumId = "in-commercial"
+    expect(ForumCatalog.effective(for: cr)?.costRecovery == 0.2, "no override: the forum assumption is used")
+    cr.forum.costRecovery = 0.6
+    expect(ForumCatalog.effective(for: cr)?.costRecovery == 0.6, "override applied")
+    cr.budget.ourCostToCompletion = Money(1_000_000, cr.currency); cr.budget.theirEstimatedCostToCompletion = Money(1_000_000, cr.currency)
+    let hi = Netting.costs(matter: cr, forum: ForumCatalog.effective(for: cr)!, endedAt: .decision, net: 5_000_000, aborted: false)
+    cr.forum.costRecovery = nil
+    let lo = Netting.costs(matter: cr, forum: ForumCatalog.effective(for: cr)!, endedAt: .decision, net: 5_000_000, aborted: false)
+    let hiS = hi.costsShifted.values.map { abs($0.amount) }.max() ?? 0, loS = lo.costsShifted.values.map { abs($0.amount) }.max() ?? 0
+    expect(hiS > loS, "a higher recovery shifts more costs (\(hiS) vs \(loS))")
 
     // The intake assistant's draft maps onto a valid matter.
     let (draft, _) = try! await MockBackend().structured(

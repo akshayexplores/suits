@@ -85,8 +85,7 @@ struct ForumStep: View {
                 if !forum.baseRates.isEmpty {
                     Section("Real-world rates shown beside the results") {
                         ForEach(forum.baseRates, id: \.key) { b in
-                            LabeledContent(b.label, value: b.unit == "months" ? "\(b.value.formatted(.number.precision(.fractionLength(0...1)))) months"
-                                           : b.value.formatted(.percent.precision(.fractionLength(0...1))))
+                            LabeledContent(b.label, value: b.display)
                         }
                     }
                 }
@@ -400,6 +399,32 @@ struct WitnessesStep: View {
 
 // MARK: - Money and offers
 
+/// The share of the winner's costs the loser pays: the forum's planning assumption unless the user sets a figure.
+struct CostRecoveryRow: View {
+    @ObservedObject var model: MatterModel
+    var assumption: Double { ForumCatalog.profile(model.matter.forum.forumId)?.costRecovery ?? 0.65 }
+    var body: some View {
+        let custom = model.matter.forum.costRecovery != nil
+        VStack(alignment: .leading, spacing: 6) {
+            LabeledContent {
+                HStack(spacing: 8) {
+                    Slider(value: Binding(get: { model.matter.forum.costRecovery ?? assumption },
+                                          set: { model.matter.forum.costRecovery = ($0 * 20).rounded() / 20 }), in: 0...1)
+                        .frame(maxWidth: 220)
+                    Text((model.matter.forum.costRecovery ?? assumption).formatted(.percent.precision(.fractionLength(0))))
+                        .monospacedDigit().frame(width: 44, alignment: .trailing)
+                }
+            } label: { HelpLabel("Costs the winner gets back", "costRecovery") }
+            HStack {
+                Text(custom ? "Set for this case." : "The forum's planning assumption. Change it if your lawyer has a better figure.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                if custom { Button("Use the assumption") { model.matter.forum.costRecovery = nil }.controlSize(.small) }
+            }
+        }
+    }
+}
+
 struct MoneyStep: View {
     @ObservedObject var model: MatterModel
     var cur: String { model.matter.currency }
@@ -414,6 +439,7 @@ struct MoneyStep: View {
                 AmountField(title: "Our costs to finish the case", amount: $model.matter.budget.ourCostToCompletion.amount, currency: cur)
                 AmountField(title: "Their likely costs to finish", amount: $model.matter.budget.theirEstimatedCostToCompletion.amount, currency: cur)
                 AmountField(title: "Tribunal and institution fees to finish (both sides)", amount: $model.matter.budget.tribunalAndInstitutionFees.amount, currency: cur)
+                CostRecoveryRow(model: model)
             } header: { HelpLabel("Costs", "costs") } footer: { Text("Used to work out costs shifting and the value of carrying on versus settling.") }
             // One section per offer, so each field gets a full row.
             ForEach($model.matter.offers) { $o in

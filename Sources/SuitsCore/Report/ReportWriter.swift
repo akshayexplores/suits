@@ -245,7 +245,7 @@ struct Memo {
     func stages() -> String {
         var l = ["## Stage by stage", "| Stage | Reached | Survived | Share | Cumulative | Related real-world rate |", "|---|---|---|---|---|---|"]
         for st in agg.stageSurvival where st.reached > 0 {
-            let br = st.baseRate.map { "\($0.unit == "months" ? "\($0.value) months" : pct($0.value)) — \($0.label) (\($0.source), \($0.asOf))" } ?? ""
+            let br = st.baseRate.map { "\($0.display) — \($0.label) (\($0.source), \($0.asOf))" } ?? ""
             l.append("| \(st.label) | \(st.reached) | \(st.survived) | \(range(st.share, st.low, st.high)) | \(pct(st.cumulative)) | \(br) |")
         }
         let meanings = Set(agg.stageSurvival.map(\.survivalMeaning)).filter { !$0.isEmpty }
@@ -393,7 +393,7 @@ struct Memo {
         for w in agg.warnings { l.append("- ⚠︎ \(w)") }
         if !agg.baseRates.isEmpty {
             l.append("\n**Base rates for this forum** (real-world figures, shown for calibration):")
-            for b in agg.baseRates { l.append("- \(b.label): \(b.unit == "months" ? "\(b.value) months" : pct(b.value)) — \(b.source), \(b.asOf)") }
+            for b in agg.baseRates { l.append("- \(b.label): \(b.display) — \(b.source), \(b.asOf)") }
         }
         return l.joined(separator: "\n")
     }
@@ -406,7 +406,7 @@ struct Memo {
         document admissibility, witness performance and opposing-counsel style. Decision-makers see the parties only as \
         "Party A" and "Party B", vote independently and never learn which party commissioned the analysis; their votes are \
         combined in code under the forum's decision rule. Costs are allocated in code (\(forum.costsRule.rawValue.replacingOccurrences(of: "_", with: " "))) \
-        assuming \(Int(forum.costRecovery * 100))% recovery of the winner's costs, a planning assumption rather than a sourced rate. \
+        assuming \(Int((forum.costRecovery * 100).rounded()))% recovery of the winner's costs\(matter.forum.costRecovery == nil ? ", a planning assumption rather than a sourced rate" : ", a figure set for this matter"). \
         Settlement figures come from the decision analysis, not from agents negotiating.
 
         Decision-maker models: \(models). Model calls: \(agg.totalModelCalls). Model cost: $\(String(format: "%.2f", agg.totalCostUSD)). \

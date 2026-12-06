@@ -57,7 +57,7 @@ final class ResultsModel: ObservableObject {
         guard url != loaded else { return }
         do {
             let f = try MatterFolder.load(matter.folder)
-            guard let forum = ForumCatalog.profile(f.matter.forum.forumId) else { error = "Unknown forum."; return }
+            guard let forum = ForumCatalog.effective(for: f.matter) else { error = "Unknown forum."; return }
             set = try ResultSet.load(url, folder: f, forum: forum)
             loaded = url; error = nil
         } catch {

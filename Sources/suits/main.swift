@@ -40,7 +40,7 @@ func loadFolder(_ path: String) -> (MatterFolder, ForumProfile) {
     let url = URL(fileURLWithPath: path).standardizedFileURL
     let folder: MatterFolder
     do { folder = try MatterFolder.load(url) } catch { fail("Could not load matter: \(error)") }
-    guard let forum = ForumCatalog.profile(folder.matter.forum.forumId) else { fail("Unknown forum \(folder.matter.forum.forumId)") }
+    guard let forum = ForumCatalog.effective(for: folder.matter) else { fail("Unknown forum \(folder.matter.forum.forumId)") }
     return (folder, forum)
 }
 

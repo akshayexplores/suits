@@ -4,7 +4,7 @@ import Foundation
 public enum ForumCatalog {
     public static func profile(_ id: String) -> ForumProfile? { all.first { $0.id == id } }
 
-    public static let all: [ForumProfile] = [icc2021, lcia2020, siac2025, ewhcComm, usFederal, deRegionalCourt, dis2018, inCommercialCourt, inArbitration]
+    public static let all: [ForumProfile] = [icc2021, lcia2020, siac2025, ewhcComm, usFederal, deRegionalCourt, dis2018, inCommercialCourt, inArbitration, inNCLT]
 
     // Arbitration share of cases ending without a contested award, ICC 2024:
     // 391 withdrawals + 52 consent awards vs 413 final awards.

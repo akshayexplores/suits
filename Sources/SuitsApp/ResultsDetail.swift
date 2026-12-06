@@ -223,7 +223,7 @@ struct ReliabilityTab: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Heading("Real-world base rates for this forum", "Shown for calibration: they describe real cases, not these runs.")
                         ForEach(agg.baseRates, id: \.key) { b in
-                            Text("• \(b.label): \(b.unit == "share" ? pct(b.value) : String(format: "%.1f %@", b.value, b.unit)). \(b.source), \(b.asOf).")
+                            Text("• \(b.label): \(b.display). \(b.source), \(b.asOf).")
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }

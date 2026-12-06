@@ -34,7 +34,7 @@ final class RunModel: ObservableObject {
         let folderURL = model.folder
         let folder: MatterFolder
         do { folder = try MatterFolder.load(folderURL) } catch { lines = ["Could not load the matter: \(error)"]; return }
-        guard let forum = ForumCatalog.profile(folder.matter.forum.forumId) else { return }
+        guard let forum = ForumCatalog.effective(for: folder.matter) else { return }
         let backend: LLMBackend
         if offline {
             backend = MockBackend()

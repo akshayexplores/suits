@@ -10,9 +10,10 @@ A Mac app for stress-testing a corporate dispute before you commit to it. You de
   - ICC, LCIA and SIAC arbitration;
   - the English Commercial Court and US federal court;
   - a German regional court (Landgericht) and DIS arbitration;
-  - an Indian commercial court and arbitration seated in India.
+  - an Indian commercial court, arbitration seated in India, and the National Company Law Tribunal (NCLT) for shareholder oppression petitions.
 
-  Each forum has its own stages, decision rule, costs rule and standard of proof, plus sourced statistics.
+  Each forum has its own stages, decision rule, costs rule and standard of proof, plus sourced statistics. In German courts the judge questions the witnesses first, as German procedure requires; counsel then ask supplementary questions. The share of legal costs the winner recovers is a planning assumption for each forum, and you can change it for a matter under Money and offers.
+- **Quick and full runs.** Quick runs skip the hearing and use only the presiding decision-maker. Full runs add witness examination and the whole bench or tribunal, and cost about five times as much.
 - **Guided intake for non-lawyers.** "Describe your dispute" drafts the parties, issues, facts and witnesses from a plain description, with plain-language help on every screen.
 - **Law packs.** German and Indian packs summarise the key statutory provisions and link to the official texts. A referee strikes any statute or case the simulated lawyers cite that is not in the matter's authorities folder.
 - **Results.** Win rates by issue, money outcomes net of costs, weaknesses, and runs you can replay, plus a plain-words summary.

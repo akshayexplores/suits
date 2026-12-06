@@ -504,13 +504,86 @@ final class RunSimulation: @unchecked Sendable {
             and answer the other side's best points by id.
             """, types: [.argue, .rebut, .concede], purpose: "opening \(p)", phase: .hearing, kind: .submission)
         }
-        for p in sides { try await crossExamine(by: p) }
+        if courtLedExamination {
+            // Civil-law courts: the judge questions each witness first; counsel may then put supplementary questions
+            // (§§ 396-397 ZPO). There is no party-led cross-examination.
+            for p in sides { try await courtExamination(ofWitnessesFor: p) }
+        } else {
+            for p in sides { try await crossExamine(by: p) }
+        }
         try await tribunalQuestions()
         for p in [respondentId, claimantId] {
             try await plead(p, """
             Stage: \(label), closing submissions. In light of the evidence given at the hearing, close on each live issue. \
             Rely on what witnesses actually conceded. Be concise.
             """, types: [.argue, .rebut, .concede], purpose: "closing \(p)", phase: .hearing, kind: .submission)
+        }
+    }
+
+    /// True for state courts in the civil-law tradition, where the judge examines the witnesses.
+    var courtLedExamination: Bool { forum.judgeTradition == "civil_law" && !forum.isArbitration }
+
+    /// The two witnesses a side would most want heard: those who know the most facts.
+    func keyWitnesses(of p: String) -> [Witness] {
+        Array(matter.witnesses.filter { $0.party == p }.sorted { $0.knowsAbout.count > $1.knowsAbout.count }.prefix(2))
+    }
+
+    /// Civil-law examination of a side's witnesses: open questions from the presiding judge on the disputed facts the
+    /// witness was offered for, then up to three supplementary questions from the other side's counsel.
+    func courtExamination(ofWitnessesFor owner: String) async throws {
+        guard let dm = config.decisionMakers.first else { return }
+        for w in keyWitnesses(of: owner) {
+            let judgeUser = """
+            Hearing so far:
+            \(digest(for: .neutral(labels: labels)))
+
+            You now examine \(w.name) (\(w.id)), a \(w.kind) witness offered on facts \(w.knowsAbout.joined(separator: ", ")). \
+            As the presiding judge you question the witness first (§ 396 ZPO): ask the witness to give a connected account, \
+            then ask 3-5 open, neutral questions on the disputed facts that matter to your decision. Do not lead. Set "to" to \(w.id).
+            """
+            let judgeQs = try await call(.tribunalQuestions, "court examination of \(w.id)", model: config.decisionModel,
+                                         system: dmSystem(dm, phase: .hearing), user: judgeUser, schema: Schema.questions,
+                                         as: QuestionsOut.self, labels: [w.id]).questions.prefix(5)
+            try await put(Array(judgeQs), to: w, by: dm.id, role: .decisionMaker)
+
+            let p = other(owner)
+            let counselUser = theory(p) + """
+            The court has examined \(w.name) (\(w.id)), the other side's \(w.kind) witness. Known credibility risks: \
+            \(w.credibilityRisks.joined(separator: "; ")).
+            Proceedings so far:
+            \(digest(for: .counsel(partyId: p)))
+
+            Under § 397 ZPO you may now put supplementary questions through the court. Write at most 3 short questions that \
+            test gaps or contradictions left by the court's examination, each tied to a document. The court will not allow \
+            leading, repetitive or argumentative questions. Set "to" to \(w.id).
+            """
+            let counselQs = try await call(.crossExamination, "supplementary questions to \(w.id) by \(p)", model: models.counsel,
+                                           system: counselSystem(p, phase: .hearing), user: counselUser, schema: Schema.questions,
+                                           as: QuestionsOut.self, labels: [w.id]).questions.prefix(3)
+            try await put(Array(counselQs), to: w, by: p, role: role(p))
+        }
+    }
+
+    /// Records the questions, has the witness answer them in character, and records the answers.
+    func put(_ qs: [QuestionOut], to w: Witness, by actor: String, role r: AgentRole) async throws {
+        guard !qs.isEmpty else { return }
+        var numbered: [String] = []
+        for (i, q) in qs.enumerated() {
+            let (m, _) = record(text: q.question, citations: q.citations, phase: .hearing, role: r, actor: actor,
+                                type: .question, issueId: q.issueId, target: nil, confidence: nil)
+            crossExamMoveIds.append(m.id)
+            numbered.append("Q\(i + 1). \(q.question)")
+        }
+        let answers = try await call(.witnessAnswers, "answers of \(w.id)", model: models.witness,
+                                     system: prompts.witnessSystem(w, performance: config.witnessPerformance[w.id] ?? .mixed,
+                                                                   excluded: excluded, questionedByCourt: courtLedExamination),
+                                     user: "Answer each question in turn, truthfully and in character:\n" + numbered.joined(separator: "\n"),
+                                     schema: Schema.answers, as: AnswersOut.self)
+        for a in answers.answers {
+            let q = qs.indices.contains(a.questionIndex - 1) ? qs[a.questionIndex - 1] : nil
+            let (m, _) = record(text: a.answer, citations: a.citations, phase: .hearing, role: .witness, actor: w.id,
+                                type: .answer, issueId: q?.issueId, target: nil, confidence: nil)
+            crossExamMoveIds.append(m.id)
         }
     }
 
@@ -601,7 +674,7 @@ final class RunSimulation: @unchecked Sendable {
 
         # SUBMISSIONS (equal space per party; order of parties is random)
         \(prompts.neutralSubmissions(args: args, moves: moves, labels: l, rng: &rng))
-        \(hearing.isEmpty ? "" : "\n# CROSS-EXAMINATION\n" + hearing.joined(separator: "\n"))
+        \(hearing.isEmpty ? "" : "\n# \(courtLedExamination ? "WITNESS EXAMINATION" : "CROSS-EXAMINATION")\n" + hearing.joined(separator: "\n"))
 
         For each open issue name the winner ("Party A" or "Party B"). For a monetary claim or counterclaim you uphold, \
         give the amount awarded (null if you award the full amount claimed). If a party wins an issue only in part (for example \
@@ -833,9 +906,6 @@ public enum Netting {
         case .decision, .postDecision: 1.0
         }
     }
-
-    /// Assumed recovery of the winner's costs when costs are shifted. A planning assumption, not a sourced base rate.
-    public static let costRecoveryRate = 0.65
 
     /// Each side's own costs and the costs shifted by the forum's costs rule, in code.
     public static func costs(matter: Matter, forum: ForumProfile, endedAt: PhaseKind, net: Double, aborted: Bool) -> CostsAllocation {

@@ -162,7 +162,7 @@ public struct Prompts: Sendable {
         """
     }
 
-    func witnessSystem(_ w: Witness, performance: WitnessPerformance, excluded: Set<String>) -> String {
+    func witnessSystem(_ w: Witness, performance: WitnessPerformance, excluded: Set<String>, questionedByCourt: Bool = false) -> String {
         let manner: String
         switch performance {
         case .strong: manner = "You are clear, consistent and composed. You concede obvious points gracefully and hold firm on what you know."
@@ -170,7 +170,7 @@ public struct Prompts: Sendable {
         case .poor: manner = "You are evasive under pressure, sometimes contradict details of your own statement, and concede points you should not."
         }
         return """
-        You are \(w.name), a \(w.kind) witness (\(w.role)), being cross-examined. You may only speak to what you would know: \
+        You are \(w.name), a \(w.kind) witness (\(w.role)), being \(questionedByCourt ? "questioned by the judge and then by counsel" : "cross-examined"). You may only speak to what you would know: \
         facts \(w.knowsAbout.joined(separator: ", "))\(w.statementDocId.map { " and your statement \($0)" } ?? ""). \
         If asked about something outside your knowledge, say so. Never invent documents or events. \(manner)
         Known credibility risks: \(w.credibilityRisks.joined(separator: "; ")).
