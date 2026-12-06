@@ -213,7 +213,7 @@ enum Schema {
         "awardedAmount": nullableNum("For a monetary issue won by the party claiming it: the amount awarded; else null"),
         "partial": [
             "type": "boolean",
-            "description": "True if the winner succeeds on this issue only in part, so that some of the other side's claims, warranties or heads of loss on it survive (for example a time bar that defeats some claims but not others); false if the issue is decided outright",
+            "description": "True if the winner succeeds on this issue only in part: a defence that defeats some of the other side's claims but not others (for example a time bar), or an allegation proved only to some extent (for example knowledge of one breach but not another); false if the issue is decided outright",
         ],
         "reasons": str("Reasons in 3-8 sentences, citing the record"),
         "decisiveArgumentIds": arr(str()), "confidence": num(),

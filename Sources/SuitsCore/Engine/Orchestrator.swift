@@ -373,9 +373,9 @@ final class RunSimulation: @unchecked Sendable {
             Proceedings so far:
             \(digest(for: .counsel(partyId: mover)))
 
-            Decide whether to make an application now. Make one only if it has a realistic prospect under that test and is worth \
-            the cost; experienced counsel often make none. Set wouldEndCase true only if granting it would dispose of the \
-            other side's claims entirely.
+            Decide whether to make an application now. Apply where the record gives it a realistic prospect under that test, \
+            for example where the other side has no real answer on an issue; do not apply where the outcome turns on disputed \
+            facts that need a trial. Set wouldEndCase true only if granting it would dispose of the other side's claims entirely.
             """
             let apps = try await call(.application, "\(phase.title) applications by \(mover)", model: models.counsel,
                                       system: counselSystem(mover, phase: phase), user: user, schema: Schema.applications,
@@ -677,9 +677,11 @@ final class RunSimulation: @unchecked Sendable {
         \(hearing.isEmpty ? "" : "\n# \(courtLedExamination ? "WITNESS EXAMINATION" : "CROSS-EXAMINATION")\n" + hearing.joined(separator: "\n"))
 
         For each open issue name the winner ("Party A" or "Party B"). For a monetary claim or counterclaim you uphold, \
-        give the amount awarded (null if you award the full amount claimed). If a party wins an issue only in part (for example \
-        a time bar that defeats some claims but not others), say so with partial: true, and award on the other issues only \
-        what survives. Give reasons, and list the argument ids that decided it.
+        give the amount awarded (null if you award the full amount claimed). If a party wins an issue only in part, say so with partial: true. \
+        This applies both ways: a defence that succeeds in part (for example a time bar that defeats some claims but not \
+        others), where you award on the other issues only what survives; and an allegation proved in part (for example \
+        knowledge of one breach but not another), where the party asserting it wins the issue to the extent proved. Do not \
+        rule against a party only because it failed to prove everything it alleged. Give reasons, and list the argument ids that decided it.
         """
         return (user, open)
     }
