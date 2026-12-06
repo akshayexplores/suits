@@ -125,6 +125,8 @@ public struct IntakeAssistant: Sendable {
         otherwise typical costs for this forum and claim size (for German courts, the statutory fee scales; for \
         arbitration, the institution's fee scale plus typical counsel rates). Never leave them at zero. Explain the basis.
         - Keep party names short (the legal name only); they are repeated throughout the report.
+        - One remedy per issue: put a declaration and an order to do something (specific performance, an injunction) in separate issues, and separate claims for different years or contracts, so a partial result is visible.
+        - If an issue only matters when another goes a certain way, say so in its plainExplanation and list that issue in dependsOnIssueIndexes.
         - Write titles in legal terms but every plainExplanation in plain English for a non-lawyer.
         - The user's side is: \(ourSideHint.isEmpty ? "infer it from the description" : ourSideHint).
         Forums available: \(ForumCatalog.all.map { "\($0.id) = \($0.name)" }.joined(separator: "; ")).
