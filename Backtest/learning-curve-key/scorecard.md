@@ -216,6 +216,84 @@ Same five configurations in all three batches:
 - £0 runs: none. The partial fix holds.
 - Spend for the whole back-test: $38.52 for the second Learning Curve batch, $18.84 for Hughes, $22.28 for this batch, and about $2 for the probes. That is about $82 against the $110 budget.
 
+## Damages spread, 10 runs on v4 (`runs/quick-10-v4`)
+
+**Setup.**
+- **Binary:** `suits-v4` from commit 01a23c7, copied before use. It has the prompt fixes plus three later changes:
+  - a "not reached" outcome for issues that don't arise;
+  - judging non-money cases on their issues;
+  - one remedy per issue at intake.
+- **Run:** the same matter as `quick-10` and `quick-10-v2`. The 10 run configurations are identical to both earlier batches.
+- **Cost:** 10 of 10 runs decided; 130 model calls; **$45.06**. This is extra spend outside the original $110.
+
+**Did the later changes touch damages?** Not as far as the outputs show:
+- Every run awarded I8 damages.
+- No issue came back "not reached".
+- Every ruling named P1 or P2.
+- The matter validated unchanged under the one-remedy rule.
+
+**I8 damages against the actual £5,211,625:**
+
+| Batch | Judges | n | Median | Mean | Range | Mean abs. error | Within 10% | SD |
+|---|---|---|---|---|---|---|---|---|
+| quick-10 | all | 10 | £5.14m | £5.13m | £4.29m – £6.11m | 8.1% | 6 | £0.53m |
+| | opus | 5 | £5.04m | £5.03m | £4.29m – £5.63m | 9.8% | 3 | £0.54m |
+| | sonnet | 5 | £5.21m | £5.24m | £4.58m – £6.11m | 6.4% | 3 | £0.49m |
+| quick-10-v2 | all | 10 | £5.61m | £5.40m | £3.35m – £7.52m | 23.4% | 1 | £1.35m |
+| | opus | 5 | £6.38m | £6.62m | £6.11m – £7.52m | 27.0% | 0 | £0.52m |
+| | sonnet | 5 | £4.04m | £4.18m | £3.35m – £5.12m | 19.8% | 1 | £0.61m |
+| **quick-10-v4** | **all** | 10 | **£5.40m** | **£5.16m** | **£3.00m – £6.76m** | **16.1%** | **4** | **£1.07m** |
+| | opus | 5 | £5.61m | £5.65m | £5.21m – £6.04m | 8.3% | 3 | £0.32m |
+| | sonnet | 5 | £4.33m | £4.66m | £3.00m – £6.76m | 23.8% | 1 | £1.31m |
+
+- The actual award sits at the 35th percentile of the v4 awards and of the v4 nets. The net equals the award in every run.
+
+Awards by run (p = I4 marked partial):
+
+| Run | Judge | quick-10 | v2 | v3 | v4 |
+|---|---|---|---|---|---|
+| 1 | sonnet, claimant-leaning | 4.58 | 4.58 | 7.63p | 3.83p |
+| 2 | opus, procedural | 5.63 | 6.23 | 6.51p | 5.40p |
+| 3 | sonnet, commercial | 5.08 | 4.04p | 3.35p | 4.33p |
+| 4 | opus, textualist | 4.56 | 7.52 | 6.38p | 5.98p |
+| 5 | sonnet, commercial | 5.21 | 3.35 | 2.07p | **3.00** (I4 lost) |
+| 6 | opus, commercial | 5.61 | 6.38p | – | 5.21p |
+| 7 | sonnet, procedural | 5.21 | 3.79 | – | 5.40p |
+| 8 | opus, textualist | 4.29 | 6.11 | – | 5.61p |
+| 9 | sonnet, textualist | 6.11 | 5.12 | – | 6.76p |
+| 10 | opus, procedural | 5.04 | 6.85 | – | 6.04p |
+
+**Does the "wins to the extent proved" wording drive the spread? No.**
+- 9 of 10 runs marked I4 partial. Those 9 averaged **£5.40m** (range £3.83m – £6.76m, mean error 13.2%).
+- The one run that did not mark it partial was run 5. That judge gave I4 to the sellers outright and made the lowest award, **£3.00m**.
+- Run 5's setup (sonnet, commercial temperament, settlement-minded opponent) gave the lowest award in every batch since v2: £3.35m, then £2.07m, then £3.00m. Its reasoning is the same each time: the over-claim relates to one year, and the buyer's expert's recurring-loss figures rest on hindsight.
+- So the low tail comes from a judge who rejects any recurring loss. Partial marking is not what pulls awards down.
+
+**Other results:**
+- I4: buyer won 9 of 10, 9 marked partial, no party-swap flips.
+- I2: buyer won 9 of 10. Run 8, opus, went for the sellers; its net still equals its award.
+- Early applications: 15, of which 11 were granted.
+- Issue hit rate: 12 of 12 at 50%. Mean Brier 0.002. Party-swap flips: 1 of 120 (I2).
+
+**Verdict: the spread is partly real, but smaller than the 5-run v3 sample suggested, and it comes from sonnet judges only.** The test (one-sided permutation on absolute deviations from the median, against `quick-10`):
+
+| Comparison | Extra spread | p |
+|---|---|---|
+| All v4 runs | £0.38m | **0.09** |
+| v4, sonnet judges | £0.73m | 0.07 |
+| v4, opus judges | £0.20m tighter | 0.90 |
+| v2, all runs (for contrast) | £0.80m | **0.001** |
+
+- The v4 range (£3.00m – £6.76m) is about twice `quick-10`'s (£4.29m – £6.11m), but at 10 runs that is not clearly beyond noise.
+- The v3 extremes (£2.07m, £7.63m) were mostly sampling: the same configurations gave £3.00m and £3.83m in v4.
+- **Opus judges are now the most accurate they have been:** mean error 8.3%, all within £0.83m.
+- Sonnet judges still disagree with each other about whether any recurring loss is proved.
+- Pooled across both models, the median (£5.40m) is close to the actual award. Single sonnet runs are not reliable estimates.
+
+**Possible next steps if the sonnet spread matters:**
+- run the quantum decision on opus only;
+- or use several judges for I8 and take the median.
+
 ## Caveats
 
 1. **One case.** None of this measures calibration. It is a single data point on a one-sided case.

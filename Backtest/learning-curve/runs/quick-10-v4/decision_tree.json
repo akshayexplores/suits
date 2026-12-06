@@ -1,0 +1,135 @@
+{
+  "children" : [
+    {
+      "children" : [
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 5980039,
+          "id" : "root.1.1",
+          "kind" : "leaf",
+          "label" : "Granted in part; case continues",
+          "payoff" : 5980039,
+          "probability" : 0.5,
+          "probabilityHigh" : 0.8791336805777263,
+          "probabilityLow" : 0.12086631942227366,
+          "runs" : 1
+        },
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 3828180,
+          "id" : "root.1.2",
+          "kind" : "leaf",
+          "label" : "Refused or not raised; case continues",
+          "payoff" : 3828180,
+          "probability" : 0.5,
+          "probabilityHigh" : 0.8791336805777263,
+          "probabilityLow" : 0.12086631942227366,
+          "runs" : 1
+        }
+      ],
+      "expectedValue" : 4904109.5,
+      "id" : "root.1",
+      "kind" : "chance",
+      "label" : "Granted in part; case continues",
+      "probability" : 0.2,
+      "probabilityHigh" : 0.4592071943125122,
+      "probabilityLow" : 0.06855798773753208,
+      "question" : "Early disposal and interim relief: application on I3 Does the Funding Indemnity preclude a warranty claim for the Clawback? moved by Harbourside Education Group Ltd",
+      "runs" : 2
+    },
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+
+              ],
+              "expectedValue" : 5211625,
+              "id" : "root.2.1.1",
+              "kind" : "leaf",
+              "label" : "Granted in part; case continues",
+              "payoff" : 5211625,
+              "probability" : 0.14285714285714285,
+              "probabilityHigh" : 0.45228669469702915,
+              "probabilityLow" : 0.03254380205478663,
+              "runs" : 1
+            },
+            {
+              "children" : [
+
+              ],
+              "expectedValue" : 5367364.666666667,
+              "id" : "root.2.1.2",
+              "kind" : "leaf",
+              "label" : "Refused or not raised; case continues",
+              "payoff" : 5367364.666666667,
+              "probability" : 0.8571428571428571,
+              "probabilityHigh" : 0.9674561979452134,
+              "probabilityLow" : 0.547713305302971,
+              "runs" : 6
+            }
+          ],
+          "expectedValue" : 5345116.142857143,
+          "id" : "root.2.1",
+          "kind" : "chance",
+          "label" : "Granted in part; case continues",
+          "probability" : 0.875,
+          "probabilityHigh" : 0.9716006762621898,
+          "probabilityLow" : 0.5888566256699879,
+          "question" : "Early disposal and interim relief: application on I6 Breach: were the warranties relied on untrue at the SPA date? moved by Harbourside Education Group Ltd",
+          "runs" : 7
+        },
+        {
+          "children" : [
+
+          ],
+          "expectedValue" : 4333325,
+          "id" : "root.2.2",
+          "kind" : "leaf",
+          "label" : "Refused or not raised; case continues",
+          "payoff" : 4333325,
+          "probability" : 0.125,
+          "probabilityHigh" : 0.41114337433001225,
+          "probabilityLow" : 0.028399323737810206,
+          "runs" : 1
+        }
+      ],
+      "expectedValue" : 5218642.25,
+      "id" : "root.2",
+      "kind" : "chance",
+      "label" : "Refused or not raised; case continues",
+      "probability" : 0.8,
+      "probabilityHigh" : 0.931442012262468,
+      "probabilityLow" : 0.540792805687488,
+      "question" : "Early disposal and interim relief: application on I3 Does the Funding Indemnity preclude a warranty claim for the Clawback? moved by Harbourside Education Group Ltd",
+      "runs" : 8
+    }
+  ],
+  "expectedValue" : 5155735.7,
+  "id" : "root",
+  "kind" : "chance",
+  "label" : "Start",
+  "note" : "Hurdle tree built from the runs: branch probabilities are observed frequencies on each path (90% Wilson ranges), leaf payoffs are the mean merits result of the runs on that path, from Harbourside Education Group Ltd's side. Costs are excluded. A variable with only one observed outcome on a path is collapsed.",
+  "probability" : 1,
+  "probabilityHigh" : 1,
+  "probabilityLow" : 1,
+  "question" : "Early disposal and interim relief: application on I1 Time bar: are the claims deemed withdrawn because proceedings were not served by 14 February 2023? moved by Harbourside Education Group Ltd",
+  "riskNeutralValue" : [
+    {
+      "partyId" : "P1",
+      "role" : "claimant",
+      "value" : 5155735.7
+    },
+    {
+      "partyId" : "P2",
+      "role" : "respondent",
+      "value" : -5155735.7
+    }
+  ],
+  "runs" : 10
+}

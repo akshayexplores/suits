@@ -1,0 +1,1987 @@
+[
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "have been commenced by 14 February 2023",
+        "ref" : "DOC-19 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "dates from a given day",
+        "ref" : "DOC-11 ¶2"
+      },
+      {
+        "kind" : "record",
+        "quote" : "when delivered",
+        "ref" : "DOC-11 ¶19"
+      },
+      {
+        "kind" : "record",
+        "quote" : "it shall be sufficient to prove that personal delivery was made",
+        "ref" : "DOC-11 ¶21"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F32"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F33"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶23"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A1",
+    "issueId" : "I1",
+    "moveId" : "R9.P1.M11",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The deemed-withdrawal defence fails. (1) Para 1.4.1 requires proceedings 'commenced by 14 February 2023'; 'by' a date includes that date. Clause 1.2.7 governs a period that 'dates from' a given day; it does not govern a deadline expressed…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "has been properly made",
+        "ref" : "DOC-17 ¶2"
+      },
+      {
+        "kind" : "record",
+        "quote" : "in good faith",
+        "ref" : "DOC-17 ¶8"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F35"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F36"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶26"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶27"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶22"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A2",
+    "issueId" : "I13",
+    "moveId" : "R9.P1.M12",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The counterclaim depends entirely on I1 (DOC-16 ¶22), and I1 fails. If it were reached, restitution would still fail. The £783,325 was paid under the Funding Indemnity, which the SPA itself provides for. The Defendants said the indemnity…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "the nature of the claim, the facts and circumstances giving rise to it",
+        "ref" : "DOC-11 ¶11"
+      },
+      {
+        "kind" : "record",
+        "quote" : "included, amongst others",
+        "ref" : "DOC-13 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶5"
+      },
+      {
+        "kind" : "record",
+        "quote" : "then the issue falls away",
+        "ref" : "DOC-13 ¶17"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F25"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F27"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F28"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶15"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A3",
+    "issueId" : "I2",
+    "moveId" : "R9.P1.M13",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Para 1.2 requires 'the nature of the claim, the facts and circumstances giving rise to it' and a bona fide estimate. It does not require each warranty to be named by number. Notices 1 and 2 stated the nature of the claim, a warranty claim…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "the Purchaser's bona fide estimate of any alleged loss",
+        "ref" : "DOC-11 ¶11"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F29"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F26"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F30"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶24"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-13 ¶3"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A4",
+    "issueId" : "I10",
+    "moveId" : "R9.P1.M14",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Para 1.2 asks only for 'the Purchaser's bona fide estimate of any alleged loss', given in such detail 'as is reasonably available' at the time. It does not make the estimate a ceiling on recoverable damages. The Defendants accept that the…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "Without prejudice to any other rights or remedies available to the Purchaser",
+        "ref" : "DOC-11 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "or any other term of this Agreement",
+        "ref" : "DOC-10 ¶21"
+      },
+      {
+        "kind" : "record",
+        "quote" : "a claim both under the Warranties, an Indemnity Claim and\/or the Tax Covenant",
+        "ref" : "DOC-11 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶18"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F24"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶7"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A5",
+    "issueId" : "I3",
+    "moveId" : "R9.P1.M15",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The Funding Indemnity is not an exclusive remedy. Clause 7.1 opens 'Without prejudice to any other rights or remedies available to the Purchaser'. Clause 6.7.2 says each Warranty is not limited by inference from 'any other term of this…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "during the last four years has complied, and continues to comply, in all material respects with the Funding Rules",
+        "ref" : "DOC-10 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶23"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶25"
+      },
+      {
+        "kind" : "record",
+        "quote" : "had previously misinterpreted and misapplied the Funding Rules, as alleged",
+        "ref" : "DOC-24 ¶18"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F53"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F08"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F07"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F54"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶28"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶27"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A6",
+    "issueId" : "I6",
+    "moveId" : "R9.P1.M16",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Warranty B5.2.2(a) is an absolute warranty: 'during the last four years has complied, and continues to comply, in all material respects with the Funding Rules'. The 'so far as the Vendors are aware' qualifier appears only in limb (b), and…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "Yes, that is why we treated them as part-time students.",
+        "ref" : "DOC-27 ¶20"
+      },
+      {
+        "kind" : "record",
+        "quote" : "All the decisions made were decisions made together.",
+        "ref" : "DOC-28 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-28 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-27 ¶24"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F49"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F52"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F51"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F09"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A7",
+    "issueId" : "I4",
+    "moveId" : "R9.P1.M17",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "If the Court holds B5.2.2(a), or any other warranty relied on, to be knowledge-qualified, the Vendors knew. The pleaded case here is non-fraudulent knowledge. Mr Pritchard accepted that he knew learners on full-time programmes with grade 3…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "fairly disclosed with sufficient detail to identify the nature and scope of the fact, matter or information concerned",
+        "ref" : "DOC-10 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-26 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶19"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F39"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F40"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F42"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-26 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶20"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A8",
+    "issueId" : "I5",
+    "moveId" : "R9.P1.M18",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The matters were not 'Disclosed'. The test is 'fairly disclosed with sufficient detail to identify the nature and scope of the fact, matter or information concerned'. The Disclosure Letter's general disclosure of 'all matters contained in…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "were within the actual (and not, for the avoidance of doubt, imputed, constructive, implied or deemed) knowledge of the Purchaser",
+        "ref" : "DOC-10 ¶24"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I did not have that conversation.",
+        "ref" : "DOC-26 ¶20"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I can't recall speaking to [Neil] during due diligence about condition of funding.",
+        "ref" : "DOC-26 ¶31"
+      },
+      {
+        "kind" : "record",
+        "quote" : "no learner specific paperwork",
+        "ref" : "DOC-26 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-22 ¶2"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F44"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F45"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F40"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F58"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶4"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A9",
+    "issueId" : "I7",
+    "moveId" : "R9.P1.M19",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Para 12.1 uses 'and', so the Vendors must prove both disclosure and 'actual (and not, for the avoidance of doubt, imputed, constructive, implied or deemed) knowledge of the Purchaser'. The 'or' reading is not a correction of an obvious…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F59"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F62"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F63"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-36 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-36 ¶5"
+      },
+      {
+        "kind" : "record",
+        "quote" : "it may be appropriate to decrease the multiplier",
+        "ref" : "DOC-38 ¶8"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F67"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F70"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F13"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F66"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F60"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F69"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F15"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F11"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A10",
+    "issueId" : "I8",
+    "moveId" : "R9.P1.M20",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "The price was £16,813,008, agreed by both experts to be the Warranty True Value: £14.15m (£2.571m x 5.5) plus net cash £2,663,008 (F59). Loss is the difference between that and the Warranty False Value at 29 October 2021. The Over-Claimed…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F74"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F75"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-39 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-39 ¶5"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A11",
+    "issueId" : "I11",
+    "moveId" : "R9.P1.M21",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Para 2.2 (50% of consideration) caps only liability under the Funding Indemnity (F22). The claim is a Warranty Claim, which para 2.1 caps at the consideration actually received (F75). Mr Pritchard received £15,972,357.60 and Ms Doran…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F56"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-29 ¶8"
+      },
+      {
+        "kind" : "record",
+        "quote" : "I did my absolute best in all three periods",
+        "ref" : "DOC-29 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-31 ¶7"
+      },
+      {
+        "kind" : "record",
+        "quote" : "the onus is on us to prove it",
+        "ref" : "DOC-23 ¶8"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F57"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F55"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A12",
+    "issueId" : "I12",
+    "moveId" : "R9.P1.M22",
+    "phase" : 1,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "HEG and the Company took all reasonable steps. Mr Ashby's work cut the potential clawback from about £2.9m to £1.2m (before the Unfunded Learner Value deduction) and then, by securing the offset of the AY20\/21 Unfunded Learner Value for a…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F31"
+      },
+      {
+        "kind" : "record",
+        "quote" : "both issued and served",
+        "ref" : "DOC-19 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F32"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F34"
+      },
+      {
+        "kind" : "record",
+        "quote" : "deemed to be served on the second business day after completion of the relevant step",
+        "ref" : "DOC-14 ¶3"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶4"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A13",
+    "issueId" : "I1",
+    "moveId" : "R9.P1.M23",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Threshold point, on which the Vendors bear the burden and which is dispositive. The Second Variation made notified claims 'deemed to be withdrawn' unless proceedings were 'both issued and served' by 14 February 2023 (F31). Both notices…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A1"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "unless proved otherwise",
+        "ref" : "DOC-11 ¶19"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F33"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F32"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶8"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A14",
+    "issueId" : "I1",
+    "moveId" : "R9.P1.M24",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "A1 relies on the clause 13 route, but it does not succeed even on its own terms. First, clause 13.3 deems hand delivery effective only 'unless proved otherwise'. The Vendors prove otherwise: they were on holiday and had no actual notice of…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A1"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "it shall be calculated exclusive of that day",
+        "ref" : "DOC-11 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶7"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A15",
+    "issueId" : "I1",
+    "moveId" : "R9.P1.M25",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "In the further alternative, and put candidly: 'by 14 February 2023' means no later than the end of 13 February 2023. Clause 1.2.7 excludes the day of an act or event when a period of time is calculated. The Vendors accept that clause 1.2.7…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶23"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶2"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F31"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A16",
+    "issueId" : "I1",
+    "moveId" : "R9.P1.M26",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "HEG's fallback that the claim form was itself a fresh notice (I1.E4) fails on sequence. Para 1.4 as varied requires proceedings to be commenced after, and within eight months of, a written notice (DOC-19 ¶1-2). A claim form cannot be both…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A2"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F38"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F36"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "properly made",
+        "ref" : "DOC-17 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶24"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A17",
+    "issueId" : "I13",
+    "moveId" : "R9.P1.M27",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "If I1 succeeds, the counterclaim follows. The £783,325 was paid in discharge of the Indemnity Claim (F38). That claim is deemed withdrawn, so the basis of the payment has failed. A2's contract-regulates-the-dealings point does not help…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A3"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F27"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶4"
+      },
+      {
+        "kind" : "record",
+        "quote" : "to identify any further applicable warranties in due course",
+        "ref" : "DOC-13 ¶5"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F28"
+      },
+      {
+        "kind" : "record",
+        "quote" : "then the issue falls away.",
+        "ref" : "DOC-13 ¶17"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶17"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶16"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A18",
+    "issueId" : "I2",
+    "moveId" : "R9.P1.M28",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Para 1.2 requires notice of 'the nature of the claim, the facts and circumstances giving rise to it'. A warranty claim is a claim for breach of a particular warranty, so the nature of the claim requires the warranty relied on to be…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A4"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F26"
+      },
+      {
+        "kind" : "record",
+        "quote" : "will therefore be",
+        "ref" : "DOC-13 ¶13"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F29"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F30"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F63"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶20"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-15 ¶23"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A19",
+    "issueId" : "I10",
+    "moveId" : "R9.P1.M29",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Vendors do not challenge the bona fides of the £6,862,240 estimate (F29). The point is that para 1.2 requires the Purchaser to state the estimate and it is the claim on which the Vendors are entitled to rely. Notice 2 stated that the…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A5"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Without prejudice to any other rights or remedies available to the Purchaser",
+        "ref" : "DOC-11 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶12"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F23"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F24"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶7"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A20",
+    "issueId" : "I3",
+    "moveId" : "R9.P1.M30",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Vendors accept that clause 7.1 opens 'Without prejudice to any other rights or remedies available to the Purchaser' and that para 4 of Schedule 5 contemplates a claim 'both under the Warranties, an Indemnity Claim' (F21, DOC-11 ¶3…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F53"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F08"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F07"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-11 ¶5"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F35"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F76"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F29"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A21",
+    "issueId" : "I6",
+    "moveId" : "R9.P1.M31",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Vendors concede the following, which cannot honestly be disputed. The Company misinterpreted and misapplied the Funding Rules, as found in the 2022 Audit, and its Funding Agency contracts required compliance and accurate learner data…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A6"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "so far as the Vendors are aware",
+        "ref" : "DOC-10 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶21"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F47"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F46"
+      },
+      {
+        "kind" : "record",
+        "quote" : "applicable laws and regulations",
+        "ref" : "DOC-10 ¶13"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F27"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶27"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A22",
+    "issueId" : "I6",
+    "moveId" : "R9.P1.M32",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "HEG bears the burden of proving breach. On B5.2.2, limbs (a) and (b) are joined by 'and', and the warranty is in the SPA read as a whole. The parties' own Agreed List treated B5.2.2 as knowledge-based, and HEG has not shown that it pleaded…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A7"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶18"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F48"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F47"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F46"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F50"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-27 ¶14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F52"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-28 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-28 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-27 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶29"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-27 ¶5"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A23",
+    "issueId" : "I4",
+    "moveId" : "R9.P1.M33",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "HEG bears the burden on knowledge. Clause 6.8 deems the 'so far as the Vendors are aware' statements to have been made after due and careful enquiry of the Senior Leadership Team, which includes Mr Kerr (DOC-10 ¶18-19). Mr Pritchard asked…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A8"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F39"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F42"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F40"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶16"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F43"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-20 ¶15"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A24",
+    "issueId" : "I5",
+    "moveId" : "R9.P1.M34",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Disclosure Letter generally disclosed 'all matters contained in' the Data Room documents, and the Data Room's funding section held the PDSAT reports (F39, DOC-20 ¶3, ¶8). Those reports showed many learners on 538 hours, just under the…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A9"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-25 ¶4"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F44"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F45"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-26 ¶6"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F43"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-10 ¶24"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-26 ¶20"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A25",
+    "issueId" : "I7",
+    "moveId" : "R9.P1.M35",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Para 12 should be read with 'or' in place of 'and' as a matter of interpretation. Clause 6.3 already makes the warranties subject to matters Disclosed, so on HEG's reading para 12.1.1 merely repeats that and the reference in clause 6.3 to…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A10"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F59"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F63"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F65"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F62"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-31 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-37 ¶22"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-36 ¶6"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F16"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F69"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F73"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F18"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F66"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-31 ¶15"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F67"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-37 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-31 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-31 ¶4"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A26",
+    "issueId" : "I8",
+    "moveId" : "R9.P1.M36",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Vendors agree the Warranty True Value of £16,813,008 (F59). HEG bears the burden of proving the Warranty False Value. HEG's pleaded case is a MEBITDA of £1,323,320 and a multiplier of 3. It was never amended, and Mr Hartley departs…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A11"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F75"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F74"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-39 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-39 ¶6"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F76"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A27",
+    "issueId" : "I11",
+    "moveId" : "R9.P1.M37",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Vendors accept that para 2.2 applies in terms to the Funding Indemnity and that para 2.1 caps a Warranty Claim by reference to the consideration actually received (F22, F75). They also accept the split in Schedule 1 (F74). On any view…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A12"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-23 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-23 ¶8"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-24 ¶31"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F57"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-29 ¶21"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F56"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-29 ¶8"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A28",
+    "issueId" : "I12",
+    "moveId" : "R9.P1.M38",
+    "phase" : 1,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The Vendors keep this point secondary and do not overstate it. HEG's own contemporaneous emails show that within weeks of the audit feedback its CEO asked whether it could 'bring claim on Owen' and its CFO spoke of 'building a case for a…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "unless legal proceedings in respect thereof have been commenced by 14 February 2023",
+        "ref" : "DOC-19 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "if hand delivered (including by way of delivery by commercial courier or sheriff officer), when delivered",
+        "ref" : "DOC-11 ¶19"
+      },
+      {
+        "kind" : "record",
+        "quote" : "if a period of time is specified and dates from a given day",
+        "ref" : "DOC-11 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶23"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F32"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F38"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶22"
+      },
+      {
+        "kind" : "record",
+        "quote" : "has been properly made",
+        "ref" : "DOC-17 ¶2"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶26"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A29",
+    "issueId" : "I1",
+    "moveId" : "R9.P3.M39",
+    "phase" : 3,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Summary judgment on the Defendants' deemed-withdrawal defence (I1) and, as it depends on it, on the counterclaim for repayment of £783,325 (I13). The application seeks a declaration that the Warranty Claims and the Indemnity Claim were not…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A29"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "both issued and served",
+        "ref" : "DOC-19 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "deemed to be served on the second business day after completion of the relevant step under rule 7.5(1)",
+        "ref" : "DOC-14 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "for all, not only for some, CPR purposes",
+        "ref" : "DOC-14 ¶14"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶15"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶16"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶19"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F32"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F34"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A30",
+    "issueId" : "I1",
+    "moveId" : "R9.P3.M40",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Summary judgment must be refused on I1 because the Vendors have a real prospect of success on the CPR route (I1.E3). Para 1.4.1 requires proceedings to be 'both issued and served' by 14 February 2023 (DOC-19 ¶3). If 'served' follows the…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A29"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "unless proved otherwise",
+        "ref" : "DOC-11 ¶19"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶11"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶8"
+      },
+      {
+        "kind" : "record",
+        "quote" : "Failure to communicate such copies shall not invalidate such Notice",
+        "ref" : "DOC-11 ¶22"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F33"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F32"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-12 ¶25"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶18"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A31",
+    "issueId" : "I1",
+    "moveId" : "R9.P3.M41",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The application assumes that the primitive facts are agreed. F32, the delivery on 14 February, is agreed. F33, that the Defendants were away on holiday and had no actual notice until 15 February 2023, is a disputed fact resting on the…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A29"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶6"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-14 ¶23"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶1"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-19 ¶2"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F31"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A32",
+    "issueId" : "I1",
+    "moveId" : "R9.P3.M42",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "On I1.E1 the Vendors put the point candidly. Clause 1.2.7 speaks of a period dating 'from' a day and does not in terms govern a deadline expressed as 'by' a date (DOC-14 ¶6). They do not rely on it as a stand-alone answer to this…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A29"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "previously satisfied, settled or withdrawn",
+        "ref" : "DOC-19 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F35"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F36"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A33",
+    "issueId" : "I1",
+    "moveId" : "R9.P3.M43",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Even if the court thought the Vendors' prospects were limited, there is a compelling reason for trial. I1 is the dispositive issue. It is linked to I13, and the same trial must in any event decide I2, I3, I4 to I8, I10 to I12 on a full…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A29"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F38"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F36"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶5"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶7"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶23"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶26"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-17 ¶2"
+      }
+    ],
+    "decisive" : false,
+    "id" : "A34",
+    "issueId" : "I13",
+    "moveId" : "R9.P3.M44",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "Judgment dismissing the counterclaim must be refused. It depends on I1, which should go to trial. HEG's alternative point, that unjust enrichment cannot lie where the contract regulates the dealings (DOC-16 ¶26), is not so plainly right as…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "Without prejudice to any other rights or remedies available to the Purchaser",
+        "ref" : "DOC-11 ¶3"
+      },
+      {
+        "kind" : "record",
+        "quote" : "or any other term of this Agreement",
+        "ref" : "DOC-10 ¶21"
+      },
+      {
+        "kind" : "record",
+        "quote" : "a claim both under the Warranties, an Indemnity Claim",
+        "ref" : "DOC-11 ¶14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F21"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶18"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶20"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F24"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-18 ¶6"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A35",
+    "issueId" : "I3",
+    "moveId" : "R9.P3.M46",
+    "phase" : 3,
+    "side" : "P1",
+    "status" : "standing",
+    "summary" : "Summary judgment on the Defendants' defence that the Funding Indemnity is the exclusive remedy for the Clawback (I3), seeking a declaration that the Funding Indemnity does not preclude a Warranty Claim, whether by construction or by…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A35"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "Without prejudice to any other rights or remedies available to the Purchaser",
+        "ref" : "DOC-11 ¶3"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F22"
+      },
+      {
+        "kind" : "record",
+        "quote" : "no purpose in negotiating paragraph 2.2 at the lower rate of 50% of the Consideration",
+        "ref" : "DOC-16 ¶4"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶12"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶18"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A36",
+    "issueId" : "I3",
+    "moveId" : "R9.P3.M47",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The test is whether the Vendors have a real prospect of success, not whether HEG's reading is the better one. We accept candidly, as A20 did, that clause 7.1 opens 'Without prejudice to any other rights or remedies', that clause 6.7.2…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A35"
+    ],
+    "citations" : [
+      {
+        "kind" : "fact",
+        "ref" : "F24"
+      },
+      {
+        "kind" : "record",
+        "quote" : "the purpose of an indemnity is to compensate for known risks",
+        "ref" : "DOC-18 ¶1"
+      },
+      {
+        "kind" : "record",
+        "quote" : "generic risk",
+        "ref" : "DOC-18 ¶6"
+      },
+      {
+        "kind" : "record",
+        "quote" : "the [Funding Agency] risk was a £30 million risk",
+        "ref" : "DOC-18 ¶10"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A37",
+    "issueId" : "I3",
+    "moveId" : "R9.P3.M48",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "There is in any event a compelling reason for trial. Construction of a negotiated commercial bargain takes account of its background. The evidence on the background is disputed (F24) and has not been tested. HEG's solicitors' own email…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A35"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "quote" : "shall not be entitled to recover more than once in respect of such fact, matter, event or circumstance",
+        "ref" : "DOC-11 ¶14"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F35"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F76"
+      },
+      {
+        "kind" : "fact",
+        "ref" : "F36"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A38",
+    "issueId" : "I3",
+    "moveId" : "R9.P3.M49",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "The declaration sought is too wide, and para 4 helps the Vendors. On HEG's own reading, para 4 bars recovery 'more than once in respect of such fact, matter, event or circumstance'. The Vendors have already paid the full Clawback of…",
+    "supports" : [
+
+    ]
+  },
+  {
+    "attacks" : [
+      "A35"
+    ],
+    "citations" : [
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶9"
+      },
+      {
+        "kind" : "record",
+        "ref" : "DOC-16 ¶20"
+      }
+    ],
+    "decisive" : true,
+    "id" : "A39",
+    "issueId" : "I3",
+    "moveId" : "R9.P3.M50",
+    "phase" : 3,
+    "side" : "P2",
+    "status" : "contested",
+    "summary" : "On the implied term we make no overstatement. An implied term cannot contradict an express term, and HEG will say that clause 7.1 and para 4 stand in the way. But the implied-term case is pleaded in the alternative and rests on the…",
+    "supports" : [
+
+    ]
+  }
+]

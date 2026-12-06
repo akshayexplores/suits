@@ -1,0 +1,34 @@
+{
+  "admissibility" : {
+    "DOC-18" : true,
+    "DOC-28" : true,
+    "DOC-36" : true,
+    "DOC-37" : false
+  },
+  "decisionMakers" : [
+    {
+      "background" : "career_judge",
+      "id" : "T1",
+      "legalTradition" : "common_law",
+      "role" : "judge",
+      "temperament" : "procedural"
+    }
+  ],
+  "decisionModel" : "sonnet",
+  "mode" : "quick",
+  "opposingStyle" : "settlement_minded",
+  "ourNeutralLabel" : "Party B",
+  "runIndex" : 7,
+  "seed" : 20308720,
+  "witnessPerformance" : {
+    "W1" : "strong",
+    "W2" : "mixed",
+    "W3" : "poor",
+    "W4" : "mixed",
+    "W5" : "mixed",
+    "W6" : "poor",
+    "W7" : "poor",
+    "W8" : "mixed",
+    "W9" : "poor"
+  }
+}

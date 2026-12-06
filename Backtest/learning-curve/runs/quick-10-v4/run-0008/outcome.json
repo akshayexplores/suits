@@ -1,0 +1,655 @@
+{
+  "biasCheck" : {
+    "checkedIssues" : [
+      "I1",
+      "I2",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I10",
+      "I11",
+      "I12",
+      "I13"
+    ],
+    "flippedIssues" : [
+      "I2"
+    ],
+    "note" : "Presiding member re-decided with party labels swapped and submission order changed."
+  },
+  "config" : {
+    "admissibility" : {
+      "DOC-18" : true,
+      "DOC-28" : true,
+      "DOC-36" : true,
+      "DOC-37" : true
+    },
+    "decisionMakers" : [
+      {
+        "background" : "career_judge",
+        "id" : "T1",
+        "legalTradition" : "common_law",
+        "role" : "judge",
+        "temperament" : "textualist"
+      }
+    ],
+    "decisionModel" : "opus",
+    "mode" : "quick",
+    "opposingStyle" : "aggressive",
+    "ourNeutralLabel" : "Party B",
+    "runIndex" : 8,
+    "seed" : 20316639,
+    "witnessPerformance" : {
+      "W1" : "mixed",
+      "W2" : "poor",
+      "W3" : "mixed",
+      "W4" : "mixed",
+      "W5" : "poor",
+      "W6" : "poor",
+      "W7" : "strong",
+      "W8" : "mixed",
+      "W9" : "mixed"
+    }
+  },
+  "costUSD" : 3.1628808999999993,
+  "costs" : {
+    "costsShifted" : {
+      "P1" : {
+        "amount" : 1368250,
+        "currency" : "GBP"
+      },
+      "P2" : {
+        "amount" : -1368250,
+        "currency" : "GBP"
+      }
+    },
+    "ownCosts" : {
+      "P1" : {
+        "amount" : 2105000,
+        "currency" : "GBP"
+      },
+      "P2" : {
+        "amount" : 1605000,
+        "currency" : "GBP"
+      }
+    }
+  },
+  "durationSeconds" : 600.3462200164795,
+  "endReason" : "decision",
+  "endedAt" : 7,
+  "gates" : [
+    {
+      "detail" : "I grant the application. I find that the defence that the Funding Indemnity is the Claimant's exclusive remedy for the Clawback (Issue 3) has no real prospect of success, whether it is put as a matter of construction or as an implied term. I also find no other compelling reason for a trial of it.\n\n1. **The express words point the other way.** The warranty claim does not depend on clause 7.1. It arises separately under clause 6.2 (DOC-10 ¶5). Clause 7.1 then says the indemnity is given \"Without prejudice to any other rights or remedies available to the Purchaser\" (DOC-11 ¶3). The Defendants say in A32 that these words save only rights that already exist. That point does not help them, because the warranty right is exactly such an existing right. Clause 6.7.2 adds that no Warranty is to be limited by inference from \"any other term of this Agreement\" (DOC-10 ¶21). The Defendants ask the court to draw that kind of inference from paragraph 2.2 of Schedule 5 and from clauses 7.7 and 7.8.\n\n2. **Paragraph 4 of Schedule 5 assumes both claims can be brought.** It refers to the same matter giving rise to \"a claim both under the Warranties, an Indemnity Claim and\/or the Tax Covenant\". The only thing it bars is recovering more than once (DOC-11 ¶14). It assumes concurrent claims are possible. It does not exclude one of them.\n\n3. **The 50% cap still has a purpose without exclusivity.** The indemnity is a different and easier remedy. It is not subject to a disclosure defence, a purchaser's-knowledge defence or a duty to mitigate. It also covers the Group and costs (DOC-16 ¶18). A lower cap on an easier remedy makes commercial sense, so the cap is not left meaningless.\n\n4. **Clauses 7.7 and 7.8 do not change this.** As described in the record, they affect only how the Earn-Out Consideration is calculated (DOC-16 ¶12). They say nothing about whether a warranty claim can be brought.\n\n5. **The background does not need a trial.** The Defendants say there is a factual dispute about whether the Clawback was a \"known risk\" (F23, F24). I take their case on that at its highest. Even then, background cannot displace these clear express words. A trial on it could not change the answer.\n\n6. **The implied term cannot succeed.** Both parties accept that a term may be implied only if it is necessary or obvious, and never if it contradicts an express term (DOC-16 ¶20). An exclusivity term would contradict clause 7.1 and clause 6.7.2. The Defendants accept in A34 that their implied-term case stands or falls with their construction case.\n\n7. **The other points raised do not justify a trial.** The overlap with Issues 8 and 11 is not a reason to send this point to trial, and nor is the Claimant's treatment of the £783,325 as a payment on account. Double recovery is dealt with by paragraph 4 and by the Claimant's election between remedies (DOC-12 ¶27). The time-bar issue (Issue 1) remains for trial and is not affected by this ruling.\n\nUnverified principles (no authority was supplied for these):\n- A short point of construction can be decided summarily where all the relevant material is before the court.\n- Background cannot override clear express words.",
+      "gate" : "Application under CPR 24 for summary judgment on the Defendants' defence that th",
+      "issueId" : "I3",
+      "movingParty" : "P1",
+      "outcome" : "granted",
+      "phase" : 3,
+      "votes" : [
+        {
+          "confidence" : 0.72,
+          "decisiveArgumentIds" : [
+            "A31"
+          ],
+          "memberId" : "T1",
+          "reasons" : "I grant the application. I find that the defence that the Funding Indemnity is the Claimant's exclusive remedy for the Clawback (Issue 3) has no real prospect of success, whether it is put as a matter of construction or as an implied term. I also find no other compelling reason for a trial of it.\n\n1. **The express words point the other way.** The warranty claim does not depend on clause 7.1. It arises separately under clause 6.2 (DOC-10 ¶5). Clause 7.1 then says the indemnity is given \"Without prejudice to any other rights or remedies available to the Purchaser\" (DOC-11 ¶3). The Defendants say in A32 that these words save only rights that already exist. That point does not help them, because the warranty right is exactly such an existing right. Clause 6.7.2 adds that no Warranty is to be limited by inference from \"any other term of this Agreement\" (DOC-10 ¶21). The Defendants ask the court to draw that kind of inference from paragraph 2.2 of Schedule 5 and from clauses 7.7 and 7.8.\n\n2. **Paragraph 4 of Schedule 5 assumes both claims can be brought.** It refers to the same matter giving rise to \"a claim both under the Warranties, an Indemnity Claim and\/or the Tax Covenant\". The only thing it bars is recovering more than once (DOC-11 ¶14). It assumes concurrent claims are possible. It does not exclude one of them.\n\n3. **The 50% cap still has a purpose without exclusivity.** The indemnity is a different and easier remedy. It is not subject to a disclosure defence, a purchaser's-knowledge defence or a duty to mitigate. It also covers the Group and costs (DOC-16 ¶18). A lower cap on an easier remedy makes commercial sense, so the cap is not left meaningless.\n\n4. **Clauses 7.7 and 7.8 do not change this.** As described in the record, they affect only how the Earn-Out Consideration is calculated (DOC-16 ¶12). They say nothing about whether a warranty claim can be brought.\n\n5. **The background does not need a trial.** The Defendants say there is a factual dispute about whether the Clawback was a \"known risk\" (F23, F24). I take their case on that at its highest. Even then, background cannot displace these clear express words. A trial on it could not change the answer.\n\n6. **The implied term cannot succeed.** Both parties accept that a term may be implied only if it is necessary or obvious, and never if it contradicts an express term (DOC-16 ¶20). An exclusivity term would contradict clause 7.1 and clause 6.7.2. The Defendants accept in A34 that their implied-term case stands or falls with their construction case.\n\n7. **The other points raised do not justify a trial.** The overlap with Issues 8 and 11 is not a reason to send this point to trial, and nor is the Claimant's treatment of the £783,325 as a payment on account. Double recovery is dealt with by paragraph 4 and by the Claimant's election between remedies (DOC-12 ¶27). The time-bar issue (Issue 1) remains for trial and is not affected by this ruling.\n\nUnverified principles (no authority was supplied for these):\n- A short point of construction can be decided summarily where all the relevant material is before the court.\n- Background cannot override clear express words.",
+          "winner" : "P1"
+        }
+      ]
+    }
+  ],
+  "modelCalls" : 12,
+  "netAwardToClaimant" : {
+    "amount" : 5607930,
+    "currency" : "GBP"
+  },
+  "opponentArguments" : [
+    "A19",
+    "A29",
+    "A20",
+    "A15",
+    "A14",
+    "A21",
+    "A27",
+    "A18"
+  ],
+  "phasesRun" : [
+    0,
+    1,
+    3,
+    7
+  ],
+  "rulings" : [
+    {
+      "decisiveArgumentIds" : [
+        "A1"
+      ],
+      "issueId" : "I1",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.75,
+          "decisiveArgumentIds" : [
+            "A1"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Paragraph 1.4.1 required proceedings to be 'both issued and served' 'by 14 February 2023' (DOC-19 ¶3). Clause 1.2.7 deals only with a period of time that 'dates from' a given day (DOC-11 ¶2). Paragraph 1.4.1 sets a calendar date, not a period, so clause 1.2.7 does not apply. On the ordinary meaning of the words, a step taken on 14 February 2023 was taken 'by' that date (A1; A13 rejected). On the Defendants' own reading, clause 13 governs service (DOC-14 ¶9). Hand delivery to the clause 13.4 address at 14:57 on a Tuesday is deemed given 'when delivered' (DOC-11 ¶19, F32). The words 'unless proved otherwise' allow a party to disprove the delivery itself. They do not allow the recipient to say that he was on holiday when a document reached the contractual address (F33), and clause 13.5 makes proof of delivery enough (DOC-11 ¶21). If the CPR test applies instead, the step required by CPR 7.5 was completed on 14 February 2023 (F32, DOC-14 ¶18). The ordinary meaning of 'served' is that service was effected when that step was taken. CPR 6.14 fixes a deemed date for later procedural purposes; it does not move back the act of service. On every route the proceedings were issued and served in time, so the claims are not deemed withdrawn. I1.E4 does not need to be decided.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A8"
+      ],
+      "issueId" : "I10",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.7,
+          "decisiveArgumentIds" : [
+            "A8"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Paragraph 1.2 requires the notice to state the Purchaser's 'bona fide estimate of any alleged loss' (DOC-11 ¶11). It is a requirement about what the notice must contain. Nothing in its words limits the damages recoverable to the figure given. The Defendants accept that the estimate was bona fide (F29). The authority they rely on concerned a clause requiring notice of 'the nature and amount' of the claim, which is different wording (DOC-15 ¶23). In any event, the damages I have assessed (£5,607,930) are below the notified £6,862,240, so the point makes no practical difference.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A10",
+        "A22"
+      ],
+      "issueId" : "I11",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.8,
+          "decisiveArgumentIds" : [
+            "A10",
+            "A22"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "I decided under I3 that the warranty claim is not excluded by the indemnity. What I have upheld is a Warranty Claim for the fall in share value, not an indemnity claim. Paragraph 2.2 caps liability only under the Funding Indemnity. Warranty Claims are capped by paragraph 2.1 at the consideration each Vendor actually received (F75). Liability is joint and several 'subject to the terms of the SPA' (DOC-39 ¶4), so each Vendor has the benefit of his or her own cap. Mr Pritchard's cap is £15,972,357.60 and Ms Doran's is £840,650.40 (F74, DOC-39 ¶6). Both sides accept these figures (A10, A22). The 50% figures do not apply.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A11"
+      ],
+      "issueId" : "I12",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.75,
+          "decisiveArgumentIds" : [
+            "A11"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "The burden is on the Defendants to show a failure to take reasonable steps, and they have not done so. HEG brought the exposure down from about £2.9m to £1.2m. It then obtained the Unfunded Learner Value offset for a year that had already closed, bringing the Clawback to £783,325 (DOC-29 ¶4, ¶6). The Defendants accept that this was a success (A30). Not pressing further was reasonable, given the Funding Agency's repeated warnings, given in Mr Pritchard's presence, that earlier years could be reopened (DOC-29 ¶7, ¶8). The internal emails show that a claim was being considered (DOC-23 ¶8). They do not show any step that HEG failed to take. The AY21\/22 adjustments were made in-year while the audit was still running, and the unspent funding resulted from that timing (DOC-29 ¶15). In any event, my assessment of damages is made as at Completion and does not depend on post-SPA losses that better mitigation might have avoided.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+
+      ],
+      "issueId" : "I13",
+      "notReached" : true,
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.8,
+          "decisiveArgumentIds" : [
+            "A12"
+          ],
+          "memberId" : "T1",
+          "notReached" : true,
+          "reasons" : "The counterclaim depends on the claims having been deemed withdrawn (F38, DOC-16 ¶22). I held under I1 that they were not, so the counterclaim does not arise. Had it arisen, it would still have failed. The Vendors paid under the Funding Indemnity, which the SPA itself provides for, after accepting that the claim 'has been properly made' (F35). A restitutionary claim at odds with that contractual basis would be difficult (DOC-16 ¶26). The £783,325 in escrow is to be credited against the warranty damages so that there is no double recovery (DOC-11 ¶14).",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A18",
+        "A19"
+      ],
+      "issueId" : "I2",
+      "partial" : true,
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.6,
+          "decisiveArgumentIds" : [
+            "A19",
+            "A18"
+          ],
+          "memberId" : "T1",
+          "partial" : true,
+          "reasons" : "The Defendants accept that Warranties B3.6, B5.2.1, B5.2.2, B7.2.7, B7.4.3 and B8.2 were validly notified, including the Key Warranty (A18, F25). The defence therefore succeeds, if at all, only against the five warranties not named. Paragraph 1.2 requires details of 'the nature of the claim' (DOC-11 ¶11). Notice 1 chose to list the warranties it relied on and only reserved a right to identify others 'in due course' (DOC-13 ¶4, ¶5). A reservation of that kind tells the Vendors nothing about a claim that the statutory accounts or the management accounts were false (F54). That is a different claim in nature from a claim of non-compliance with the Funding Rules. No further notice was given within the period in paragraph 1.1.3 (F27). No estoppel arises. The 16 June 2022 letter was expressly conditional on the notices being intended to comply with the pre-action protocol (F28). It contained no clear representation that the Vendors would not rely on paragraph 1.2, and the Claimant accepts this point is weak. The claim form cannot serve as a fresh notice. The proceedings would then come before the notice, which turns paragraph 1.4 on its head (DOC-15 ¶16), and the Claimant accepts that answer on timing. Claims under B1.4, B2.1.2, B2.1.3, B2.2.2 and B2.5.2 are barred. The notified claims stand.",
+          "winner" : "P2"
+        }
+      ],
+      "winner" : "P2"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A31"
+      ],
+      "issueId" : "I3",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.72,
+          "decisiveArgumentIds" : [
+            "A31"
+          ],
+          "memberId" : "T1",
+          "reasons" : "I grant the application. I find that the defence that the Funding Indemnity is the Claimant's exclusive remedy for the Clawback (Issue 3) has no real prospect of success, whether it is put as a matter of construction or as an implied term. I also find no other compelling reason for a trial of it.\n\n1. **The express words point the other way.** The warranty claim does not depend on clause 7.1. It arises separately under clause 6.2 (DOC-10 ¶5). Clause 7.1 then says the indemnity is given \"Without prejudice to any other rights or remedies available to the Purchaser\" (DOC-11 ¶3). The Defendants say in A32 that these words save only rights that already exist. That point does not help them, because the warranty right is exactly such an existing right. Clause 6.7.2 adds that no Warranty is to be limited by inference from \"any other term of this Agreement\" (DOC-10 ¶21). The Defendants ask the court to draw that kind of inference from paragraph 2.2 of Schedule 5 and from clauses 7.7 and 7.8.\n\n2. **Paragraph 4 of Schedule 5 assumes both claims can be brought.** It refers to the same matter giving rise to \"a claim both under the Warranties, an Indemnity Claim and\/or the Tax Covenant\". The only thing it bars is recovering more than once (DOC-11 ¶14). It assumes concurrent claims are possible. It does not exclude one of them.\n\n3. **The 50% cap still has a purpose without exclusivity.** The indemnity is a different and easier remedy. It is not subject to a disclosure defence, a purchaser's-knowledge defence or a duty to mitigate. It also covers the Group and costs (DOC-16 ¶18). A lower cap on an easier remedy makes commercial sense, so the cap is not left meaningless.\n\n4. **Clauses 7.7 and 7.8 do not change this.** As described in the record, they affect only how the Earn-Out Consideration is calculated (DOC-16 ¶12). They say nothing about whether a warranty claim can be brought.\n\n5. **The background does not need a trial.** The Defendants say there is a factual dispute about whether the Clawback was a \"known risk\" (F23, F24). I take their case on that at its highest. Even then, background cannot displace these clear express words. A trial on it could not change the answer.\n\n6. **The implied term cannot succeed.** Both parties accept that a term may be implied only if it is necessary or obvious, and never if it contradicts an express term (DOC-16 ¶20). An exclusivity term would contradict clause 7.1 and clause 6.7.2. The Defendants accept in A34 that their implied-term case stands or falls with their construction case.\n\n7. **The other points raised do not justify a trial.** The overlap with Issues 8 and 11 is not a reason to send this point to trial, and nor is the Claimant's treatment of the £783,325 as a payment on account. Double recovery is dealt with by paragraph 4 and by the Claimant's election between remedies (DOC-12 ¶27). The time-bar issue (Issue 1) remains for trial and is not affected by this ruling.\n\nUnverified principles (no authority was supplied for these):\n- A short point of construction can be decided summarily where all the relevant material is before the court.\n- Background cannot override clear express words.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A4"
+      ],
+      "issueId" : "I4",
+      "partial" : true,
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.55,
+          "decisiveArgumentIds" : [
+            "A4"
+          ],
+          "memberId" : "T1",
+          "partial" : true,
+          "reasons" : "For the knowledge-qualified warranties, the focus is on Mr Pritchard (DOC-24 ¶29). On the Condition of Funding, his own evidence is decisive. He accepted that he always knew a full-time student with a grade 3 had to study the GCSE: 'that is why we treated them as part-time students' (DOC-27 ¶20). He also accepted that those learners were enrolled, and stayed, as full-time students (DOC-27 ¶22). Mr Kerr's evidence, which I accept, is that decisions were taken jointly at SLT meetings and that Mr Pritchard had the final say (DOC-28 ¶3, ¶13; DOC-27 ¶18). Mr Pritchard therefore knew the facts that took those learners outside their funding entitlement. That he did not know the size of the 50% penalty goes to the consequence, not to awareness of the matter (DOC-27 ¶22). The 2018 audit gives him limited comfort. It found no funding at risk, but it came before GCSE provision stopped and before the 538-hour practice grew to 278 and then 348 learners (F47, F51). I am not satisfied that he knew the detail of the planned-hours and nesting practice or of paragraph 119 (DOC-27 ¶7). On that practice he was entitled to rely on Mr Kerr, and Mr Kerr himself believed the practice compliant (DOC-28 ¶8). Knowledge is therefore proved for the Condition of Funding practice but not for planned hours.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A5"
+      ],
+      "issueId" : "I5",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.8,
+          "decisiveArgumentIds" : [
+            "A5"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "'Disclosed' requires disclosure 'with sufficient detail to identify the nature and scope' of the matter (DOC-10 ¶22). Nothing was specifically disclosed against B5.2.2, or about planned hours, nesting or the Condition of Funding (F39). A general disclosure of everything in a data room indexed over 46 pages (DOC-20 ¶3, ¶4) does not identify the nature and scope of these practices. The documents that showed the practices were the Planned Hours Template and the SPD, and neither was in the Data Room (F40). The PDSAT report gave one total figure per learner, no hours per learning aim and no GCSE grades on entry (F42). Without the Template, KB appeared on 538 hours and not 888 (DOC-20 ¶19, ¶20). The Defendants' own example, LW7, was not an over-claim learner at all (DOC-25 ¶15). Even if ILR data was available (F41, which is disputed), it would not have supplied the Template breakdown. Under A25 the Purchaser is left to infer the practices from raw data, and that is not fair disclosure under this definition.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A2",
+        "A26"
+      ],
+      "issueId" : "I6",
+      "partial" : true,
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.75,
+          "decisiveArgumentIds" : [
+            "A2",
+            "A26"
+          ],
+          "memberId" : "T1",
+          "partial" : true,
+          "reasons" : "Warranty B5.2.2 is written as two lettered limbs. The words 'so far as the Vendors are aware' appear only in limb (b) (DOC-10 ¶14). The word 'and' joins two separate statements, each of which must be true. It does not carry the knowledge qualifier back into limb (a). The Agreed List of Issues is a case-management document and cannot change the wording of the SPA (DOC-25 ¶26). Limb (a) is therefore absolute. The Defendants admit that the Company had misinterpreted and misapplied the Funding Rules (F53). The errors were £1,247,680, about a quarter of AY20\/21 funding, with an 18.15% sample error rate (F07, DOC-02 ¶5). They affected hundreds of learners and began before AY20\/21 (F51). That is not compliance 'in all material respects', so B5.2.2(a) was untrue at Completion. B7.2.7 was also untrue: the Funding Agency contract carried a potential clawback liability far above £10,000 (DOC-25 ¶28). I do not accept that B5.2.1 was breached. 'Applicable laws and regulations ... binding on the Company' naturally means law, not the contractual Funding Rules, which B5.2.2 deals with separately (DOC-24 ¶22). The accounts warranties are barred under I2 and I do not decide them. Breach is established on the Key Warranty, and that is enough to found the damages claim.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "decisiveArgumentIds" : [
+        "A6"
+      ],
+      "issueId" : "I7",
+      "unanimous" : true,
+      "votes" : [
+        {
+          "confidence" : 0.8,
+          "decisiveArgumentIds" : [
+            "A6"
+          ],
+          "memberId" : "T1",
+          "partial" : false,
+          "reasons" : "Paragraph 12.1 says 'and' (DOC-10 ¶24), and nothing has clearly gone wrong with the language. The provision is coherent as written. It protects the Purchaser from being treated as knowing matters buried in disclosed documents unless a named individual actually knew of them. That is why it insists on actual knowledge and expressly excludes constructive knowledge. Clause 6.3's reference to Schedule 5 has work to do through the many other limitations in that Schedule (DOC-25 ¶4, ¶9). I therefore reject A24's reading of 'and' as 'or'. In any event, the Defendants have not proved actual knowledge on the facts. Mr Ashby denied that any conversation with Mr Kerr about the Condition of Funding took place (DOC-26 ¶20). Mr Kerr could not recall one (DOC-26 ¶31). The SPD reached HEG only on 2 February 2022 (DOC-22 ¶2). Mr Ashby's statement about a 'mini-audit' was poorly expressed, but it does not show that he knew anything (F45). At most, the decision not to audit English funding and the PDSAT data that might have prompted questions (DOC-26 ¶9) point to constructive knowledge, which paragraph 12.1.2 excludes.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    },
+    {
+      "awardedAmount" : {
+        "amount" : 5607930,
+        "currency" : "GBP"
+      },
+      "decisiveArgumentIds" : [
+        "A29",
+        "A9"
+      ],
+      "issueId" : "I8",
+      "partial" : true,
+      "unanimous" : true,
+      "votes" : [
+        {
+          "awardedAmount" : {
+            "amount" : 5607930,
+            "currency" : "GBP"
+          },
+          "confidence" : 0.45,
+          "decisiveArgumentIds" : [
+            "A9",
+            "A29"
+          ],
+          "memberId" : "T1",
+          "partial" : true,
+          "reasons" : "The Warranty True Value is agreed at £16,813,008 (F59). I reject the Claimant's pleaded case (A9), which deducts the whole Over-Claimed Sum as if it would recur for ever and also cuts the multiple to 3. Neither expert supports that approach (DOC-36 ¶8), and Birchwood and Meadowbank are not true comparables (DOC-38 ¶9, F68). I also reject Mr Lowe's primary view that MEBITDA would rise (A29). It is not realistic to say that a buyer who knew the planned-hours practice had inflated a year's funding by £758,367 would see no lasting effect on earnings. I take a recurring planned-hours reduction of £450,000. That is below the AY20\/21 over-claim, because the Unfunded Learner Value shows some capacity to progress learners properly (F11). Hartley's 0.81451 Retention Factor reflects hindsight and was also affected by the redundancies and the ERG issue (DOC-36 ¶6, DOC-29 ¶21). On the Condition of Funding, I set the agreed £297,608 of extra funding (F64) against GCSE costs of about £250,000. That figure is Mr Lowe's FY18 basis uplifted for inflation and lies between the experts' estimates (DOC-37 ¶11, DOC-36 ¶11). I also deduct a retention offset of about £107,000 (DOC-36 ¶11), giving a net reduction of about £60,000. Warranty False Value MEBITDA is therefore about £2,061,000. Both experts accept that some reduction in the multiple may be appropriate (F67). Given the risk of earlier years being audited beyond what the capped three-year indemnity covers (F70), I apply 4.75 rather than Mr Lowe's 5.0 floor. Enterprise value is £9,789,750. A buyer who knew of the breach would also have deducted the known AY20\/21 liability of £1,247,680 from net cash (DOC-36 ¶17), leaving £1,415,328. The Warranty False Value is £11,205,078 and the loss is £5,607,930. That exceeds the £783,325 indemnity value, and it is within both the pleaded sum and the notified sum. Under Schedule 5 paragraph 4 there must be no double recovery. The £783,325 now held in escrow (F12) is to be credited against this award.",
+          "winner" : "P1"
+        }
+      ],
+      "winner" : "P1"
+    }
+  ],
+  "runIndex" : 8,
+  "settlementCheckpoints" : [
+
+  ],
+  "shadowRulings" : [
+
+  ],
+  "vulnerabilities" : [
+    {
+      "changedRuling" : true,
+      "description" : "Notice 1 listed the warranties it relied on and only reserved a right to identify others 'in due course' (DOC-13 ¶4, ¶5). Warranties B1.4, B2.1.2, B2.1.3, B2.2.2 and B2.5.2 first appeared in the particulars of claim (DOC-13 ¶16; F27). The tribunal held that a claim that the statutory accounts and management accounts were false (F54) differs in nature from a Funding Rules non-compliance claim. It barred these claims under para 1.2 (DOC-11 ¶11). That removed the accounts warranties, which were absolute and would have backed up the Key Warranty.",
+      "docIds" : [
+        "DOC-13",
+        "DOC-11",
+        "DOC-15",
+        "DOC-25"
+      ],
+      "elementId" : "I2.E1",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-five-warranties-never-notified",
+      "issueId" : "I2",
+      "suggestedFix" : "Before 29 April 2023 (18 months after Completion, para 1.1.3; DOC-19 ¶5), serve a supplementary para 1.2 notice naming every warranty relied on. It should spell out the accounts theory: no provision for the Over-Claimed Sum, so liabilities understated and profit overstated. Proceedings must then follow within eight months. In future, notices should name all warranties relied on and state the factual theory for each, not rely on a general reservation.",
+      "title" : "Five warranties not named in Notices 1 or 2 and no further notice within 18 months"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "The 16 June 2022 letter said the Vendors were 'entitled to understand the specific warranties' if the notices were meant to comply with the pre-action protocol. Otherwise 'the issue falls away' (DOC-13 ¶17; F28). The tribunal found no clear representation that the Vendors would not rely on para 1.2. The record says the Claimant accepted the point was weak. Clause 11.4 requires any waiver to be in writing (DOC-11 ¶7; DOC-15 ¶17).",
+      "docIds" : [
+        "DOC-13",
+        "DOC-15",
+        "DOC-11"
+      ],
+      "elementId" : "I2.E3",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-estoppel-letter-conditional",
+      "issueId" : "I2",
+      "suggestedFix" : "Do not rely on ambiguous letters from the other side. On receiving the 16 June 2022 letter, write back at once naming the further warranties and asking the Vendors to confirm in writing that no para 1.2 point would be taken. A clear written waiver would satisfy clause 11.4.",
+      "title" : "Estoppel fallback rests on an expressly conditional letter and is met by clause 11.4"
+    },
+    {
+      "changedRuling" : true,
+      "description" : "Both fallbacks (I1.E4 and I2.E4) treated the claim form as a fresh para 1.2 notice. The tribunal accepted the Vendors' answer: para 1.4 requires proceedings to be commenced after notice. No proceedings were brought within eight months of the supposed notice (DOC-14 ¶23; DOC-15 ¶16; DOC-19 ¶5). The record says the Claimant accepted that answer on timing.",
+      "docIds" : [
+        "DOC-14",
+        "DOC-15",
+        "DOC-19"
+      ],
+      "elementId" : "I2.E4",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-claim-form-fresh-notice-back-to-front",
+      "issueId" : "I2",
+      "suggestedFix" : "Serve a separate written notice under clause 13 naming all warranties before 29 April 2023. Then issue and serve fresh or amended proceedings within eight months of it, or seek agreement to consolidate.",
+      "title" : "Using the claim form as a fresh notice turns para 1.4 on its head"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The particulars deduct the full £1,247,680 from MEBITDA and apply a multiple of 3, giving £10,180,040 (DOC-30 ¶11 to ¶13). The Claimant's own expert did not support the deduction (DOC-36 ¶8). He accepted that Birchwood and Meadowbank had low multiples because they lacked infrastructure and had few possible buyers (DOC-36 ¶20). The experts agreed there was no directly comparable company (DOC-38 ¶9, ¶10). The tribunal rejected the pleaded approach outright and awarded £5,607,930, about £4.57m below the claim.",
+      "docIds" : [
+        "DOC-30",
+        "DOC-36",
+        "DOC-38",
+        "DOC-34"
+      ],
+      "elementId" : "I8.E2",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-pleaded-quantum-unsupported",
+      "issueId" : "I8",
+      "suggestedFix" : "Amend the particulars to plead the method the expert actually supports: recurring MEBITDA effects, a one-off reduction to net cash, and a moderate multiple reduction justified by risk. Plead a range in the alternative. Find comparables with a funded-provider profile, rather than relying on HEG's own small acquisitions.",
+      "title" : "Pleaded quantum (full Over-Claimed Sum off MEBITDA and a 3x multiple) had no expert support"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Mr Hartley's largest recurring reduction (£709,660) uses the AY21\/22 Retention Factor of 0.81451, which was not known until March 2022 (DOC-36 ¶6, ¶10). He also uses 2024 GCSE costs (DOC-36 ¶7, ¶11). He conceded that his figures depend on factual assumptions that may not be accepted (DOC-36 ¶15, ¶16), and he has no expertise in the Funding Rules (DOC-36 ¶3). The tribunal found the Retention Factor was also affected by the redundancies and the ERG issue (DOC-29 ¶21). It cut the planned-hours reduction to £450,000 and the Condition of Funding reduction to about £60,000.",
+      "docIds" : [
+        "DOC-36",
+        "DOC-29",
+        "DOC-31",
+        "DOC-37"
+      ],
+      "elementId" : "I8.E2",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-hartley-hindsight-proxies",
+      "issueId" : "I8",
+      "suggestedFix" : "Call an independent Funding Agency funding expert (the Vendors pointed to this gap, DOC-31 ¶13). That expert should model, as at October 2021, the retention effect of correct nesting and the cost of reinstating GCSEs, using contemporaneous data. The analysis should separate out the effects of the redundancies and the ERG issue.",
+      "title" : "Mr Hartley's Retention Factor and GCSE cost figures use hindsight and include unrelated causes"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The particulars reserved a right to amend the loss calculation, but no amendment was made (DOC-30 ¶13; F63). The Vendors relied on the rule that a decision should be confined to the pleaded issues, and on the 'opening his mouth too wide' principle (DOC-31 ¶19, ¶21). Counsel accepted in closing that the claim is capped at the pleaded figure. This left the court with no pleaded basis for anything between the pleaded case and Mr Lowe's evidence. The court built its own figure.",
+      "docIds" : [
+        "DOC-30",
+        "DOC-31"
+      ],
+      "elementId" : "I8.E1",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-pleading-not-amended-to-expert-case",
+      "issueId" : "I8",
+      "suggestedFix" : "Apply to amend after the expert exchange so that the particulars plead Mr Hartley's method and range, with an express alternative case.",
+      "title" : "Particulars never amended to match the expert evidence"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Mrs Ferris accepted that the clean 2018 audit and the belief that there were no funding issues were not material to agreeing 5.5x (DOC-34 ¶6). The Post Acquisition Review says the rationale 'remains intact' (DOC-06 ¶13). The Earn-Out letter blamed learner volumes and the ERG issue (DOC-06 ¶3). Mr Deane still thought it a good business in May 2024 (DOC-34 ¶20). The parent's accounts showed no impairment of goodwill and recorded the claim as a contingent asset (DOC-37 ¶15 to ¶18). The tribunal applied 4.75x, close to Mr Lowe's 5.0x floor.",
+      "docIds" : [
+        "DOC-34",
+        "DOC-06",
+        "DOC-37",
+        "DOC-38"
+      ],
+      "elementId" : "I8.E3",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-multiple-cut-undercut-by-own-witnesses",
+      "issueId" : "I8",
+      "suggestedFix" : "Prepare witnesses to tie any multiple reduction to the specific risks of further audits, contract termination and GCSE reinstatement (DOC-30 ¶16 to ¶18). Explain the post-acquisition documents in the witness statements and argue that the parent's accounts are not a reliable guide to share value (DOC-30 ¶26).",
+      "title" : "Claimant's own witnesses and documents undermined the case for a heavily reduced multiple"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Issue and every delivery took place on 14 February 2023 itself (DOC-12 ¶20 to ¶24). That opened three routes for the Vendors. First, 'by' was said to exclude that day under clause 1.2.7 (DOC-14 ¶6). Second, the CPR 6.14 deemed date would be 16 February (DOC-14 ¶13, ¶14). Third, 'unless proved otherwise' in clause 13.3 was said to let them rely on their holiday (DOC-12 ¶25). The claim was won, but the whole claim and the £783,325 counterclaim depended on construction points that an appeal could revisit.",
+      "docIds" : [
+        "DOC-12",
+        "DOC-14",
+        "DOC-19",
+        "DOC-11"
+      ],
+      "elementId" : "I1.E1",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-service-left-to-last-day",
+      "issueId" : "I1",
+      "suggestedFix" : "Issue and serve well before a contractual deadline, by personal service and at the clause 13.4 address. Ask the Vendors' solicitors to confirm in writing that they are authorised to accept service. If time is short, agree a further variation extending the date.",
+      "title" : "Issue and service left to the last day, inviting three separate time-bar attacks"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The tribunal was not satisfied that Mr Pritchard knew of the planned-hours and nesting practice or of paragraph 119 (DOC-27 ¶7). It held he was entitled to rely on Mr Kerr, who believed the practice compliant (DOC-28 ¶8). If B5.2.2(a) had been knowledge-qualified, the planned-hours element (£758,367 in AY20\/21) would have been exposed.",
+      "docIds" : [
+        "DOC-27",
+        "DOC-28",
+        "DOC-24"
+      ],
+      "elementId" : "I4.E1",
+      "exploitedBy" : "decision_maker",
+      "fixable" : true,
+      "id" : "V-planned-hours-knowledge-unproved",
+      "issueId" : "I4",
+      "suggestedFix" : "Get evidence that the planned-hours and nesting approach was discussed in SLT minutes or with Mr Pritchard, for example through disclosure of SLT minutes and Mr Kerr's evidence on specific meetings. Also argue that the clause 6.8 deemed due and careful enquiry would have uncovered it.",
+      "title" : "Vendors' knowledge proved for the Condition of Funding practice only, not for planned hours"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Claimant alleges no fraud, dishonesty or wilful concealment (DOC-10 ¶20; DOC-25 ¶41). Yet it submitted that Mr Pritchard's evidence was 'deliberately false' (DOC-25 ¶39). The red team flagged that a judge may find the two positions hard to reconcile. The tribunal decided knowledge on Mr Pritchard's admissions instead (DOC-27 ¶20, ¶22).",
+      "docIds" : [
+        "DOC-25",
+        "DOC-10",
+        "DOC-27"
+      ],
+      "elementId" : "I4.E1",
+      "exploitedBy" : "red_team",
+      "fixable" : true,
+      "id" : "V-deliberately-false-vs-no-fraud",
+      "issueId" : "I4",
+      "suggestedFix" : "Base the knowledge case on Mr Pritchard's admissions of fact and on the SLT evidence. Drop the attack on his honesty, or plead it properly with its consequences under clause 6.3.",
+      "title" : "Calling Mr Pritchard's evidence 'deliberately false' while alleging no fraud"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The tribunal accepted that 'applicable laws and regulations ... binding on the Company' means law, not the contractual Funding Rules, which B5.2.2 deals with separately (DOC-24 ¶22; DOC-10 ¶13). This removed one of the notified absolute warranties. Only B5.2.2(a) and B7.2.7 were left to support the claim.",
+      "docIds" : [
+        "DOC-24",
+        "DOC-10",
+        "DOC-25"
+      ],
+      "elementId" : "I6.E3",
+      "exploitedBy" : "decision_maker",
+      "fixable" : false,
+      "id" : "V-b521-laws-not-funding-rules",
+      "issueId" : "I6",
+      "suggestedFix" : "Develop the argument that the Funding Agency funds on behalf of the Secretary of State (DOC-25 ¶33). Identify any statutory or regulatory source of the funding conditions, so that the claim does not depend on B5.2.2(a) alone.",
+      "title" : "Warranty B5.2.1 held not to cover the contractual Funding Rules"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Claimant agreed to a List of Issues that grouped B5.2.2 as a whole with the knowledge-based warranties (DOC-24 ¶19). The Vendors also turned the Claimant's strict 'and' argument on paragraph 12 against it (DOC-24 ¶20, ¶21; DOC-25 ¶8). The tribunal treated the List as a case-management document only (DOC-25 ¶26). Still, the point risked making the whole claim depend on proving knowledge, and it remains open on appeal.",
+      "docIds" : [
+        "DOC-24",
+        "DOC-25",
+        "DOC-10"
+      ],
+      "elementId" : "I6.E1",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-agreed-list-b522-knowledge-based",
+      "issueId" : "I6",
+      "suggestedFix" : "When agreeing lists of issues, expressly list B5.2.2(a) and (b) separately and state that the Key Warranty is absolute.",
+      "title" : "Agreed List of Issues treated B5.2.2 as a knowledge-based warranty"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Claimant pleaded that the indemnity addressed only a theoretical risk (DOC-16 ¶19). But its own solicitors wrote that 'the purpose of an indemnity is to compensate for known risks' (DOC-18 ¶1). Mrs Ferris called it a '£30 million risk' (DOC-18 ¶10). The due diligence plan relied on 'indemnities in case of clawback' instead of auditing English funding (DOC-21 ¶5). This supported the exclusive-remedy argument and Mr Lowe's view that a buyer would have widened the indemnity rather than cut the price (DOC-37 ¶14). The CPR 24 application disposed of it, but it also undercut the quantum case on the multiple.",
+      "docIds" : [
+        "DOC-18",
+        "DOC-21",
+        "DOC-16",
+        "DOC-37"
+      ],
+      "elementId" : "I3.E3",
+      "exploitedBy" : "red_team",
+      "fixable" : false,
+      "id" : "V-known-risk-indemnity-evidence",
+      "issueId" : "I3",
+      "suggestedFix" : "Present the indemnity consistently as standard protection against a generic category of risk (DOC-18 ¶6 to ¶9). Explain in the witness statements why knowing of an actual breach would have changed the price and not just the indemnity's scope.",
+      "title" : "Claimant's own evidence describes the indemnity as covering a known '£30 million risk'"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Notice 2 presented a firm figure with no change to the multiplier (DOC-13 ¶13). The claim form repeated it (DOC-12 ¶20). The Vendors argued that loss is assessed at Completion, so the 3x case could have been notified in June 2022 (DOC-15 ¶20, ¶23). The point made no difference only because the award (£5,607,930) came in below the notified sum. A higher award would have been exposed.",
+      "docIds" : [
+        "DOC-13",
+        "DOC-15",
+        "DOC-12"
+      ],
+      "elementId" : "I10.E2",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-notice2-will-therefore-be-figure",
+      "issueId" : "I10",
+      "suggestedFix" : "Frame notified estimates as provisional, give the basis including any multiple reduction, and state an upper range. Update the estimate by further notice before the notification deadline.",
+      "title" : "Notice 2 stated the claim 'will therefore be' £6,862,240 at 5.5x"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "Mr Ashby's witness statement described a 'sort of mini-audit' on file samples. Orally he said there was no sampling and no learner-specific paperwork (DOC-26 ¶3; F45). HEG chose not to audit English funding (DOC-21 ¶2). Mr Ashby accepted that the PDSAT showed nesting and that learner H31 could have prompted a question (DOC-26 ¶6, ¶9). The tribunal treated this as at most constructive knowledge. That would have been fatal if 'and' had been read as 'or'.",
+      "docIds" : [
+        "DOC-26",
+        "DOC-21",
+        "DOC-23"
+      ],
+      "elementId" : "I7.E2",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : true,
+      "id" : "V-ashby-mini-audit-inconsistency",
+      "issueId" : "I7",
+      "suggestedFix" : "Check witness statements carefully against what the witness actually did, to avoid credibility damage. Correct the 'mini-audit' passage by a supplementary statement before trial.",
+      "title" : "Mr Ashby's 'mini-audit' statement contradicted in oral evidence, and due diligence was light-touch"
+    },
+    {
+      "changedRuling" : false,
+      "description" : "The Vendors relied on 'we've bought a dead duck', 'can we bring claim on Owen?' and 'building a case for a claim' (DOC-23 ¶3, ¶7, ¶8; DOC-29 ¶23). They said HEG was aiming at a claim rather than at minimising loss. The tribunal found the emails showed no step that HEG failed to take. But the emails, together with the ERG issue and the redundancies (DOC-29 ¶21; DOC-35 ¶2), weakened the AY21\/22 and Retention Factor losses.",
+      "docIds" : [
+        "DOC-23",
+        "DOC-29",
+        "DOC-35"
+      ],
+      "elementId" : "I12.E2",
+      "exploitedBy" : "opposing_counsel",
+      "fixable" : false,
+      "id" : "V-building-a-claim-emails",
+      "issueId" : "I12",
+      "suggestedFix" : "Address the emails directly in the witness statements and show the mitigation steps that followed. Do not rely on post-SPA losses that the ERG issue or the redundancies could explain.",
+      "title" : "Internal emails about 'building a case for a claim'"
+    }
+  ]
+}
