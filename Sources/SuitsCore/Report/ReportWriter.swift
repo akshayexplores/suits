@@ -17,10 +17,23 @@ public struct ReportWriter: Sendable {
 
     public init(folder: MatterFolder, forum: ForumProfile, runsDir: URL, backend: LLMBackend?, log: AIUseLog?,
                 models: ModelPlan = .standard, narrative: Bool = true) {
+        self.init(folder: folder, inputToken: (try? TransmissionReview(folder: folder))?.token, forum: forum,
+                  runsDir: runsDir, backend: backend, log: log, models: models, narrative: narrative)
+    }
+
+    /// Reports on runs of a prepared matter, checking them against the approved source snapshot's token.
+    public init(prepared: PreparedRun, forum: ForumProfile, runsDir: URL, backend: LLMBackend?, log: AIUseLog?,
+                models: ModelPlan = .standard, narrative: Bool = true) {
+        self.init(folder: prepared.folder, inputToken: prepared.inputToken, forum: forum,
+                  runsDir: runsDir, backend: backend, log: log, models: models, narrative: narrative)
+    }
+
+    private init(folder: MatterFolder, inputToken: String?, forum: ForumProfile, runsDir: URL, backend: LLMBackend?,
+                 log: AIUseLog?, models: ModelPlan, narrative: Bool) {
         self.withheldDocumentIDs = folder.localOnlyDocumentIDs
         self.requiresMatchingInputs = (!folder.matter.supervision.fictional && !folder.matter.supervision.publicRecord)
             || folder.matter.documents.contains { !($0.modelRedactions?.isEmpty ?? true) }
-        self.requiredInputToken = (try? TransmissionReview(folder: folder))?.token
+        self.requiredInputToken = inputToken
         self.folder = folder.modelRecord(); self.forum = forum; self.runsDir = runsDir; self.backend = backend
         self.log = log; self.models = models; self.narrative = narrative
     }

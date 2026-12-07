@@ -109,6 +109,43 @@ final class DraftModel: ObservableObject {
     @Published var running = false
     @Published var draft: IntakeAssistant.Draft?
     @Published var error: String?
+    /// Showing the exact description before it is sent.
+    @Published var confirming = false
+    /// Whether the saved model inputs (record and authorities) are approved for sending.
+    @Published var inputsApproved = false
+    /// The current model-input preview, shown when the inputs still need approval.
+    @Published var inputs: TransmissionReview?
+
+    var hint: String {
+        side == "claimant" ? "the claimant (the side making the claim)" : side == "respondent" ? "the respondent (the side defending)" : ""
+    }
+
+    /// Saves the matter and shows the description for review, with the approval status of the other inputs.
+    func review(_ model: MatterModel) {
+        model.save()
+        error = nil
+        do {
+            let folder = try MatterFolder.load(model.folder)
+            inputs = try TransmissionReview(folder: folder)
+            inputsApproved = (try? TransmissionReview.requireApproval(for: folder)) != nil
+        } catch {
+            inputs = nil; inputsApproved = false
+            self.error = "Could not prepare the model inputs: \(error)"
+        }
+        confirming = true
+    }
+
+    /// Approves the previewed inputs, as Preview and approve does in Review and run.
+    func approveInputs(_ model: MatterModel) {
+        guard let inputs else { return }
+        model.save()
+        do {
+            try TransmissionReview.approve(inputs.token, for: MatterFolder.load(model.folder))
+            inputsApproved = true
+        } catch {
+            self.error = "\(error)"
+        }
+    }
 
     func run(_ model: MatterModel) {
         guard !running else { return }
@@ -116,9 +153,9 @@ final class DraftModel: ObservableObject {
         model.save()
         let matter = model.matter, folder = model.folder
         let description = text
-        let hint = side == "claimant" ? "the claimant (the side making the claim)" : side == "respondent" ? "the respondent (the side defending)" : ""
+        let hint = hint
         Task {
-            defer { running = false }
+            defer { running = false; confirming = false }
             do {
                 let cli = try ClaudeCLIBackend()
                 let auth = await cli.authStatus()
@@ -159,7 +196,7 @@ struct DescribeDisputeSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Describe your dispute").font(.title2.weight(.semibold))
-                    if let draft = d.draft { review(draft) } else { input }
+                    if let draft = d.draft { review(draft) } else if d.confirming { confirmation } else { input }
                 }
                 .padding(24)
             }
@@ -171,8 +208,12 @@ struct DescribeDisputeSheet: View {
                 if d.draft != nil {
                     Button("Start again") { d.draft = nil }
                     Button("Use this draft") { d.apply(to: model); dismiss() }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                } else if d.confirming {
+                    Button("Edit description") { d.confirming = false }.disabled(d.running)
+                    Button("Send to Claude") { d.run(model) }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                        .disabled(d.running || !d.inputsApproved)
                 } else {
-                    Button("Send description to Claude") { d.run(model) }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                    Button("Review before sending") { d.review(model) }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
                         .disabled(d.running || d.text.trimmingCharacters(in: .whitespacesAndNewlines).count < 40)
                 }
             }
@@ -218,6 +259,42 @@ struct DescribeDisputeSheet: View {
                  ? "Your description and any imported documents are sent to Anthropic's Claude to draft the case."
                  : "This is a real matter, so the same rules as a full run apply: a named supervising lawyer, counsel's attestation, and an API key or a Claude Team or Enterprise plan. Your description and any imported documents are sent to Anthropic's Claude.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if let e = d.error { StatusLabel(e, "exclamationmark.triangle.fill", .orange) }
+        }
+    }
+
+    /// The exact description and side hint that will be sent, and whether the record and authorities are approved.
+    var confirmation: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Check what will be sent to Anthropic's Claude.")
+                .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            group("Your description, exactly as it will be sent") {
+                Text("Side: " + (d.hint.isEmpty ? "not stated" : d.hint)).font(.callout.weight(.medium))
+                Text(d.text)
+                    .font(.body.monospaced()).textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                    .background(RoundedRectangle(cornerRadius: 6).fill(.background.opacity(0.6)))
+                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary))
+            }
+            group("Also sent: the approved record and authorities") {
+                if d.inputsApproved {
+                    StatusLabel("The documents and authorities that can be sent are approved. Local-only documents and redacted text stay on this Mac.",
+                                "checkmark.circle.fill", .green)
+                } else {
+                    StatusLabel("Approve the model inputs before drafting. Review the preview below, then choose Approve these inputs. This is the same approval as Preview and approve in Review and run. Any later change to the matter needs a new approval.",
+                                "exclamationmark.triangle.fill", .orange)
+                    if let inputs = d.inputs {
+                        DisclosureGroup("Model input preview") {
+                            ScrollView {
+                                Text(inputs.preview).font(.caption.monospaced())
+                                    .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                            }.frame(height: 220)
+                        }
+                        Button("Approve these inputs") { d.approveInputs(model) }
+                    }
+                }
+            }
             if let e = d.error { StatusLabel(e, "exclamationmark.triangle.fill", .orange) }
         }
     }

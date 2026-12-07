@@ -33,7 +33,9 @@ public struct TransmissionReview: Sendable {
         try expected.write(to: approvalURL(folder), atomically: true, encoding: .utf8)
     }
 
-    public static func requireApproval(for folder: MatterFolder) throws {
+    /// Checks that the saved approval matches the current inputs and returns the approved token.
+    @discardableResult
+    public static func requireApproval(for folder: MatterFolder) throws -> String {
         let validation = MatterValidator.validate(folder)
         guard validation.ok else { throw RecordError.badMatter(validation.errors.joined(separator: "\n")) }
         let expected = try Self(folder: folder).token
@@ -41,5 +43,6 @@ public struct TransmissionReview: Sendable {
         guard approved == expected else {
             throw RecordError.badMatter("Review and approve the current model inputs before using Claude.")
         }
+        return expected
     }
 }

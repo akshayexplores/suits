@@ -10,7 +10,8 @@ usage:
   suits approve <matter-folder> TOKEN          approve the reviewed snapshot for Claude
   suits compare <matter-folder> --mock --out DIR  simulate configured forum alternatives offline
   suits check                                  show the Claude CLI and its sign-in
-  suits run <matter-folder> [options]          simulate and write the report
+  suits run <matter-folder> [options]          simulate and write the report. Without --mock, the saved
+                                               matter must be approved; the options below reuse that approval
       --mock            offline backend (no model calls; results are meaningless)
       --runs N          runs per scenario (overrides matter.json)
       --limit N         stop after N runs in total (for smoke tests)
@@ -25,8 +26,10 @@ usage:
                                                add documents (EML, CSV, PDF, Word, text, Markdown, HTML) to the
                                                record; creates the folder if needed. Default: our side
   suits draft <new-folder> --text FILE [--side claimant|respondent] [--fictional] [--mock]
+              [--review-description | --approve-description TOKEN]
                                                draft a matter from a plain description, as the app's
-                                               "Describe your dispute" does
+                                               "Describe your dispute" does. Without --mock, review the
+                                               description first and pass its token to --approve-description
 """
 
 func fail(_ msg: String) -> Never {
@@ -101,18 +104,14 @@ case "check":
 
 case "run":
     guard args.count >= 2 else { fail(usage) }
-    var (folder, forum) = loadFolder(args[1])
+    let (source, forum) = loadFolder(args[1])
     let mock = args.contains("--mock")
-    if let n = value(args, "--runs").flatMap(Int.init) { folder.matter.runSettings.runs = n }
-    if let n = value(args, "--parallel").flatMap(Int.init) { folder.matter.runSettings.parallelRuns = n }
-    if args.contains("--quick") { folder.matter.runSettings.mode = .quick }
-    if args.contains("--full") { folder.matter.runSettings.mode = .full }
-    if args.contains("--no-whatifs") { folder.matter.runSettings.whatIfs = [] }
+    // Approval covers the saved matter. Execution options are applied after it is verified and reuse its token.
+    let prepared: PreparedRun
+    do { prepared = try RunPreparation.prepare(source, arguments: args, requireApproval: !mock) } catch { fail("\(error)") }
+    let folder = prepared.folder
     validateOrExit(folder)
 
-    if !mock {
-        do { try TransmissionReview.requireApproval(for: folder) } catch { fail("\(error)") }
-    }
     let backend = await makeBackend(mock: mock)
     if let cli = backend as? ClaudeCLIBackend {
         let problems = ComplianceGate.check(folder.matter, auth: await cli.authStatus(), apiKey: cli.bare)
@@ -124,15 +123,15 @@ case "run":
     try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
     let log = AIUseLog(url: out.appendingPathComponent("ai_use_log.jsonl"), backendName: backend.name)
     let models: ModelPlan = args.contains("--economy") ? .economy : .standard
-    let orch = Orchestrator(folder: folder, forum: forum, backend: backend, log: log, models: models, outDir: out,
+    let orch = Orchestrator(prepared: prepared, forum: forum, backend: backend, log: log, models: models, outDir: out,
                             progress: { print($0) })
     let planned = orch.plans().count
-    let limit = value(args, "--limit").flatMap(Int.init)
+    let limit = prepared.limit
     print("Running \(min(planned, limit ?? planned)) of \(planned) planned runs (\(folder.matter.runSettings.mode.rawValue) mode, \(backend.name)) → \(out.path)")
     let started = Date()
     let outcomes = await orch.runAll(limit: limit)
     print("Runs done in \(Int(Date().timeIntervalSince(started)))s: \(outcomes.filter { $0.endReason != .aborted }.count) completed, \(outcomes.filter { $0.endReason == .aborted }.count) aborted.")
-    let writer = ReportWriter(folder: folder, forum: forum, runsDir: out, backend: backend, log: log, models: models,
+    let writer = ReportWriter(prepared: prepared, forum: forum, runsDir: out, backend: backend, log: log, models: models,
                               narrative: !args.contains("--no-narrative"))
     do {
         let r = try await writer.write()

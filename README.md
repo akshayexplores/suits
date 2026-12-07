@@ -38,8 +38,32 @@ open build/Suits.app
 swift run suits validate Fixtures/icc-earnout
 swift run suits run Fixtures/icc-earnout --mock --limit 2            # offline wiring check
 swift run suits import my-matter contract.pdf invoices.docx          # add documents to the record first
-swift run suits draft my-matter --text description.txt --fictional  # then draft the case from a description
+swift run suits draft my-matter --text description.txt --fictional --review-description  # then draft from a description
 ```
+
+### Approving what Claude receives
+
+Before any command sends a matter to Claude, review and approve the inputs. `--mock` runs never need approval.
+
+```bash
+swift run suits preview my-matter                 # prints the inputs that can be sent and a token
+swift run suits approve my-matter TOKEN           # approves that exact snapshot
+swift run suits run my-matter --runs 3 --quick --no-whatifs
+swift run suits report my-matter my-matter/runs/<timestamp>
+```
+
+- The preview covers the parties, facts, issues, evidence, redactions, authorities and each what-if. Local-only documents, redacted text and facts linked to a local-only or redacted document are left out.
+- `--runs`, `--quick`, `--full`, `--parallel`, `--limit` and `--no-whatifs` change how runs execute, not what is sent, so they reuse the approval of the saved matter. Each run records that approval's token, so `suits report` on the unchanged matter can still use Claude for the memo narrative.
+- Any edit to model-bound inputs (a fact, an issue, a document, a redaction, an authority or a what-if) invalidates the approval. Changing the run settings saved in the matter also needs a new approval, so use the options above for a one-off change. Earlier runs cannot be used for model-written reporting on a real matter after its inputs change: run it again.
+
+Drafting from a description is approved separately, because the description is not yet part of the matter:
+
+```bash
+swift run suits draft my-matter --text description.txt --side claimant --fictional --review-description
+swift run suits draft my-matter --text description.txt --side claimant --fictional --approve-description TOKEN
+```
+
+The first command prints exactly what will be sent and a description token. If the folder already holds documents, approve its inputs with `preview` and `approve` first. In the app, "Describe your dispute" shows the description and the input approval before anything is sent.
 
 ## Repository layout
 

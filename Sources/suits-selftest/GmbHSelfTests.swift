@@ -1,7 +1,7 @@
 import Foundation
 import SuitsCore
 
-private actor CapturingGmbHBackend: LLMBackend {
+actor CapturingGmbHBackend: LLMBackend {
     nonisolated let name = "GmbH capture"
     private let mock = MockBackend(badCitationRate: 0)
     private(set) var requests: [LLMRequest] = []
@@ -99,6 +99,8 @@ func gmbhSelfTests() async throws -> [String] {
         failures.append("Historical GmbH report unexpectedly invoked the model")
     }
     failures += try await nativeEvidenceAndApprovalTests(fixture: folder, workspace: tmp, forum: forum)
+    failures += try await runOptionApprovalTests(fixture: folder, workspace: tmp, forum: forum)
+    failures += try nativeParserEdgeTests(workspace: tmp)
     let branches = try ForumComparison.branches(for: folder)
     if branches.map({ $0.forum.id }) != ["de-lg", "dis-2018"]
         || branches.first?.folder.recordText() != branches.last?.folder.recordText()

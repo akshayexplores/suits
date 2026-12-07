@@ -10,11 +10,23 @@ public struct Orchestrator: Sendable {
     public let models: ModelPlan
     public let outDir: URL
     public let progress: @Sendable (String) -> Void
+    /// The input token recorded on each run: the folder's own, or the approved source snapshot's for a prepared run.
+    private let inputToken: String?
 
     public init(folder: MatterFolder, forum: ForumProfile, backend: LLMBackend, log: AIUseLog,
                 models: ModelPlan = .standard, outDir: URL, progress: @escaping @Sendable (String) -> Void = { _ in }) {
         self.folder = folder; self.forum = forum; self.backend = backend; self.log = log
         self.models = models; self.outDir = outDir; self.progress = progress
+        self.inputToken = (try? TransmissionReview(folder: folder))?.token
+    }
+
+    /// Runs a matter prepared from a verified source snapshot. Each run records that snapshot's token,
+    /// so execution options such as `--runs` or `--no-whatifs` do not detach the runs from the approval.
+    public init(prepared: PreparedRun, forum: ForumProfile, backend: LLMBackend, log: AIUseLog,
+                models: ModelPlan = .standard, outDir: URL, progress: @escaping @Sendable (String) -> Void = { _ in }) {
+        self.folder = prepared.folder; self.forum = forum; self.backend = backend; self.log = log
+        self.models = models; self.outDir = outDir; self.progress = progress
+        self.inputToken = prepared.inputToken
     }
 
     /// One planned run: its index, seed and optional what-if.
@@ -58,7 +70,7 @@ public struct Orchestrator: Sendable {
                                     mode: f.matter.runSettings.mode, whatIf: plan.whatIf, models: models)
         let dir = outDir.appendingPathComponent(String(format: "run-%04d", plan.index))
         let sim = RunSimulation(folder: f, forum: forum, config: config, backend: backend, log: log, models: models,
-                                dir: dir, inputToken: (try? TransmissionReview(folder: folder))?.token,
+                                dir: dir, inputToken: inputToken,
                                 withheldDocumentIDs: folder.localOnlyDocumentIDs, progress: progress)
         return await sim.execute()
     }
