@@ -70,6 +70,26 @@ final class AppState: ObservableObject {
         do { matter = try MatterModel.open(url) } catch { self.error = "Not a Suits matter folder: \(error.localizedDescription)" }
     }
 
+    /// The guided assessment on the fictional GmbH dispute, in a temporary folder: the account and four files are
+    /// already added and kept on this Mac, so a first-time user can try every step without sending anything.
+    func openGuidedSample() {
+        let fm = FileManager.default
+        let candidates = [
+            Bundle.main.resourceURL?.appendingPathComponent("Fixtures/gmbh-related-party"),
+            URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+                .appendingPathComponent("Fixtures/gmbh-related-party"),
+        ].compactMap { $0 }
+        guard let src = candidates.first(where: { fm.fileExists(atPath: $0.appendingPathComponent("intake/sample-draft.json").path) }) else {
+            error = "The guided sample is not available in this build."; return
+        }
+        let dst = fm.temporaryDirectory.appendingPathComponent("Suits guided sample")
+        try? fm.removeItem(at: dst)
+        do {
+            _ = try GuidedIntake.createSample(at: dst, fixture: src)
+            open(dst)
+        } catch { self.error = "Could not set up the guided sample: \(error)" }
+    }
+
     /// Copies the fictional sample matter to a temporary folder, so editing it never changes the original.
     func openSample() {
         let fm = FileManager.default
@@ -106,18 +126,21 @@ struct WelcomeView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 VStack(alignment: .leading, spacing: 10) {
-                    Button { state.newMatter() } label: { Label("New matter…", systemImage: "plus").frame(minWidth: 220, alignment: .leading) }
+                    Button { state.newMatter() } label: { Label("New assessment…", systemImage: "plus").frame(minWidth: 260, alignment: .leading) }
                         .buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
-                    Button { state.openMatter() } label: { Label("Open matter…", systemImage: "folder").frame(minWidth: 220, alignment: .leading) }
-                    Button { state.openSample() } label: { Label("Explore the sample matter", systemImage: "doc.text.magnifyingglass").frame(minWidth: 220, alignment: .leading) }
+                    Button { state.openMatter() } label: { Label("Open matter…", systemImage: "folder").frame(minWidth: 260, alignment: .leading) }
+                    Button { state.openGuidedSample() } label: { Label("Try a guided assessment (fictional)", systemImage: "list.clipboard").frame(minWidth: 260, alignment: .leading) }
+                    Button { state.openSample() } label: { Label("Explore the sample matter", systemImage: "doc.text.magnifyingglass").frame(minWidth: 260, alignment: .leading) }
                 }
                 .controlSize(.large)
                 .padding(.top, 8)
             }
-            .frame(width: 320, alignment: .leading)
+            .frame(width: 340, alignment: .leading)
 
             VStack(alignment: .leading, spacing: 18) {
                 Text("What you get").font(.headline)
+                feature("list.clipboard", "A guided start",
+                        "Say what you need to decide, add your story and files, choose what Claude may see, and get a decision brief to take to counsel.")
                 feature("chart.bar.xaxis", "Issue strength",
                         "How often each issue goes your way across many simulated proceedings under your forum's rules, with a range.")
                 feature("exclamationmark.triangle", "Weaknesses",
@@ -161,6 +184,9 @@ struct MatterView: View {
         // A fixed sidebar: NavigationSplitView hides its sidebar when the editor needs width, which loses the steps.
         HStack(spacing: 0) {
             List(selection: $model.step) {
+                Section("Founder") {
+                    sidebarRow(.assessment)
+                }
                 Section("The case") {
                     ForEach([IntakeStep.overview, .forum, .parties, .issues]) { sidebarRow($0) }
                 }
@@ -192,6 +218,7 @@ struct MatterView: View {
             Divider()
             Group {
             switch model.step ?? .overview {
+            case .assessment: AssessmentWorkspace(model: model)
             case .overview: OverviewStep(model: model)
             case .forum: ForumStep(model: model)
             case .parties: PartiesStep(model: model)

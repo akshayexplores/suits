@@ -115,7 +115,7 @@ public struct MockBackend: LLMBackend {
         case .supportCheck:
             return ["results": [[String: Any]]()]
         case .intake:
-            return IntakeAssistant.mockDraft
+            return IntakeAssistant.mockDraft(anchors: ctx.anchors)
         case .explain:
             return ["markdown": "Mock plain-language explanation."]
         case .memo:

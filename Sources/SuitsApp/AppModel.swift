@@ -5,11 +5,12 @@ import SuitsCore
 
 /// The intake steps, in order. Each carries the guidance shown at the top of its screen.
 enum IntakeStep: String, CaseIterable, Identifiable {
-    case overview, forum, parties, issues, documents, facts, witnesses, money, objective, review, results
+    case assessment, overview, forum, parties, issues, documents, facts, witnesses, money, objective, review, results
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .assessment: "Assessment"
         case .overview: "Matter"
         case .forum: "Forum"
         case .parties: "Parties"
@@ -26,6 +27,7 @@ enum IntakeStep: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
+        case .assessment: "list.clipboard"
         case .overview: "briefcase"
         case .forum: "building.columns"
         case .parties: "person.2"
@@ -42,6 +44,8 @@ enum IntakeStep: String, CaseIterable, Identifiable {
 
     var guidance: String {
         switch self {
+        case .assessment:
+            "A guided path from what happened and your files to a decision brief, for a founder working with counsel."
         case .overview:
             "Name the matter and record who supervises it. Suits is a stress-testing tool for counsel: real client matters need a named supervising lawyer and counsel's attestation that the work is done at their direction in anticipation of litigation."
         case .forum:
@@ -95,14 +99,20 @@ final class MatterModel: ObservableObject {
     }
 
     static func open(_ folder: URL) throws -> MatterModel {
-        MatterModel(folder: folder, matter: try MatterStore.loadForEditing(folder))
+        let model = MatterModel(folder: folder, matter: try MatterStore.loadForEditing(folder))
+        if model.matter.assessment != nil { model.step = .assessment }
+        return model
     }
 
+    /// A new matter starts in the guided assessment; counsel can open the detailed editors from the sidebar.
     static func create(_ folder: URL, title: String) throws -> MatterModel {
         let id = folder.lastPathComponent.lowercased().replacingOccurrences(of: " ", with: "-")
-        let m = Matter.blank(id: id, title: title)
+        var m = Matter.blank(id: id, title: title)
+        m.assessment = Assessment()
         try MatterStore.save(m, to: folder)
-        return MatterModel(folder: folder, matter: m)
+        let model = MatterModel(folder: folder, matter: m)
+        model.step = .assessment
+        return model
     }
 
     func save() {

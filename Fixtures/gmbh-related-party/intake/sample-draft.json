@@ -1,0 +1,60 @@
+{
+  "_note": "Pre-written for the fictional GmbH sample, so the guided path can be tried offline. Not model output. Anchors assume the intake files are imported in this order: cfo-july-reply.eml (DOC-01), payments.csv (DOC-02), service-agreement.txt (DOC-03), working-note.txt (DOC-04).",
+  "title": "Linden Circuit Systems GmbH v Jonas Keller (Landgericht): related-party consultancy payments",
+  "ourPartyIndex": 0,
+  "currency": "EUR",
+  "amountInDispute": 1400000,
+  "suggestedForumId": "de-lg",
+  "forumReason": "Provisional. The service agreement excerpt has no arbitration clause, so a German regional court is the starting point. Another agreement with an arbitration clause would change this.",
+  "seat": "",
+  "governingLaw": "German law",
+  "question": "Should the GmbH sue its former managing director, or negotiate a resolution that also covers the bonus?",
+  "successDefinition": "Know which evidence gaps matter and what each assumption does to net recovery.",
+  "parties": [
+    {"name": "Linden Circuit Systems GmbH", "role": "claimant", "type": "company", "goals": ["Recover the payments"], "constraints": [], "solvencyNote": ""},
+    {"name": "Jonas Keller", "role": "respondent", "type": "individual", "goals": ["Defend the payments", "Recover the bonus"], "constraints": [], "solvencyNote": ""}
+  ],
+  "issues": [
+    {"title": "Breach of the managing director's duties: related-party payments", "kind": "claim", "burdenOnPartyIndex": 0,
+     "elements": ["Payments went to a consultancy run by the director's relative", "The relationship was not disclosed to someone entitled to approve", "No valid approval of the engagement", "Loss to the company"],
+     "reliefSought": "Damages", "amount": 1400000, "dispositive": false, "dependsOnIssueIndexes": [],
+     "plainExplanation": "Did the former director break his duties by paying a relative's consultancy without proper disclosure and approval?"},
+    {"title": "Approval of the engagement", "kind": "defence", "burdenOnPartyIndex": 1,
+     "elements": ["The CFO saw and processed the invoices", "The CFO was told of the relationship", "The CFO had authority to approve the engagement", "A shareholder approval is documented"],
+     "reliefSought": "Dismissal of the claim", "amount": null, "dispositive": true, "dependsOnIssueIndexes": [],
+     "plainExplanation": "The director says the group approved the payments. Seeing invoices, knowing about the relationship, having authority and formal approval are separate questions."},
+    {"title": "Recoverable loss", "kind": "quantum", "burdenOnPartyIndex": 0,
+     "elements": ["Value of any services delivered", "Amount paid above that value"], "reliefSought": "Damages", "amount": 1400000,
+     "dispositive": false, "dependsOnIssueIndexes": [0],
+     "plainExplanation": "Only matters if the duty claim succeeds. The payments are not automatically the loss: services actually delivered reduce it."},
+    {"title": "Performance bonus", "kind": "counterclaim", "burdenOnPartyIndex": 1,
+     "elements": ["Agreed performance targets", "Targets achieved", "Written confirmation"], "reliefSought": "Payment of the bonus", "amount": 180000,
+     "dispositive": false, "dependsOnIssueIndexes": [],
+     "plainExplanation": "A separate claim by the former director. It turns on the targets and written confirmation, not on the payments."}
+  ],
+  "facts": [
+    {"text": "On 12 July 2023 the group CFO replied that Finance can process the invoices within the existing budget.", "date": "2023-07-12", "status": "agreed", "partyIndexes": [0, 1], "sources": ["DOC-01 ¶8"], "basis": "document", "saidBy": ""},
+    {"text": "The GmbH paid North Quay Advisory EUR 650,000 for 2023 and EUR 750,000 for 2024.", "date": "2024-12-31", "status": "agreed", "partyIndexes": [0], "sources": ["DOC-02 ¶1", "DOC-02 ¶2"], "basis": "document", "saidBy": ""},
+    {"text": "The service agreement provides a bonus of up to EUR 180,000, subject to agreed targets and written confirmation by the shareholders.", "date": null, "status": "agreed", "partyIndexes": [0, 1], "sources": ["DOC-03 ¶2"], "basis": "document", "saidBy": ""},
+    {"text": "North Quay Advisory is run by a relative of the former managing director.", "date": null, "status": "disputed", "partyIndexes": [0], "sources": [], "basis": "statement", "saidBy": "the user"},
+    {"text": "The former director says the July 2023 emails disclosed the relationship and approved the engagement.", "date": "2023-07-12", "status": "disputed", "partyIndexes": [1], "sources": [], "basis": "statement", "saidBy": "the former director"},
+    {"text": "In August 2023 the CFO asked who owns the consultancy.", "date": "2023-08-02", "status": "disputed", "partyIndexes": [0], "sources": [], "basis": "statement", "saidBy": "the user"}
+  ],
+  "witnesses": [
+    {"name": "Group CFO", "partyIndex": 0, "kind": "fact", "role": "Replied to the July 2023 email", "credibilityRisks": ["Allowed processing of the invoices"]},
+    {"name": "Jonas Keller", "partyIndex": 1, "kind": "fact", "role": "Former managing director", "credibilityRisks": ["Related to the consultancy's owner"]}
+  ],
+  "documentsToGather": ["The August 2023 email asking who owns the consultancy", "Any conflict declaration", "Shareholder resolutions on the North Quay engagement", "North Quay deliverables", "Written bonus targets and results"],
+  "openQuestions": ["Does any other agreement contain an arbitration clause?", "Who had authority to approve a related-party engagement for the GmbH?"],
+  "urgentSteps": ["Preserve mailboxes and accounting records", "Ask German counsel about limitation now"],
+  "plainExplanation": "Sample text, not model output: the GmbH would claim the payments back from its former director. The fight is over what the group knew and approved, what the services were worth, and separately whether he earned his bonus.",
+  "costEstimate": {"ourCostToCompletion": 90000, "theirCostToCompletion": 80000, "courtOrTribunalFees": 30000, "basis": "Illustrative fixture figures, not a fee calculation."},
+  "followUps": [
+    {"question": "The CFO allowed Finance to process the invoices. Is there evidence the CFO was told the consultant was related to the director?", "why": "Seeing invoices is not notice of the relationship. Notice would strengthen the approval defence.", "issueIndexes": [1], "sources": ["DOC-01 ¶8"]},
+    {"question": "Did the CFO see the individual invoices, or only a summary?", "why": "What the CFO actually saw affects whether the reply can count as knowing approval.", "issueIndexes": [1], "sources": ["DOC-01 ¶8"]},
+    {"question": "Did the group CFO have authority to approve a related-party engagement for the GmbH?", "why": "Without authority, even an informed approval may not bind the GmbH.", "issueIndexes": [1], "sources": ["DOC-01 ¶8"]},
+    {"question": "Is there a documented shareholder approval of the North Quay engagement?", "why": "A documented approval could defeat the claim on its own.", "issueIndexes": [1], "sources": []},
+    {"question": "Were the bonus targets agreed in writing, and were they met?", "why": "Decides the bonus claim, separately from the payments.", "issueIndexes": [3], "sources": ["DOC-03 ¶2"]},
+    {"question": "What did North Quay deliver for the payments?", "why": "Delivered services reduce the recoverable loss.", "issueIndexes": [2], "sources": ["DOC-02 ¶1", "DOC-02 ¶2"]}
+  ]
+}

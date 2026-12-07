@@ -50,6 +50,7 @@ final class RunModel: ObservableObject {
         let out = folderURL.appendingPathComponent("runs").appendingPathComponent(stamp + (offline ? "-offline" : ""))
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         let log = AIUseLog(url: out.appendingPathComponent("ai_use_log.jsonl"), backendName: backend.name)
+        try? AssumptionSnapshot.capture(folder, backend: backend.name).write(to: out)
         let orch = Orchestrator(folder: folder, forum: forum, backend: backend, log: log, outDir: out,
                                 progress: { line in Task { @MainActor in self.append(line) } })
         running = true; memoURL = nil; outDir = out; completed = 0; planned = orch.plans().count

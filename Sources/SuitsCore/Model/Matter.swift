@@ -153,6 +153,14 @@ public enum FactStatus: String, Codable, Sendable {
     case agreed, disputed
 }
 
+/// What a fact rests on: a passage in the record, or what a person says.
+public enum FactBasis: String, Codable, Sendable {
+    /// A cited passage in the record shows it.
+    case document
+    /// It rests on what a person says or remembers, with no document yet.
+    case statement
+}
+
 public struct Fact: Codable, Sendable {
     public var id: String              // "F07"
     public var date: String?           // ISO date
@@ -161,6 +169,10 @@ public struct Fact: Codable, Sendable {
     public var parties: [String]
     public var elements: [String]      // element ids this fact bears on
     public var evidence: [EvidenceLink]
+    /// Optional. Absent in older matters: then the fact counts as documented when it has evidence links.
+    public var basis: FactBasis? = nil
+    /// Who says it, for a fact that rests on a statement ("Founder's recollection", "The director").
+    public var saidBy: String? = nil
 }
 
 public enum AdmissibilityRisk: String, Codable, Sendable {
@@ -272,6 +284,10 @@ public struct Matter: Codable, Sendable {
     public var budget: Budget
     public var objective: Objective
     public var runSettings: RunSettings
+    /// The founder's guided assessment: the decision, deadline and account. Absent in older matters.
+    public var assessment: Assessment? = nil
+    /// Follow-up questions from the guided assessment and how the founder answered them.
+    public var followUps: [FollowUp]? = nil
 
     public func party(_ id: String) -> Party? { parties.first { $0.id == id } }
     public var claimant: Party? { parties.first { $0.role == .claimant } }

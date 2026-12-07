@@ -93,13 +93,24 @@ public struct MatterFolder: Sendable {
             visible.documents[ref.id] = doc
         }
         visible.matter.documents.removeAll { localIDs.contains($0.id) }
-        // A fact summary can quote or paraphrase its source even after the evidence link is removed.
-        let withheld = localIDs.union(redactedIDs)
-        func dependsOnWithheldSource(_ fact: Fact) -> Bool {
-            fact.evidence.contains { link in
-                withheld.contains(link.docId) || Anchors.parse(link.anchor).contains { withheld.contains($0.docId) }
+        // A fact summary can quote or paraphrase its source even after the evidence link is removed, so a fact that cites
+        // a local-only document or a redacted paragraph is withheld. A fact citing only unredacted paragraphs of a
+        // redacted document stays: it rests on text that is itself sent, and it is shown in the preview for approval.
+        // A range or an unreadable anchor into a redacted document may cover a redacted paragraph, so it is withheld too.
+        let redactedParagraphs = Dictionary(visible.matter.documents.compactMap { ref in
+            ref.modelRedactions.map { (ref.id, Set($0.keys)) }
+        }, uniquingKeysWith: { a, b in a.union(b) })
+        func touchesWithheldText(_ link: EvidenceLink) -> Bool {
+            let anchors = Anchors.parse(link.anchor)
+            if localIDs.contains(link.docId) || anchors.contains(where: { localIDs.contains($0.docId) }) { return true }
+            guard redactedIDs.contains(link.docId) || anchors.contains(where: { redactedIDs.contains($0.docId) }) else { return false }
+            if anchors.isEmpty || anchors.contains(where: { $0.docId != link.docId })
+                || link.anchor.range(of: #"\d\s*[-–]\s*\d"#, options: .regularExpression) != nil {
+                return true
             }
+            return anchors.contains { redactedParagraphs[$0.docId]?.contains($0.paragraph) == true }
         }
+        func dependsOnWithheldSource(_ fact: Fact) -> Bool { fact.evidence.contains(where: touchesWithheldText) }
         visible.matter.facts.removeAll(where: dependsOnWithheldSource)
         for index in visible.matter.runSettings.whatIfs.indices {
             visible.matter.runSettings.whatIfs[index].addFacts.removeAll(where: dependsOnWithheldSource)
@@ -114,6 +125,11 @@ public struct MatterFolder: Sendable {
         for index in visible.matter.runSettings.whatIfs.indices {
             visible.matter.runSettings.whatIfs[index].excludeDocs.removeAll { localIDs.contains($0) }
         }
+        // Workspace bookkeeping is not model input. Answers that matter become facts, which are filtered above;
+        // a follow-up can cite or quote a local-only or redacted passage, so the list itself stays on this Mac.
+        visible.matter.assessment?.progress = nil
+        visible.matter.assessment?.notes = nil
+        visible.matter.followUps = nil
         return visible
     }
 

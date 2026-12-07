@@ -10,6 +10,8 @@ import SuitsCore
 extension IntakeStep {
     var plainHelp: String {
         switch self {
+        case .assessment:
+            "Start here if you are new. Say what you need to decide, tell the story and add your files, choose what Claude may see, check what Suits understood, review it with counsel, run it, and read the decision brief."
         case .overview:
             "Give the case a name. If it is a real dispute, Suits needs a lawyer who supervises the work, because what it produces is advice-like material and the documents are sent to an AI service. For a made-up or practice case, tick \"Fictional or test matter\". The quickest start: use \"Describe your dispute\" and let Suits draft the case from your own words."
         case .forum:
@@ -115,6 +117,8 @@ final class DraftModel: ObservableObject {
     @Published var inputsApproved = false
     /// The current model-input preview, shown when the inputs still need approval.
     @Published var inputs: TransmissionReview?
+    /// Passages the draft may cite.
+    var anchors: Set<String> = []
 
     var hint: String {
         side == "claimant" ? "the claimant (the side making the claim)" : side == "respondent" ? "the respondent (the side defending)" : ""
@@ -168,7 +172,8 @@ final class DraftModel: ObservableObject {
                 let log = AIUseLog(url: folder.appendingPathComponent("intake_ai_use_log.jsonl"), backendName: cli.name)
                 draft = try await IntakeAssistant(backend: cli, log: log)
                     .draft(description: description, ourSideHint: hint, record: visible.recordText(),
-                           packs: IntakeAssistant.packText(installed: visible.authorities))
+                           packs: IntakeAssistant.packText(installed: visible.authorities), anchors: f.visibleAnchors)
+                anchors = Set(f.visibleAnchors)
             } catch {
                 self.error = "Could not draft the case: \(error)"
             }
@@ -178,7 +183,7 @@ final class DraftModel: ObservableObject {
     /// Applies the draft and keeps its checklist beside the matter.
     func apply(to model: MatterModel) {
         guard let d = draft else { return }
-        IntakeAssistant.apply(d, to: &model.matter)
+        IntakeAssistant.apply(d, to: &model.matter, validAnchors: anchors)
         IntakeAssistant.installPacks(for: model.matter, in: model.folder)
         let md = IntakeAssistant.checklist(d)
         try? md.write(to: model.folder.appendingPathComponent("checklist.md"), atomically: true, encoding: .utf8)

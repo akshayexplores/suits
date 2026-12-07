@@ -122,6 +122,7 @@ case "run":
         ?? folder.url.appendingPathComponent("runs").appendingPathComponent(stamp + (mock ? "-mock" : ""))
     try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
     let log = AIUseLog(url: out.appendingPathComponent("ai_use_log.jsonl"), backendName: backend.name)
+    try? AssumptionSnapshot.capture(folder, backend: backend.name).write(to: out)
     let models: ModelPlan = args.contains("--economy") ? .economy : .standard
     let orch = Orchestrator(prepared: prepared, forum: forum, backend: backend, log: log, models: models, outDir: out,
                             progress: { print($0) })
@@ -199,8 +200,8 @@ case "draft":
     do {
         let d = try await IntakeAssistant(backend: backend, log: log)
             .draft(description: text, ourSideHint: hint, record: visible?.recordText() ?? "",
-                   packs: IntakeAssistant.packText(installed: visible?.authorities ?? [:]))
-        IntakeAssistant.apply(d, to: &m)
+                   packs: IntakeAssistant.packText(installed: visible?.authorities ?? [:]), anchors: existing?.visibleAnchors ?? [])
+        IntakeAssistant.apply(d, to: &m, validAnchors: Set(existing?.visibleAnchors ?? []))
         try MatterStore.save(m, to: url)
         IntakeAssistant.installPacks(for: m, in: url)
         try IntakeAssistant.checklist(d).write(to: url.appendingPathComponent("checklist.md"), atomically: true, encoding: .utf8)

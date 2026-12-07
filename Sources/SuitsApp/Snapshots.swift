@@ -25,6 +25,11 @@ enum Snapshots {
     /// Set by the Matter screen: open the description sheet (empty, or with the sample draft), or close it (nil).
     @MainActor static var describe: ((Bool?) -> Void)?
     @MainActor static var setForum: ((String) -> Void)?
+    @MainActor static var currentForum: (() -> String)?
+    /// Set by the assessment workspace so the tour can visit each stage.
+    @MainActor static var assessmentStage: ((AssessmentStage) -> Void)?
+    /// Set by the assessment workspace: scroll the stage to a section, so the tour can show what is below the fold.
+    @MainActor static var assessmentScroll: ((String) -> Void)?
     @MainActor static var showSampleDraft = false
 
     /// A made-up draft for reviewing the sheet's layout. Fictional names; not model output.
@@ -55,7 +60,22 @@ enum Snapshots {
         for (i, step) in IntakeStep.allCases.enumerated() {
             select(step)
             try? await Task.sleep(nanoseconds: 1_200_000_000)
-            if step == .results, let pick = resultsTab {
+            if step == .assessment {
+                if let go = assessmentStage {
+                    for stage in AssessmentStage.allCases {
+                        go(stage)
+                        try? await Task.sleep(nanoseconds: 1_500_000_000)
+                        capture(String(format: "%02d-assessment-%d-%@", i + 1, stage.rawValue + 1, "\(stage)"))
+                        if stage == .understood, let scroll = assessmentScroll {
+                            scroll("followups")
+                            try? await Task.sleep(nanoseconds: 1_000_000_000)
+                            capture(String(format: "%02d-assessment-%d-%@-followups", i + 1, stage.rawValue + 1, "\(stage)"))
+                        }
+                    }
+                } else {
+                    capture(String(format: "%02d-%@", i + 1, step.rawValue))
+                }
+            } else if step == .results, let pick = resultsTab {
                 for tab in ResultsTab.allCases {
                     pick(tab)
                     try? await Task.sleep(nanoseconds: 1_500_000_000)
@@ -65,12 +85,13 @@ enum Snapshots {
                 capture(String(format: "%02d-%@", i + 1, step.rawValue))
             }
             if step == .forum, let setForum {
+                let original = currentForum?() ?? "icc-2021"
                 for id in ["de-lg", "in-commercial", "in-arb", "in-nclt"] {
                     setForum(id)
                     try? await Task.sleep(nanoseconds: 1_200_000_000)
                     capture(String(format: "%02d-%@-%@", i + 1, step.rawValue, id))
                 }
-                setForum("icc-2021")
+                setForum(original)
                 try? await Task.sleep(nanoseconds: 500_000_000)
             }
             if step == .overview, let describe {

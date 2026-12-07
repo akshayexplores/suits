@@ -101,6 +101,7 @@ func gmbhSelfTests() async throws -> [String] {
     failures += try await nativeEvidenceAndApprovalTests(fixture: folder, workspace: tmp, forum: forum)
     failures += try await runOptionApprovalTests(fixture: folder, workspace: tmp, forum: forum)
     failures += try nativeParserEdgeTests(workspace: tmp)
+    failures += try await guidedAssessmentTests(fixture: folder, workspace: tmp, forum: forum)
     let branches = try ForumComparison.branches(for: folder)
     if branches.map({ $0.forum.id }) != ["de-lg", "dis-2018"]
         || branches.first?.folder.recordText() != branches.last?.folder.recordText()

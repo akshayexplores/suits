@@ -11,6 +11,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Fixtures"
 cp "$BIN" "$APP/Contents/MacOS/Suits"
 rsync -a --exclude runs Fixtures/icc-earnout "$APP/Contents/Resources/Fixtures/"
+# The fictional GmbH matter, for "Try a guided assessment".
+rsync -a --exclude runs Fixtures/gmbh-related-party "$APP/Contents/Resources/Fixtures/"
 # Ship the 10-run live result with the sample, so the Results screen has something real to show.
 mkdir -p "$APP/Contents/Resources/Fixtures/icc-earnout/runs"
 rsync -a Fixtures/icc-earnout/runs/live-quick-10 "$APP/Contents/Resources/Fixtures/icc-earnout/runs/"

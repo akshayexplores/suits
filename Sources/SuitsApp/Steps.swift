@@ -105,7 +105,7 @@ struct ForumStep: View {
             }
         }
         .formStyle(.grouped) }
-        .onAppear { Snapshots.setForum = { model.matter.forum.forumId = $0 } }
+        .onAppear { Snapshots.setForum = { model.matter.forum.forumId = $0 }; Snapshots.currentForum = { model.matter.forum.forumId } }
         .onChange(of: model.matter.forum.forumId) { _, id in
             if let f = ForumCatalog.profile(id) { model.matter.forum.decisionMaker = f.fittingDecisionMaker(model.matter.forum.decisionMaker) }
         }
