@@ -337,6 +337,12 @@ expect((try? JSONDecoder().decode(IssueVoteOut.self, from: Data(oldVote.utf8)))?
 
 failures += analysisSelfTests()
 failures += await guidedSelfTests(folder)
+do {
+    let gmbhFailures = try await gmbhSelfTests()
+    failures += gmbhFailures
+} catch {
+    failures.append("GmbH self-test: \(error)")
+}
 
 try? FileManager.default.removeItem(at: tmp)
 if failures.isEmpty {

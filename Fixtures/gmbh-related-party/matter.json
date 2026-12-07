@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "id": "gmbh-related-party",
+  "title": "Fictional GmbH dispute over related-party consultancy payments",
+  "supervision": {
+    "supervisingLawyer": "",
+    "counselDirectedAttestation": false,
+    "clientConsentToAI": false,
+    "clientProhibitsAI": false,
+    "fictional": true
+  },
+  "forum": {
+    "forumId": "de-lg",
+    "seat": "Germany",
+    "governingLaw": "German law",
+    "language": "English",
+    "decisionMaker": "single_judge",
+    "pinnedDecisionMakers": [],
+    "stage": "pre_dispute"
+  },
+  "ourSide": "P1",
+  "amountInDispute": {
+    "amount": 1400000,
+    "currency": "EUR"
+  },
+  "parties": [
+    {
+      "id": "P1",
+      "name": "Linden Circuit Systems GmbH",
+      "role": "claimant",
+      "type": "company",
+      "goals": [],
+      "constraints": [],
+      "riskAppetite": "medium",
+      "counsel": "",
+      "solvencyNote": "Collection assumptions require review."
+    },
+    {
+      "id": "P2",
+      "name": "Jonas Keller",
+      "role": "respondent",
+      "type": "individual",
+      "goals": [],
+      "constraints": [],
+      "riskAppetite": "medium",
+      "counsel": "",
+      "solvencyNote": "Collection assumptions require review."
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "title": "Authority and forum",
+      "kind": "procedural",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I1.E1",
+          "text": "Whether the GmbH is authorised to proceed and whether a controlling agreement requires arbitration."
+        }
+      ],
+      "reliefSought": "Permit the claim to proceed.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false,
+      "evidenceNeeded": "Complete service agreement, consultancy agreement, articles, shareholder authorisation and deadline chronology."
+    },
+    {
+      "id": "I2",
+      "title": "Director duty and related-party approval",
+      "kind": "claim",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I2.E1",
+          "text": "Whether the director disclosed the conflict and obtained effective approval, and what the group CFO actually knew or could approve."
+        }
+      ],
+      "reliefSought": "Determine liability for unauthorised payments.",
+      "amount": null,
+      "dependsOn": [],
+      "dispositive": false,
+      "evidenceNeeded": "Full CFO correspondence and attachments, conflict disclosure and evidence of any delegated approval authority."
+    },
+    {
+      "id": "I3",
+      "title": "Recoverable loss",
+      "kind": "quantum",
+      "burdenOn": "P1",
+      "elements": [
+        {
+          "id": "I3.E1",
+          "text": "What services were delivered, what they were worth, and whether any loss resulted."
+        }
+      ],
+      "reliefSought": "Award proven loss up to the amount claimed.",
+      "amount": {
+        "amount": 1400000,
+        "currency": "EUR"
+      },
+      "dependsOn": [
+        "I2"
+      ],
+      "dispositive": false,
+      "evidenceNeeded": "Invoices, deliverables, independent market comparables and an explanation of the alleged loss."
+    },
+    {
+      "id": "I4",
+      "title": "Performance bonus",
+      "kind": "counterclaim",
+      "burdenOn": "P2",
+      "elements": [
+        {
+          "id": "I4.E1",
+          "text": "Whether the director satisfied the targets and written confirmation condition."
+        }
+      ],
+      "reliefSought": "Award any earned bonus.",
+      "amount": {
+        "amount": 180000,
+        "currency": "EUR"
+      },
+      "dependsOn": [],
+      "dispositive": false,
+      "evidenceNeeded": "Written performance targets, final results and any bonus confirmation or payment records."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "text": "The CFO saw the July invoice summary and allowed processing within the existing budget.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "text": "The director contends the correspondence disclosed the relationship and approved the engagement. The GmbH disputes both points.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶2",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶3",
+          "relation": "undermines"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶1",
+          "relation": "undermines"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "text": "Whether separate shareholder approval exists remains disputed.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1",
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-01",
+          "anchor": "DOC-01 ¶3",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-05",
+          "anchor": "DOC-05 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "text": "The ledger records EUR 1.4 million in payments across two years.",
+      "status": "agreed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I3.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶1",
+          "relation": "supports"
+        },
+        {
+          "docId": "DOC-03",
+          "anchor": "DOC-03 ¶2",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "text": "The director claims the full EUR 180,000 bonus. The company disputes that the conditions were met.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I4.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶1",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "text": "SYNTHETIC_PRIVATE_FACT_7E83 is a local-only annotation whose origin is disputed.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I2.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-02",
+          "anchor": "DOC-02 ¶1",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "text": "Whether a controlling agreement requires arbitration remains open.",
+      "status": "disputed",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "elements": [
+        "I1.E1"
+      ],
+      "evidence": [
+        {
+          "docId": "DOC-04",
+          "anchor": "DOC-04 ¶2",
+          "relation": "supports"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-01",
+      "title": "CFO email thread",
+      "file": "record/DOC-01.md",
+      "kind": "email",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": ""
+    },
+    {
+      "id": "DOC-02",
+      "title": "CFO email attachment retained locally",
+      "file": "record/DOC-02.md",
+      "kind": "financials",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": "",
+      "localOnly": true
+    },
+    {
+      "id": "DOC-03",
+      "title": "Consultancy payment ledger",
+      "file": "record/DOC-03.md",
+      "kind": "financials",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": ""
+    },
+    {
+      "id": "DOC-04",
+      "title": "Managing director service agreement excerpt",
+      "file": "record/DOC-04.md",
+      "kind": "contract",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": ""
+    },
+    {
+      "id": "DOC-05",
+      "title": "Shareholder minute book extract",
+      "file": "record/DOC-05.md",
+      "kind": "minutes",
+      "producedBy": "P1",
+      "strength": 3,
+      "admissibilityRisk": "none",
+      "note": ""
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "W1",
+      "name": "Mira Rao",
+      "party": "P1",
+      "kind": "fact",
+      "role": "Indian group CFO",
+      "knowsAbout": [
+        "F01",
+        "F02",
+        "F03",
+        "F06"
+      ],
+      "statementDocId": null,
+      "credibilityRisks": []
+    },
+    {
+      "id": "W2",
+      "name": "Jonas Keller",
+      "party": "P2",
+      "kind": "fact",
+      "role": "Former managing director",
+      "knowsAbout": [
+        "F02",
+        "F04",
+        "F05"
+      ],
+      "statementDocId": null,
+      "credibilityRisks": []
+    }
+  ],
+  "offers": [],
+  "budget": {
+    "ourSpentToDate": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "ourCostToCompletion": {
+      "amount": 90000,
+      "currency": "EUR"
+    },
+    "theirEstimatedCostToCompletion": {
+      "amount": 80000,
+      "currency": "EUR"
+    },
+    "tribunalAndInstitutionFees": {
+      "amount": 0,
+      "currency": "EUR"
+    }
+  },
+  "objective": {
+    "question": "Should the GmbH sue or negotiate a resolution that also covers the bonus?",
+    "successDefinition": "Identify evidence gaps and show which assumptions move net recovery."
+  },
+  "runSettings": {
+    "mode": "full",
+    "runs": 2,
+    "parallelRuns": 1,
+    "partySwapCheck": true,
+    "whatIfs": [
+      {
+        "id": "W-no-cfo-email",
+        "label": "CFO email excluded from evidence",
+        "excludeDocs": [
+          "DOC-01"
+        ],
+        "addFacts": [],
+        "pinWitnessPerformance": {},
+        "pinDecisionMakers": []
+      },
+      {
+        "id": "W-disclosed",
+        "label": "CFO expressly told of related-party relationship",
+        "excludeDocs": [],
+        "addFacts": [
+          {
+            "id": "F08",
+            "status": "agreed",
+            "text": "CFO_DISCLOSURE_SCENARIO: Assume the CFO received and acknowledged an express disclosure that the consultant was the director’s relative. No shareholder decision is assumed.",
+            "parties": [
+              "P1",
+              "P2"
+            ],
+            "elements": [
+              "I2.E1"
+            ],
+            "evidence": []
+          }
+        ],
+        "pinWitnessPerformance": {},
+        "pinDecisionMakers": []
+      },
+      {
+        "id": "W-approved",
+        "label": "Shareholders documented approval",
+        "excludeDocs": [],
+        "addFacts": [
+          {
+            "id": "F08",
+            "status": "agreed",
+            "text": "SHAREHOLDER_APPROVAL_SCENARIO: Assume the shareholders signed and retained a resolution approving the disclosed engagement. Its scope and legal effect remain for review.",
+            "parties": [
+              "P1",
+              "P2"
+            ],
+            "elements": [
+              "I1.E1",
+              "I2.E1"
+            ],
+            "evidence": []
+          }
+        ],
+        "pinWitnessPerformance": {},
+        "pinDecisionMakers": []
+      }
+    ],
+    "seed": 42
+  },
+  "settlementScenarios": [
+    {
+      "id": "d05437be-4544-4572-b4cb-74afc2626fc1",
+      "label": "Partial recovery and full bonus (illustrative)",
+      "weight": 0.5,
+      "grossRecovery": 600000,
+      "collectionShare": 0.75,
+      "bonusPayable": 180000,
+      "remainingOwnFees": 90000,
+      "adverseCosts": 0,
+      "collectibleCostRecovery": 30000
+    },
+    {
+      "id": "d05437be-4544-4572-b4cb-74afc2626fc2",
+      "label": "No recovery and full bonus (illustrative)",
+      "weight": 0.5,
+      "grossRecovery": 0,
+      "collectionShare": 0,
+      "bonusPayable": 180000,
+      "remainingOwnFees": 90000,
+      "adverseCosts": 30000,
+      "collectibleCostRecovery": 0
+    }
+  ],
+  "forumReview": {
+    "claimantAuthority": "Provisional claimant: Linden Circuit Systems GmbH. Review representative authority and shareholder resolution.",
+    "clauseScope": "Service agreement excerpt is incomplete. Review the full agreements, scope of any arbitration clause and parties bound.",
+    "relief": "Proven loss on the payments claim. Determine whether the bonus can be heard as a counterclaim.",
+    "deadlines": "Dates and urgency are open for counsel review.",
+    "unresolved": "Confirm forum, who authorised the claim, limitation, and availability of interim relief before filing."
+  },
+  "forumAlternatives": [
+    {
+      "id": "dis",
+      "label": "DIS arbitration",
+      "availabilityAssumption": "Hypothetical only. Assume counsel found a qualifying clause covering both claims. Fees are synthetic.",
+      "forum": {
+        "forumId": "dis-2018",
+        "seat": "Germany",
+        "governingLaw": "German law",
+        "language": "English",
+        "decisionMaker": "sole_arbitrator",
+        "pinnedDecisionMakers": [],
+        "stage": "pre_dispute"
+      },
+      "review": {
+        "claimantAuthority": "Provisional claimant: Linden Circuit Systems GmbH. Review representative authority and shareholder resolution.",
+        "clauseScope": "Hypothetical qualifying DIS clause covering the claims.",
+        "relief": "Proven loss on the payments claim. Determine whether the bonus can be heard as a counterclaim.",
+        "deadlines": "Dates and urgency are open for counsel review.",
+        "unresolved": "Confirm forum, who authorised the claim, limitation, and availability of interim relief before filing."
+      },
+      "budget": {
+        "ourSpentToDate": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "ourCostToCompletion": {
+          "amount": 90000,
+          "currency": "EUR"
+        },
+        "theirEstimatedCostToCompletion": {
+          "amount": 80000,
+          "currency": "EUR"
+        },
+        "tribunalAndInstitutionFees": {
+          "amount": 38000,
+          "currency": "EUR"
+        }
+      },
+      "settlementScenarios": [
+        {
+          "id": "d05437be-4544-4572-b4cb-74afc2626fc1",
+          "label": "Partial recovery and full bonus (illustrative)",
+          "weight": 0.5,
+          "grossRecovery": 600000,
+          "collectionShare": 0.75,
+          "bonusPayable": 180000,
+          "remainingOwnFees": 128000,
+          "adverseCosts": 0,
+          "collectibleCostRecovery": 30000
+        },
+        {
+          "id": "d05437be-4544-4572-b4cb-74afc2626fc2",
+          "label": "No recovery and full bonus (illustrative)",
+          "weight": 0.5,
+          "grossRecovery": 0,
+          "collectionShare": 0,
+          "bonusPayable": 180000,
+          "remainingOwnFees": 128000,
+          "adverseCosts": 30000,
+          "collectibleCostRecovery": 0
+        }
+      ]
+    }
+  ]
+}
