@@ -73,6 +73,50 @@ public struct MatterFolder: Sendable {
         return result
     }
 
+    var localOnlyDocumentIDs: Set<String> { Set(matter.documents.filter { $0.localOnly == true }.map(\.id)) }
+
+    /// The record available to simulated roles. Evidence admissibility is assessed separately.
+    public func modelRecord() -> MatterFolder {
+        let localIDs = localOnlyDocumentIDs
+        var visible = self
+        visible.documents = documents.filter { !localIDs.contains($0.key) }
+        let redactedIDs = Set(visible.matter.documents.filter { !($0.modelRedactions?.isEmpty ?? true) }.map(\.id))
+        for ref in visible.matter.documents {
+            guard let redactions = ref.modelRedactions, !redactions.isEmpty, var doc = visible.documents[ref.id] else { continue }
+            for (number, replacement) in redactions where doc.paragraphs[number] != nil {
+                let safe = replacement.components(separatedBy: .newlines).joined(separator: " ")
+                doc.paragraphs[number] = safe.isEmpty ? "[Redacted]" : safe
+            }
+            doc.raw = (["# \(ref.id) — \(ref.title)"] + doc.paragraphs.keys.sorted().map {
+                "[¶\($0)] \(doc.paragraphs[$0, default: ""])"
+            }).joined(separator: "\n")
+            visible.documents[ref.id] = doc
+        }
+        visible.matter.documents.removeAll { localIDs.contains($0.id) }
+        // A fact summary can quote or paraphrase its source even after the evidence link is removed.
+        let withheld = localIDs.union(redactedIDs)
+        func dependsOnWithheldSource(_ fact: Fact) -> Bool {
+            fact.evidence.contains { link in
+                withheld.contains(link.docId) || Anchors.parse(link.anchor).contains { withheld.contains($0.docId) }
+            }
+        }
+        visible.matter.facts.removeAll(where: dependsOnWithheldSource)
+        for index in visible.matter.runSettings.whatIfs.indices {
+            visible.matter.runSettings.whatIfs[index].addFacts.removeAll(where: dependsOnWithheldSource)
+        }
+        let visibleFacts = Set(visible.matter.facts.map(\.id))
+        for index in visible.matter.witnesses.indices {
+            visible.matter.witnesses[index].knowsAbout.removeAll { !visibleFacts.contains($0) }
+            if let id = visible.matter.witnesses[index].statementDocId, localIDs.contains(id) {
+                visible.matter.witnesses[index].statementDocId = nil
+            }
+        }
+        for index in visible.matter.runSettings.whatIfs.indices {
+            visible.matter.runSettings.whatIfs[index].excludeDocs.removeAll { localIDs.contains($0) }
+        }
+        return visible
+    }
+
     /// Total characters in the record, used to choose between inlining the record and tool access.
     public var recordSize: Int { documents.values.reduce(0) { $0 + $1.raw.count } }
 

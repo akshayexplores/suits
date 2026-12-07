@@ -41,6 +41,9 @@ public enum MatterValidator {
             for ev in fact.evidence {
                 if !docIds.contains(ev.docId) { r.errors.append("\(fact.id): unknown document \(ev.docId)"); continue }
                 guard let a = Anchors.parse(ev.anchor).first else { r.errors.append("\(fact.id): malformed anchor '\(ev.anchor)'"); continue }
+                if a.docId != ev.docId {
+                    r.errors.append("\(fact.id): anchor \(ev.anchor) does not belong to \(ev.docId)")
+                }
                 if f.documents[a.docId]?.paragraphs[a.paragraph] == nil {
                     r.errors.append("\(fact.id): anchor \(ev.anchor) does not exist in the record")
                 }
@@ -50,6 +53,9 @@ public enum MatterValidator {
         for d in m.documents {
             if let doc = f.documents[d.id], doc.paragraphs.isEmpty {
                 r.errors.append("\(d.id) has no [¶N] paragraph markers; it cannot be cited")
+            }
+            for number in (d.modelRedactions ?? [:]).keys where f.documents[d.id]?.paragraphs[number] == nil {
+                r.errors.append("\(d.id): redacted paragraph \(number) is missing")
             }
             if !partyIds.contains(d.producedBy) { r.warnings.append("\(d.id): producedBy '\(d.producedBy)' is not a party") }
         }
@@ -67,6 +73,14 @@ public enum MatterValidator {
         if m.runSettings.runs < 1 { r.errors.append("runSettings.runs must be at least 1") }
         if m.budget.ourCostToCompletion.amount == 0 && m.budget.theirEstimatedCostToCompletion.amount == 0 {
             r.warnings.append("No legal cost estimates: settlement figures will ignore the cost of carrying on (set them under Money and offers)")
+        }
+        if m.requireReviewedPinpoints == true {
+            let pinpoints = m.authorityPinpoints ?? []
+            if pinpoints.isEmpty { r.errors.append("Reviewed pinpoints are required, but none have been added.") }
+            if Set(pinpoints.map(\.id)).count != pinpoints.count { r.errors.append("Duplicate authority pinpoint IDs.") }
+            for point in pinpoints where !point.resolves(in: f.authorities) {
+                r.errors.append("\(point.id): select a source and enter a locator, exact passage, proposition and reviewer.")
+            }
         }
         if f.authorities.isEmpty { r.warnings.append("No authorities supplied: agents may not cite any case or statute by name") }
         if f.recordSize > 600_000 { r.warnings.append("Record is \(f.recordSize / 1000)k characters; prompts may exceed the model's context") }

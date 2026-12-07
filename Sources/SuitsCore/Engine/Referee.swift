@@ -66,12 +66,33 @@ public struct Referee: Sendable {
             case .fact:
                 if !folder.matter.facts.contains(where: { $0.id == c.ref }) { reasons.append("Unknown fact \(c.ref)") }
             case .authority:
-                if !authorityIsVerified(c.ref) { reasons.append("Unverified authority '\(c.ref)'") }
+                if folder.matter.requireReviewedPinpoints == true {
+                    guard let point = folder.matter.authorityPinpoints?.first(where: { $0.id == c.ref }),
+                          point.resolves(in: folder.authorities) else {
+                        reasons.append("Unreviewed authority pinpoint '\(c.ref)'")
+                        continue
+                    }
+                    if let quote = c.quote, !quote.isEmpty,
+                       !Anchors.normalise(point.passage).contains(Anchors.normalise(quote)) {
+                        reasons.append("Quote does not appear in reviewed pinpoint '\(c.ref)'")
+                    }
+                } else if !authorityIsVerified(c.ref) {
+                    reasons.append("Unverified authority '\(c.ref)'")
+                }
             }
         }
         // Case names or statutes in the text that are not in the Authorities folder.
-        for name in authorityMentions(text) where !authorityIsVerified(name) {
-            reasons.append("Unverified authority in text '\(name)'")
+        for name in authorityMentions(text) {
+            if !authorityIsVerified(name) {
+                reasons.append("Unverified authority in text '\(name)'")
+            } else if folder.matter.requireReviewedPinpoints == true {
+                let cited = Set(cites.filter { $0.kind == .authority }.map(\.ref))
+                let supporting = (folder.matter.authorityPinpoints ?? []).contains { point in
+                    cited.contains(point.id) && point.resolves(in: folder.authorities)
+                        && Anchors.normalise(point.source + " " + point.passage).contains(Anchors.normalise(name))
+                }
+                if !supporting { reasons.append("Named authority lacks a matching reviewed pinpoint '\(name)'") }
+            }
         }
         return Verdict(citations: cites, strikeReasons: Array(Set(reasons)).sorted())
     }

@@ -11,10 +11,17 @@ public struct ReportWriter: Sendable {
     public let log: AIUseLog?
     public let models: ModelPlan
     public let narrative: Bool
+    private let withheldDocumentIDs: Set<String>
+    private let requiredInputToken: String?
+    private let requiresMatchingInputs: Bool
 
     public init(folder: MatterFolder, forum: ForumProfile, runsDir: URL, backend: LLMBackend?, log: AIUseLog?,
                 models: ModelPlan = .standard, narrative: Bool = true) {
-        self.folder = folder; self.forum = forum; self.runsDir = runsDir; self.backend = backend
+        self.withheldDocumentIDs = folder.localOnlyDocumentIDs
+        self.requiresMatchingInputs = (!folder.matter.supervision.fictional && !folder.matter.supervision.publicRecord)
+            || folder.matter.documents.contains { !($0.modelRedactions?.isEmpty ?? true) }
+        self.requiredInputToken = (try? TransmissionReview(folder: folder))?.token
+        self.folder = folder.modelRecord(); self.forum = forum; self.runsDir = runsDir; self.backend = backend
         self.log = log; self.models = models; self.narrative = narrative
     }
 
@@ -43,6 +50,16 @@ public struct ReportWriter: Sendable {
             }
             return RunFiles(outcome: fixed, args: args, moves: moves)
         }
+    }
+
+    private func permitsModelAnalysis(_ runs: [RunFiles]) -> Bool {
+        if requiresMatchingInputs {
+            guard let requiredInputToken, !runs.isEmpty,
+                  runs.allSatisfy({ $0.outcome.modelInputToken == requiredInputToken }) else { return false }
+        }
+        return withheldDocumentIDs.isEmpty || (!runs.isEmpty && runs.allSatisfy {
+            withheldDocumentIDs.isSubset(of: $0.outcome.withheldDocumentIDs ?? [])
+        })
     }
 
     // MARK: Vulnerability consolidation
@@ -92,7 +109,8 @@ public struct ReportWriter: Sendable {
     public func write() async throws -> Result {
         let runs = loadRuns()
         guard !runs.isEmpty else { throw RecordError.badMatter("no completed runs in \(runsDir.lastPathComponent)") }
-        let (outcomes, merged) = await consolidate(runs.map(\.outcome))
+        let currentPolicy = permitsModelAnalysis(runs)
+        let (outcomes, merged) = currentPolicy ? await consolidate(runs.map(\.outcome)) : (runs.map(\.outcome), [:])
         let base = outcomes.filter { $0.config.whatIfId == nil }
         let agg = DecisionAnalysis.aggregate(matter: matter, forum: forum, outcomes: base.isEmpty ? outcomes : base)
         var whatIfs: [(WhatIf, Aggregate)] = []
@@ -109,7 +127,7 @@ public struct ReportWriter: Sendable {
         for (w, a) in whatIfs { try enc.encode(a).write(to: reportDir.appendingPathComponent("aggregate-\(w.id).json")) }
 
         var memo = Memo(matter: matter, forum: forum, agg: agg, runs: runs, whatIfs: whatIfs).render()
-        if narrative, let backend {
+        if currentPolicy, narrative, let backend {
             if let text = await narrativeSummary(agg, backend: backend) {
                 memo = memo.replacingOccurrences(of: Memo.narrativeSlot, with: """
                 ## Reading of the results
@@ -190,6 +208,16 @@ struct Memo {
         else { s.append("> Prepared at the direction of \(matter.supervision.supervisingLawyer.isEmpty ? "counsel" : matter.supervision.supervisingLawyer). Privileged and confidential: prepared in anticipation of litigation.") }
         s.append("**Question:** \(matter.objective.question)\n**Success means:** \(matter.objective.successDefinition)")
 
+        if let review = matter.forumReview {
+            var entries = ["## Forum review"]
+            for (label, value) in [("Claimant and authority", review.claimantAuthority),
+                                   ("Dispute clause", review.clauseScope), ("Relief", review.relief),
+                                   ("Deadlines", review.deadlines), ("Open questions", review.unresolved)]
+                where !value.isEmpty {
+                entries.append("- **\(label)** — \(value)")
+            }
+            if entries.count > 1 { s.append(entries.joined(separator: "\n")) }
+        }
         s.append(bottomLine())
         s.append(Self.narrativeSlot)
         s.append(issues())
@@ -197,6 +225,17 @@ struct Memo {
         s.append(moneySection())
         s.append(tree())
         s.append(settlement())
+        if let scenarios = matter.settlementScenarios, !scenarios.isEmpty {
+            s.append("## Counsel’s settlement worksheet\n")
+            for scenario in scenarios {
+                s.append("- \(scenario.label): weight \(scenario.weight), gross \(money(scenario.grossRecovery)), collection share \(scenario.collectionShare), bonus \(money(scenario.bonusPayable)), future fees \(money(scenario.remainingOwnFees)), adverse costs \(money(scenario.adverseCosts)), collectible costs \(money(scenario.collectibleCostRecovery)), net \(money(scenario.net)).")
+            }
+            if let expected = SettlementScenario.expectedNet(scenarios) {
+                s.append("\nWeighted net before discounting: **\(money(expected))**.")
+            } else {
+                s.append("\nWeighted net unavailable. Use nonnegative amounts, shares from 0 to 1, and weights that sum to 1.")
+            }
+        }
         if !agg.offerEffects.isEmpty { s.append(offers()) }
         s.append(vulnerabilities())
         s.append(playbook())
@@ -255,6 +294,31 @@ struct Memo {
         for i in agg.issueStrength {
             let won = i.decidedRuns == 0 && (i.notReachedRuns ?? 0) > 0 ? "did not arise" : range(i.share, i.low, i.high)
             l.append("| \(i.issueId) \(i.title) | \(i.kind.rawValue) | \(won) | \(i.decidedRuns)\(i.shadowRuns > 0 ? " + \(i.shadowRuns) shadow" : "") | \(pct(i.unanimityRate)) | \(i.partySwapFlips) |")
+        }
+        let baseline = runs.filter { $0.outcome.config.whatIfId == nil && $0.outcome.endReason != .aborted }
+        for issue in matter.issues {
+            l += ["", "### \(issue.id) \(issue.title)"]
+            if let assessment = issue.counselAssessment, !assessment.isEmpty { l.append("- Counsel assessment — \(assessment)") }
+            if let missing = issue.evidenceNeeded, !missing.isEmpty { l.append("- Evidence needed — \(missing)") }
+            let elementIDs = Set(issue.elements.map(\.id))
+            let anchors = Set(matter.facts.filter { !elementIDs.isDisjoint(with: $0.elements) }.flatMap {
+                $0.evidence.map(\.anchor)
+            })
+            if !anchors.isEmpty { l.append("- Record passages — " + anchors.sorted().joined(separator: ", ")) }
+            for party in matter.parties where party.role != .thirdParty {
+                let candidates = baseline.flatMap { run in
+                    run.args.filter { $0.issueId == issue.id && $0.side == party.id && $0.status != .defeated }
+                }
+                if let argument = candidates.first(where: \.decisive) ?? candidates.first {
+                    let sources = argument.citations.map(\.ref).joined(separator: ", ")
+                    l.append("- \(party.name) — \(argument.decisive ? "Decisive in a simulated run" : "Example simulated argument"): \(argument.summary) \(sources.isEmpty ? "" : "(\(sources))")")
+                }
+            }
+            for (variant, aggregate) in whatIfs {
+                if let finding = aggregate.issueStrength.first(where: { $0.issueId == issue.id }), finding.decidedRuns > 0 {
+                    l.append("- \(variant.label) — our side prevailed in \(finding.ourWins) of \(finding.decidedRuns) simulated findings.")
+                }
+            }
         }
         let notes = agg.issueStrength.filter { !$0.sensitivityNote.isEmpty }.map { "\($0.issueId): \($0.sensitivityNote)" }
         if !notes.isEmpty { l.append(""); l += notes.map { "- \($0)" } }
@@ -454,6 +518,9 @@ extension ReportWriter {
     /// Explains a finished batch of results to someone with no legal training, and saves it as plain-summary.md.
     /// Uses only the computed figures; the text is model-written and labelled as such in the app.
     public func explainPlainly(_ agg: Aggregate) async throws -> String {
+        guard permitsModelAnalysis(loadRuns()) else {
+            throw RecordError.badMatter("Run the matter again under the current local-only document settings before requesting an explanation.")
+        }
         guard let backend else { throw LLMError.badOutput("no model backend") }
         let enc = JSONEncoder()
         enc.outputFormatting = [.sortedKeys]

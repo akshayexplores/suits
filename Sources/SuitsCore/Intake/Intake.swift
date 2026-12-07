@@ -183,6 +183,10 @@ public enum RecordImporter {
 
     /// Imports a file into the matter folder's record and returns the document entry to add to matter.json.
     public static func importFile(_ url: URL, into folder: URL, id: String, producedBy: String) throws -> (DocumentRef, Int) {
+        let ext = url.pathExtension.lowercased()
+        if ext == "eml" || ext == "csv" {
+            return try importNative(url, into: folder, id: id, producedBy: producedBy, ext: ext)
+        }
         let text = try text(of: url)
         let title = url.deletingPathExtension().lastPathComponent
         var ref = DocumentRef.blank(id: id, title: title, producedBy: producedBy)
@@ -192,6 +196,40 @@ public enum RecordImporter {
         try FileManager.default.createDirectory(at: folder.appendingPathComponent("record"), withIntermediateDirectories: true)
         try md.write(to: folder.appendingPathComponent(ref.file), atomically: true, encoding: .utf8)
         return (ref, MatterFolder.paragraphs(md).count)
+    }
+
+    private static func importNative(_ url: URL, into folder: URL, id: String, producedBy: String,
+                                     ext: String) throws -> (DocumentRef, Int) {
+        let data = try Data(contentsOf: url)
+        let entries: [String]
+        let warning: String?
+        if ext == "eml" {
+            entries = try NativeEvidence.email(data)
+            warning = nil
+        } else {
+            (entries, warning) = try NativeEvidence.ledger(data)
+        }
+        let title = NativeEvidence.oneLine(url.deletingPathExtension().lastPathComponent)
+        var ref = DocumentRef.blank(id: id, title: title, producedBy: producedBy)
+        ref.kind = ext == "eml" ? "email" : "financials"
+        ref.localOnly = true
+        ref.note = warning ?? ""
+        let originalDir = folder.appendingPathComponent("originals")
+        let original = originalDir.appendingPathComponent("\(id).\(ext)")
+        let record = folder.appendingPathComponent(ref.file)
+        let fm = FileManager.default
+        try fm.createDirectory(at: originalDir, withIntermediateDirectories: true)
+        try fm.createDirectory(at: record.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try data.write(to: original, options: .withoutOverwriting)
+        do {
+            let numbered = entries.enumerated().map { "[¶\($0.offset + 1)] \(NativeEvidence.oneLine($0.element))" }
+            let markdown = (["# \(id) — \(title)", ""] + numbered + [""]).joined(separator: "\n")
+            try Data(markdown.utf8).write(to: record, options: .withoutOverwriting)
+        } catch {
+            try? fm.removeItem(at: original)
+            throw error
+        }
+        return (ref, entries.count)
     }
 
     static func guessKind(_ name: String) -> String {

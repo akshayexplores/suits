@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import UniformTypeIdentifiers
 import SuitsCore
 
 // MARK: - Matter
@@ -39,6 +40,10 @@ struct OverviewStep: View {
 struct ForumStep: View {
     @ObservedObject var model: MatterModel
     var forum: ForumProfile? { ForumCatalog.profile(model.matter.forum.forumId) }
+    var review: Binding<ForumReview> {
+        Binding(get: { model.matter.forumReview ?? ForumReview() },
+                set: { model.matter.forumReview = $0 })
+    }
     var body: some View {
         StepPage(step: .forum, form: true) { Form {
             Section("Forum") {
@@ -60,6 +65,14 @@ struct ForumStep: View {
                     Text("Evidence").tag("evidence")
                     Text("Before the hearing").tag("pre_hearing")
                 }
+            }
+            ForumAlternativesEditor(model: model)
+            Section("Forum review with counsel") {
+                TextField("Claimant and authority to proceed", text: review.claimantAuthority, axis: .vertical)
+                TextField("Dispute clause and parties it binds", text: review.clauseScope, axis: .vertical)
+                TextField("Relief sought in this forum", text: review.relief, axis: .vertical)
+                TextField("Deadlines and interim needs", text: review.deadlines, axis: .vertical)
+                TextField("Questions still open", text: review.unresolved, axis: .vertical)
             }
             if let forum {
                 if !forum.plainSummary.isEmpty {
@@ -95,6 +108,75 @@ struct ForumStep: View {
         .onAppear { Snapshots.setForum = { model.matter.forum.forumId = $0 } }
         .onChange(of: model.matter.forum.forumId) { _, id in
             if let f = ForumCatalog.profile(id) { model.matter.forum.decisionMaker = f.fittingDecisionMaker(model.matter.forum.decisionMaker) }
+        }
+    }
+}
+
+private struct ForumAlternativesEditor: View {
+    @ObservedObject var model: MatterModel
+    @StateObject private var status = Local("")
+    @StateObject private var running = Local(false)
+
+    private var alternatives: Binding<[ForumAlternative]> {
+        Binding(get: { model.matter.forumAlternatives ?? [] }, set: { model.matter.forumAlternatives = $0 })
+    }
+
+    var body: some View {
+        Section("Compare forums for the same claims") {
+            ForEach(alternatives) { $alternative in
+                DisclosureGroup(alternative.label) {
+                    TextField("Branch name", text: $alternative.label)
+                    Picker("Forum", selection: $alternative.forum.forumId) {
+                        ForEach(ForumCatalog.all, id: \.id) { forum in Text(forum.name).tag(forum.id) }
+                    }
+                    .onChange(of: alternative.forum.forumId) { _, id in
+                        if let forum = ForumCatalog.profile(id) {
+                            alternative.forum.decisionMaker = forum.fittingDecisionMaker(alternative.forum.decisionMaker)
+                        }
+                    }
+                    TextField("Seat or court", text: $alternative.forum.seat)
+                    TextField("Governing law", text: $alternative.forum.governingLaw)
+                    TextField("Why available, or what the hypothetical assumes",
+                              text: $alternative.availabilityAssumption, axis: .vertical)
+                    AmountField(title: "Remaining own fees", amount: $alternative.budget.ourCostToCompletion.amount,
+                                currency: model.matter.currency)
+                    AmountField(title: "Remaining opponent fees", amount: $alternative.budget.theirEstimatedCostToCompletion.amount,
+                                currency: model.matter.currency)
+                    AmountField(title: "Institution and tribunal fees", amount: $alternative.budget.tribunalAndInstitutionFees.amount,
+                                currency: model.matter.currency)
+                    Button("Remove alternative", role: .destructive) {
+                        alternatives.wrappedValue.removeAll { $0.id == alternative.id }
+                    }
+                }
+            }
+            Button("Add forum alternative") {
+                let matter = model.matter
+                alternatives.wrappedValue.append(ForumAlternative(
+                    id: UUID().uuidString.lowercased(), label: "Alternative forum", availabilityAssumption: "",
+                    forum: matter.forum, review: nil, budget: matter.budget, settlementScenarios: nil
+                ))
+            }
+            if !alternatives.wrappedValue.isEmpty {
+                Button("Compare offline") {
+                    model.save()
+                    let url = model.folder
+                    running.value = true
+                    status.value = ""
+                    Task {
+                        defer { running.value = false }
+                        do {
+                            let folder = try MatterFolder.load(url)
+                            let out = url.appendingPathComponent("comparisons").appendingPathComponent(UUID().uuidString)
+                            let summary = try await ForumComparison.runOffline(folder: folder, output: out)
+                            status.value = "Comparison saved: " + out.path
+                            NSWorkspace.shared.open(summary)
+                        } catch { status.value = String(describing: error) }
+                    }
+                }
+                .disabled(running.value)
+                if running.value { ProgressView().controlSize(.small) }
+            }
+            if !status.value.isEmpty { Text(status.value).textSelection(.enabled) }
         }
     }
 }
@@ -183,6 +265,22 @@ struct IssueEditor: View {
                     issue.elements.append(Element(id: Ids.next("\(issue.id).E", issue.elements.map(\.id)), text: ""))
                 }
             } header: { HelpLabel("Elements to be proved", "elements") }
+            Section("Counsel’s issue assessment") {
+                TextField("Assessment", text: $issue.counselAssessment.orEmpty, axis: .vertical)
+                TextField("Evidence still needed", text: $issue.evidenceNeeded.orEmpty, axis: .vertical)
+            }
+            Section("Facts and source passages") {
+                let elements = Set(issue.elements.map(\.id))
+                ForEach(model.matter.facts.filter { !elements.isDisjoint(with: $0.elements) }) { fact in
+                    DisclosureGroup("\(fact.id) · \(fact.status.rawValue.capitalized)") {
+                        Text(fact.text)
+                        ForEach(Array(fact.evidence.enumerated()), id: \.offset) { _, link in
+                            LabeledContent(link.anchor, value: model.paragraphText(link.anchor) ?? "Passage unavailable")
+                                .textSelection(.enabled)
+                        }
+                    }
+                }
+            }
         }
         .formStyle(.grouped)
     }
@@ -236,7 +334,7 @@ struct DocumentsStep: View {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
-        panel.allowedContentTypes = [.pdf, .rtf, .plainText, .text, .html, .init(filenameExtension: "docx")!, .init(filenameExtension: "md")!]
+        panel.allowedContentTypes = [.pdf, .rtf, .plainText, .text, .html, .init(filenameExtension: "docx")!, .init(filenameExtension: "md")!] + ["eml", "csv"].compactMap { UTType(filenameExtension: $0) }
         if panel.runModal() == .OK {
             problems.value = model.importDocuments(panel.urls)
             selection.value = model.matter.documents.last?.id
@@ -265,20 +363,43 @@ struct DocumentEditor: View {
                     Text("None").tag(AdmissibilityRisk.none); Text("Low").tag(AdmissibilityRisk.low)
                     Text("Medium").tag(AdmissibilityRisk.medium); Text("High").tag(AdmissibilityRisk.high)
                 } label: { HelpLabel("Risk it is excluded from evidence", "admissibility") }
+                Toggle("Keep document local", isOn: Binding(
+                    get: { doc.localOnly == true },
+                    set: { doc.localOnly = $0 }
+                ))
                 TextField("Note", text: $doc.note, axis: .vertical)
             }
             .formStyle(.grouped)
             .frame(height: 330)
             Divider()
-            Text("Record text as the agents see it").font(.caption).foregroundStyle(.secondary)
+            Text("Local source text and model redactions").font(.caption).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.top, 6)
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
                     let paras = model.documents[doc.id]?.paragraphs ?? [:]
                     ForEach(paras.keys.sorted(), id: \.self) { n in
-                        HStack(alignment: .top) {
-                            Text("¶\(n)").font(.caption.monospaced()).foregroundStyle(.secondary).frame(width: 36, alignment: .trailing)
-                            Text(paras[n] ?? "").textSelection(.enabled)
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(alignment: .top) {
+                                Text("¶\(n)").font(.caption.monospaced()).foregroundStyle(.secondary)
+                                    .frame(width: 36, alignment: .leading)
+                                Text(paras[n] ?? "").textSelection(.enabled)
+                            }
+                            if doc.localOnly != true {
+                                Toggle("Redact paragraph from model input", isOn: Binding(
+                                    get: { doc.modelRedactions?[n] != nil },
+                                    set: { on in
+                                        var redactions = doc.modelRedactions ?? [:]
+                                        redactions[n] = on ? "" : nil
+                                        doc.modelRedactions = redactions.isEmpty ? nil : redactions
+                                    }
+                                ))
+                                if doc.modelRedactions?[n] != nil {
+                                    TextField("Optional safe replacement", text: Binding(
+                                        get: { doc.modelRedactions?[n] ?? "" },
+                                        set: { doc.modelRedactions?[n] = $0 }
+                                    ))
+                                }
+                            }
                         }
                     }
                 }
@@ -337,8 +458,14 @@ struct FactEditor: View {
                             Spacer()
                             Button { fact.evidence.remove(at: idx) } label: { Image(systemName: "minus.circle") }.buttonStyle(.borderless)
                         }
-                        Text(model.paragraphText(e.anchor) ?? "This paragraph does not exist in the record.")
-                            .font(.caption).foregroundStyle(model.paragraphText(e.anchor) == nil ? .red : .secondary).lineLimit(3)
+                        DisclosureGroup("Read source paragraph") {
+                            if let paragraph = model.paragraphText(e.anchor) {
+                                Text(paragraph).textSelection(.enabled)
+                            } else {
+                                Text("This paragraph does not exist in the record.").foregroundStyle(.red)
+                            }
+                        }
+                        .font(.caption)
                     }
                 }
                 HStack {
@@ -428,6 +555,10 @@ struct CostRecoveryRow: View {
 struct MoneyStep: View {
     @ObservedObject var model: MatterModel
     var cur: String { model.matter.currency }
+    var scenarios: Binding<[SettlementScenario]> {
+        Binding(get: { model.matter.settlementScenarios ?? [] },
+                set: { model.matter.settlementScenarios = $0 })
+    }
     var body: some View {
         StepPage(step: .money, form: true) { Form {
             Section("Stakes") {
@@ -441,6 +572,30 @@ struct MoneyStep: View {
                 AmountField(title: "Tribunal and institution fees to finish (both sides)", amount: $model.matter.budget.tribunalAndInstitutionFees.amount, currency: cur)
                 CostRecoveryRow(model: model)
             } header: { HelpLabel("Costs", "costs") } footer: { Text("Used to work out costs shifting and the value of carrying on versus settling.") }
+            Section("Counsel’s settlement worksheet") {
+                ForEach(scenarios) { $scenario in
+                    DisclosureGroup(scenario.label.isEmpty ? "Untitled outcome" : scenario.label) {
+                        TextField("Outcome", text: $scenario.label)
+                        TextField("Weight (0–1)", value: $scenario.weight, format: .number)
+                        TextField("Collection share (0–1)", value: $scenario.collectionShare, format: .number)
+                        AmountField(title: "Gross recovery", amount: $scenario.grossRecovery, currency: cur)
+                        AmountField(title: "Bonus payable", amount: $scenario.bonusPayable, currency: cur)
+                        AmountField(title: "Remaining own fees", amount: $scenario.remainingOwnFees, currency: cur)
+                        AmountField(title: "Adverse costs", amount: $scenario.adverseCosts, currency: cur)
+                        AmountField(title: "Collectible cost recovery", amount: $scenario.collectibleCostRecovery, currency: cur)
+                        Button("Remove outcome", role: .destructive) {
+                            scenarios.wrappedValue.removeAll { $0.id == scenario.id }
+                        }
+                    }
+                }
+                Button("Add outcome") { scenarios.wrappedValue.append(SettlementScenario()) }
+                if let value = SettlementScenario.expectedNet(scenarios.wrappedValue) {
+                    LabeledContent("Weighted net before discounting", value: value.formatted(.currency(code: cur)))
+                } else if !scenarios.wrappedValue.isEmpty {
+                    Text("Use nonnegative amounts and shares from 0 to 1. Outcome weights must sum to 1.")
+                        .foregroundStyle(.secondary)
+                }
+            }
             // One section per offer, so each field gets a full row.
             ForEach($model.matter.offers) { $o in
                 Section {

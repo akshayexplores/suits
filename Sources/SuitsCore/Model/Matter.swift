@@ -64,6 +64,16 @@ public struct DecisionMakerProfile: Codable, Hashable, Sendable {
     public var temperament: String     // "textualist" | "commercial" | "procedural" | "claimant_leaning" | "respondent_leaning"
 }
 
+public struct ForumReview: Codable, Sendable {
+    public var claimantAuthority = ""
+    public var clauseScope = ""
+    public var relief = ""
+    public var deadlines = ""
+    public var unresolved = ""
+
+    public init() {}
+}
+
 public struct ForumSelection: Codable, Sendable {
     public var forumId: String         // key into ForumCatalog, e.g. "icc-2021"
     public var seat: String
@@ -113,6 +123,8 @@ public struct Element: Codable, Sendable {
 public struct Issue: Codable, Sendable {
     public var id: String              // "I1"
     public var title: String
+    public var counselAssessment: String? = nil
+    public var evidenceNeeded: String? = nil
     public var kind: IssueKind
     /// Party that bears the burden of proof on this issue.
     public var burdenOn: String
@@ -163,6 +175,10 @@ public struct DocumentRef: Codable, Sendable {
     public var date: String?
     public var producedBy: String      // party id
     public var strength: Int           // 1 (weak) ... 5 (strong), the team's own rating
+    /// Keep this document in the local record but exclude it from model input.
+    public var localOnly: Bool? = nil
+    /// Paragraphs replaced in the model view. An empty replacement removes the text.
+    public var modelRedactions: [Int: String]? = nil
     public var admissibilityRisk: AdmissibilityRisk
     public var note: String
 }
@@ -240,6 +256,10 @@ public struct Matter: Codable, Sendable {
     public var title: String
     public var supervision: Supervision
     public var forum: ForumSelection
+    public var forumReview: ForumReview? = nil
+    public var forumAlternatives: [ForumAlternative]? = nil
+    public var authorityPinpoints: [AuthorityPinpoint]? = nil
+    public var requireReviewedPinpoints: Bool? = nil
     public var ourSide: String
     public var amountInDispute: Money
     public var parties: [Party]
@@ -248,6 +268,7 @@ public struct Matter: Codable, Sendable {
     public var documents: [DocumentRef]
     public var witnesses: [Witness]
     public var offers: [Offer]
+    public var settlementScenarios: [SettlementScenario]? = nil
     public var budget: Budget
     public var objective: Objective
     public var runSettings: RunSettings

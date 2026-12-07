@@ -218,6 +218,8 @@ public struct CostsAllocation: Codable, Sendable {
 }
 
 public struct RunOutcome: Codable, Sendable {
+    public var modelInputToken: String? = nil
+    public var withheldDocumentIDs: Set<String>? = nil
     public var runIndex: Int
     public var config: RunConfig
     public var endedAt: PhaseKind

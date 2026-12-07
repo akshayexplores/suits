@@ -107,6 +107,12 @@ public struct Prompts: Sendable {
         s += "\n## AUTHORITIES\n"
         s += folder.authorities.isEmpty ? "None supplied. Do not cite any case or statute by name.\n"
             : folder.authorities.map { "### \($0.key)\n\($0.value)" }.joined(separator: "\n\n") + "\n"
+        if matter.requireReviewedPinpoints == true {
+            s += "\n## REVIEWED PINPOINTS\nUse a pinpoint ID as the authority citation ref. Quote only from its passage, and distinguish the reviewed proposition from any inference.\n"
+            for point in matter.authorityPinpoints ?? [] where point.resolves(in: folder.authorities) {
+                s += "- \(point.id) (\(point.source), \(point.locator)) — \(point.proposition)\n  Passage: \(point.passage)\n"
+            }
+        }
         if !excluded.isEmpty {
             s += "\n## EXCLUDED DOCUMENTS\nThese documents have been excluded from evidence and must not be relied on: \(excluded.sorted().joined(separator: ", ")).\n"
         }

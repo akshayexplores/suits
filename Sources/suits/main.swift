@@ -6,6 +6,9 @@ import SuitsCore
 let usage = """
 usage:
   suits validate <matter-folder>
+  suits preview <matter-folder>                show reviewable inputs and approval token
+  suits approve <matter-folder> TOKEN          approve the reviewed snapshot for Claude
+  suits compare <matter-folder> --mock --out DIR  simulate configured forum alternatives offline
   suits check                                  show the Claude CLI and its sign-in
   suits run <matter-folder> [options]          simulate and write the report
       --mock            offline backend (no model calls; results are meaningless)
@@ -19,7 +22,7 @@ usage:
       --out DIR         output folder (default: <matter>/runs/<timestamp>)
   suits report <matter-folder> <runs-folder> [--mock] [--no-narrative]
   suits import <matter-folder> FILE... [--by P1|P2]
-                                               add documents (PDF, Word, text, Markdown, HTML) to the
+                                               add documents (EML, CSV, PDF, Word, text, Markdown, HTML) to the
                                                record; creates the folder if needed. Default: our side
   suits draft <new-folder> --text FILE [--side claimant|respondent] [--fictional] [--mock]
                                                draft a matter from a plain description, as the app's
@@ -69,6 +72,21 @@ case "validate":
     print("  forum \(forum.name); \(m.parties.count) parties, \(m.issues.count) issues, \(m.facts.count) facts, \(m.documents.count) documents (\(folder.recordSize / 1000)k chars), \(m.witnesses.count) witnesses, \(folder.authorities.count) authorities")
     print("  runs \(m.runSettings.runs) × \(1 + m.runSettings.whatIfs.count) scenarios, \(m.runSettings.mode.rawValue) mode")
 
+case "preview", "approve":
+    guard args.count >= 2 else { fail(usage) }
+    let (folder, _) = loadFolder(args[1])
+    do {
+        if command == "preview" {
+            let review = try TransmissionReview(folder: folder)
+            print(review.preview)
+            print("\nApproval token: \(review.token)")
+        } else {
+            guard args.count == 3 else { fail(usage) }
+            try TransmissionReview.approve(args[2], for: folder)
+            print("Current model inputs approved.")
+        }
+    } catch { fail("\(error)") }
+
 case "check":
     do {
         let cli = try ClaudeCLIBackend()
@@ -92,6 +110,9 @@ case "run":
     if args.contains("--no-whatifs") { folder.matter.runSettings.whatIfs = [] }
     validateOrExit(folder)
 
+    if !mock {
+        do { try TransmissionReview.requireApproval(for: folder) } catch { fail("\(error)") }
+    }
     let backend = await makeBackend(mock: mock)
     if let cli = backend as? ClaudeCLIBackend {
         let problems = ComplianceGate.check(folder.matter, auth: await cli.authStatus(), apiKey: cli.bare)
@@ -135,6 +156,7 @@ case "import":
             let (ref, count) = try RecordImporter.importFile(URL(fileURLWithPath: path), into: url, id: id, producedBy: by)
             m.documents.append(ref)
             print("\(id): \(ref.title) (\(count) paragraphs)")
+            if !ref.note.isEmpty { print("  warning: \(ref.note)") }
             if count == 0 { problems += 1; print("  warning: no paragraphs found") }
         } catch { problems += 1; print("error: \(path): \(error)") }
     }
@@ -149,18 +171,36 @@ case "draft":
     var m = (try? MatterFolder.load(url))?.matter
         ?? Matter.blank(id: url.lastPathComponent.lowercased().replacingOccurrences(of: " ", with: "-"), title: "Draft")
     if args.contains("--fictional") { m.supervision.fictional = true }
-    let backend = await makeBackend(mock: args.contains("--mock"))
+    let mock = args.contains("--mock")
+    let hint = value(args, "--side") ?? ""
+    let descriptionInput = "Side: \(hint)\n\n" + text
+    let descriptionToken = TransmissionReview.digest(descriptionInput)
+    if args.contains("--review-description") {
+        print(descriptionInput)
+        print("\nDescription token: \(descriptionToken)")
+        exit(0)
+    }
+    let existing = try? MatterFolder.load(url)
+    if !mock {
+        guard value(args, "--approve-description") == descriptionToken else {
+            fail("Review the description with --review-description, then pass its token to --approve-description.")
+        }
+        if let existing {
+            do { try TransmissionReview.requireApproval(for: existing) } catch { fail("\(error)") }
+        }
+    }
+    let backend = await makeBackend(mock: mock)
     if let cli = backend as? ClaudeCLIBackend {
         let problems = ComplianceGate.check(m, auth: await cli.authStatus(), apiKey: cli.bare)
         if !problems.isEmpty { fail("Refusing to draft:\n- " + problems.joined(separator: "\n- ")) }
     }
-    let existing = (try? MatterFolder.load(url)).map { ($0.recordText(), $0.authorities) } ?? ("", [:])
+    let visible = existing?.modelRecord()
     let log = AIUseLog(url: url.appendingPathComponent("intake_ai_use_log.jsonl"), backendName: backend.name)
     let started = Date()
     do {
         let d = try await IntakeAssistant(backend: backend, log: log)
-            .draft(description: text, ourSideHint: value(args, "--side") ?? "", record: existing.0,
-                   packs: IntakeAssistant.packText(installed: existing.1))
+            .draft(description: text, ourSideHint: hint, record: visible?.recordText() ?? "",
+                   packs: IntakeAssistant.packText(installed: visible?.authorities ?? [:]))
         IntakeAssistant.apply(d, to: &m)
         try MatterStore.save(m, to: url)
         IntakeAssistant.installPacks(for: m, in: url)
@@ -172,11 +212,28 @@ case "draft":
         print("Model calls: \(log.calls), cost $\(String(format: "%.2f", log.costUSD))")
     } catch { fail("Draft failed: \(error)") }
 
+case "compare":
+    guard args.count >= 2, args.contains("--mock"), let path = value(args, "--out") else { fail(usage) }
+    let (folder, _) = loadFolder(args[1])
+    let out = URL(fileURLWithPath: path)
+    do {
+        let summary = try await ForumComparison.runOffline(folder: folder, output: out)
+        print("Comparison: \(summary.path)")
+    } catch { fail("Comparison failed: \(error)") }
+
 case "report":
     guard args.count >= 3 else { fail(usage) }
     let (folder, forum) = loadFolder(args[1])
     let out = URL(fileURLWithPath: args[2])
-    let backend = await makeBackend(mock: args.contains("--mock"))
+    let mock = args.contains("--mock")
+    if !mock {
+        do { try TransmissionReview.requireApproval(for: folder) } catch { fail("\(error)") }
+    }
+    let backend = await makeBackend(mock: mock)
+    if let cli = backend as? ClaudeCLIBackend {
+        let problems = ComplianceGate.check(folder.matter, auth: await cli.authStatus(), apiKey: cli.bare)
+        if !problems.isEmpty { fail(problems.joined(separator: "\n")) }
+    }
     let log = AIUseLog(url: out.appendingPathComponent("ai_use_log.jsonl"), backendName: backend.name)
     do {
         let r = try await ReportWriter(folder: folder, forum: forum, runsDir: out, backend: backend, log: log,

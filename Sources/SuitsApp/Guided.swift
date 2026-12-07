@@ -113,7 +113,9 @@ final class DraftModel: ObservableObject {
     func run(_ model: MatterModel) {
         guard !running else { return }
         running = true; error = nil; draft = nil
+        model.save()
         let matter = model.matter, folder = model.folder
+        let description = text
         let hint = side == "claimant" ? "the claimant (the side making the claim)" : side == "respondent" ? "the respondent (the side defending)" : ""
         Task {
             defer { running = false }
@@ -123,11 +125,13 @@ final class DraftModel: ObservableObject {
                 let apiKey = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"]?.isEmpty == false
                 let problems = ComplianceGate.check(matter, auth: auth, apiKey: apiKey)
                 if !problems.isEmpty { error = problems.joined(separator: "\n"); return }
-                let f = try? MatterFolder.load(folder)
+                let f = try MatterFolder.load(folder)
+                try TransmissionReview.requireApproval(for: f)
+                let visible = f.modelRecord()
                 let log = AIUseLog(url: folder.appendingPathComponent("intake_ai_use_log.jsonl"), backendName: cli.name)
                 draft = try await IntakeAssistant(backend: cli, log: log)
-                    .draft(description: text, ourSideHint: hint, record: f?.recordText() ?? "",
-                           packs: IntakeAssistant.packText(installed: f?.authorities ?? [:]))
+                    .draft(description: description, ourSideHint: hint, record: visible.recordText(),
+                           packs: IntakeAssistant.packText(installed: visible.authorities))
             } catch {
                 self.error = "Could not draft the case: \(error)"
             }
@@ -168,7 +172,7 @@ struct DescribeDisputeSheet: View {
                     Button("Start again") { d.draft = nil }
                     Button("Use this draft") { d.apply(to: model); dismiss() }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
                 } else {
-                    Button("Draft my case") { d.run(model) }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                    Button("Send description to Claude") { d.run(model) }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
                         .disabled(d.running || d.text.trimmingCharacters(in: .whitespacesAndNewlines).count < 40)
                 }
             }
@@ -313,6 +317,10 @@ struct LawSection: View {
     let forum: ForumProfile
     @StateObject private var problem = Local<String?>(nil)
 
+    var pinpoints: Binding<[AuthorityPinpoint]> {
+        Binding(get: { model.matter.authorityPinpoints ?? [] }, set: { model.matter.authorityPinpoints = $0 })
+    }
+
     var installed: [String] { model.authorities }
 
     var body: some View {
@@ -353,6 +361,33 @@ struct LawSection: View {
                 }
             }
             Button { importAuthority() } label: { Label("Import a judgment or statute…", systemImage: "square.and.arrow.down") }
+            Toggle("Require counsel-reviewed pinpoints", isOn: Binding(
+                get: { model.matter.requireReviewedPinpoints == true },
+                set: { model.matter.requireReviewedPinpoints = $0 }
+            ))
+            if model.matter.requireReviewedPinpoints == true {
+                ForEach(pinpoints) { $point in
+                    DisclosureGroup(point.id + " " + point.locator) {
+                        Picker("Authority file", selection: $point.source) {
+                            Text("Choose…").tag("")
+                            ForEach(installed, id: \.self) { file in
+                                Text(file).tag((file as NSString).deletingPathExtension)
+                            }
+                        }
+                        TextField("Pinpoint or section", text: $point.locator)
+                        TextField("Exact passage", text: $point.passage, axis: .vertical)
+                        TextField("Proposition reviewed by counsel", text: $point.proposition, axis: .vertical)
+                        TextField("Reviewer", text: $point.reviewedBy)
+                        Button("Remove pinpoint", role: .destructive) {
+                            pinpoints.wrappedValue.removeAll { $0.id == point.id }
+                        }
+                    }
+                }
+                Button("Add pinpoint") {
+                    let id = Ids.next("AUTH-", pinpoints.wrappedValue.map(\.id), width: 2)
+                    pinpoints.wrappedValue.append(AuthorityPinpoint(id: id))
+                }
+            }
             if let p = problem.value { StatusLabel(p, "exclamationmark.triangle.fill", .orange) }
         } header: { HelpLabel("Law the agents may cite", "authorities") } footer: {
             Text("The referee strikes any statute or case that is not listed here. Law packs summarise key provisions; your lawyer should add the judgments and statutes your case turns on.")
@@ -387,6 +422,7 @@ final class ExplainModel: ObservableObject {
             defer { running = false }
             do {
                 let f = try MatterFolder.load(folder)
+                try TransmissionReview.requireApproval(for: f)
                 guard let forum = ForumCatalog.effective(for: f.matter) else { return }
                 let cli = try ClaudeCLIBackend()
                 let apiKey = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"]?.isEmpty == false

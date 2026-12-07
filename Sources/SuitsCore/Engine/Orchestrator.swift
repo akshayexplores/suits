@@ -53,11 +53,13 @@ public struct Orchestrator: Sendable {
     public func run(_ plan: Plan) async -> RunOutcome {
         var f = folder
         if let w = plan.whatIf { f.matter.facts += w.addFacts }
+        f = f.modelRecord()
         let config = Variation.draw(matter: f.matter, runIndex: plan.index, seed: plan.seed,
                                     mode: f.matter.runSettings.mode, whatIf: plan.whatIf, models: models)
         let dir = outDir.appendingPathComponent(String(format: "run-%04d", plan.index))
         let sim = RunSimulation(folder: f, forum: forum, config: config, backend: backend, log: log, models: models,
-                                dir: dir, progress: progress)
+                                dir: dir, inputToken: (try? TransmissionReview(folder: folder))?.token,
+                                withheldDocumentIDs: folder.localOnlyDocumentIDs, progress: progress)
         return await sim.execute()
     }
 }
@@ -76,6 +78,8 @@ final class RunSimulation: @unchecked Sendable {
     let prompts: Prompts
     let referee: Referee
     let excluded: Set<String>
+    let inputToken: String?
+    let withheldDocumentIDs: Set<String>
     let labels: [String: String]          // party id -> neutral label
     let labelToParty: [String: String]
     var matter: Matter { folder.matter }
@@ -96,8 +100,10 @@ final class RunSimulation: @unchecked Sendable {
     private var transcript: FileHandle?
 
     init(folder: MatterFolder, forum: ForumProfile, config: RunConfig, backend: LLMBackend, log: AIUseLog,
-         models: ModelPlan, dir: URL, progress: @escaping @Sendable (String) -> Void) {
+         models: ModelPlan, dir: URL, inputToken: String?, withheldDocumentIDs: Set<String>, progress: @escaping @Sendable (String) -> Void) {
         self.folder = folder; self.forum = forum; self.config = config; self.backend = backend
+        self.inputToken = inputToken
+        self.withheldDocumentIDs = withheldDocumentIDs
         self.log = log; self.models = models; self.dir = dir; self.progress = progress
         prompts = Prompts(folder: folder, forum: forum)
         excluded = Set(config.admissibility.filter { !$0.value }.map(\.key))
@@ -258,7 +264,7 @@ final class RunSimulation: @unchecked Sendable {
         let net = netAward(rulings.isEmpty ? [] : rulings, ended: endReason != .decision)
         let costs = costsAllocation(endedAt: endedAt, net: net, aborted: endReason == .aborted)
         let (c, usd) = lock.withLock { (calls, cost) }
-        let outcome = RunOutcome(runIndex: config.runIndex, config: config, endedAt: endedAt, endReason: endReason,
+        let outcome = RunOutcome(modelInputToken: inputToken, withheldDocumentIDs: withheldDocumentIDs, runIndex: config.runIndex, config: config, endedAt: endedAt, endReason: endReason,
                                  phasesRun: phasesRun, gates: gates, rulings: rulings.sorted { $0.issueId < $1.issueId },
                                  shadowRulings: shadow.sorted { $0.issueId < $1.issueId }, settlementCheckpoints: checkpoints,
                                  netAwardToClaimant: Money(net, matter.currency), costs: costs, vulnerabilities: vulns,

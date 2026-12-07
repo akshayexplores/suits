@@ -39,7 +39,10 @@ final class RunModel: ObservableObject {
         if offline {
             backend = MockBackend()
         } else {
-            do { backend = try ClaudeCLIBackend() } catch { lines = ["\(error)"]; return }
+            do {
+                try TransmissionReview.requireApproval(for: folder)
+                backend = try ClaudeCLIBackend()
+            } catch { lines = ["\(error)"]; return }
             let problems = ComplianceGate.check(folder.matter, auth: auth, apiKey: apiKey)
             if !problems.isEmpty { lines = ["Refusing to run:"] + problems; return }
         }
@@ -75,6 +78,9 @@ struct ReviewStep: View {
     @ObservedObject var model: MatterModel
     @StateObject private var run = RunModel()
 
+    @StateObject private var transmission = Local<TransmissionReview?>(nil)
+    @StateObject private var showTransmission = Local(false)
+    @StateObject private var reviewStatus = Local("")
     var m: Matter { model.matter }
     var callsPerRun: Int {
         let dms = m.forum.decisionMaker == .threeMemberTribunal ? 3 : 1
@@ -91,6 +97,16 @@ struct ReviewStep: View {
                 }
                 ForEach(model.report.errors, id: \.self) { StatusLabel($0, "xmark.octagon.fill", .red) }
                 ForEach(model.report.warnings, id: \.self) { StatusLabel($0, "exclamationmark.triangle.fill", .orange) }
+            }
+            Section("Model inputs") {
+                Button("Preview and approve") {
+                    model.save()
+                    do {
+                        transmission.value = try TransmissionReview(folder: MatterFolder.load(model.folder))
+                        showTransmission.value = true
+                    } catch { reviewStatus.value = String(describing: error) }
+                }
+                if !reviewStatus.value.isEmpty { Text(reviewStatus.value).foregroundStyle(.secondary) }
             }
             Section("Claude") {
                 if let e = run.cliError { StatusLabel(e, "xmark.octagon.fill", .red) }
@@ -137,6 +153,30 @@ struct ReviewStep: View {
         }
         .formStyle(.grouped) }
         .task { await run.checkCLI() }
+        .sheet(isPresented: $showTransmission.value) {
+            if let preview = transmission.value {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Model input preview").font(.title2)
+                    Text("Review the matter, evidence and authorities that agents can receive. Individual requests use these inputs and prior simulated responses.")
+                    ScrollView {
+                        Text(preview.preview).font(.system(.body, design: .monospaced))
+                            .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    HStack {
+                        Button("Cancel") { showTransmission.value = false }
+                        Spacer()
+                        Button("Approve these inputs") {
+                            model.save()
+                            do {
+                                try TransmissionReview.approve(preview.token, for: MatterFolder.load(model.folder))
+                                reviewStatus.value = "Approved. Changes to model inputs require a fresh review."
+                            } catch { reviewStatus.value = String(describing: error) }
+                            showTransmission.value = false
+                        }.buttonStyle(.borderedProminent)
+                    }
+                }.padding().frame(width: 740, height: 620)
+            }
+        }
     }
 
     var estimate: String {
