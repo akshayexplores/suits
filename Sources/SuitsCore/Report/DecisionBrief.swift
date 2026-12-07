@@ -6,6 +6,7 @@ import Foundation
 
 /// The inputs in force when a batch ran, kept beside its results so a later batch can say what changed.
 public struct AssumptionSnapshot: Codable, Sendable {
+    public var meritsToken: String? = nil
     public var takenAt: String
     public var backend: String
     public var mode: RunMode
@@ -26,10 +27,26 @@ public struct AssumptionSnapshot: Codable, Sendable {
 
     public static let fileName = "assumptions.json"
 
+    static func meritsToken(_ folder: MatterFolder) -> String? {
+        var inputs = folder
+        let zero = Money(0, inputs.matter.currency)
+        inputs.matter.budget = Budget(ourSpentToDate: zero, ourCostToCompletion: zero,
+                                     theirEstimatedCostToCompletion: zero, tribunalAndInstitutionFees: zero)
+        inputs.matter.forum.costRecovery = nil
+        inputs.matter.settlementScenarios = nil
+        inputs.matter.assessment?.decision = .unsure
+        inputs.matter.assessment?.offerAmount = nil
+        inputs.matter.runSettings.mode = .quick
+        inputs.matter.runSettings.runs = 1
+        inputs.matter.runSettings.parallelRuns = 1
+        return try? TransmissionReview(folder: inputs).token
+    }
+
     public static func capture(_ folder: MatterFolder, backend: String) -> AssumptionSnapshot {
         let m = folder.matter
         let local = folder.localOnlyDocumentIDs
         return AssumptionSnapshot(
+            meritsToken: meritsToken(folder),
             takenAt: ISO8601DateFormatter().string(from: Date()), backend: backend, mode: m.runSettings.mode, runs: m.runSettings.runs,
             sharedDocuments: Dictionary(m.documents.filter { !local.contains($0.id) }.map { ($0.id, $0.title) }, uniquingKeysWith: { a, _ in a }),
             localDocuments: Dictionary(m.documents.filter { local.contains($0.id) }.map { ($0.id, $0.title) }, uniquingKeysWith: { a, _ in a }),
@@ -143,6 +160,16 @@ public struct DecisionBrief: Sendable {
         let cur = m.currency
         let money = { (v: Double) in Fmt.money(Money(v, cur)) }
         let assessment = m.assessment ?? Assessment()
+        let snapshot = AssumptionSnapshot.load(results.url)
+        let recordedToken = snapshot?.meritsToken
+        guard let recordedToken, recordedToken == AssumptionSnapshot.meritsToken(folder) else {
+            let message = recordedToken == nil
+                ? "This batch predates input tracking. Run the assessment again to verify the current case."
+                : "The case inputs changed after this batch. Run the assessment again for current results."
+            return DecisionBrief(decision: assessment.decision, question: m.objective.question,
+                                 standIn: isStandIn(results.url), runLabel: "", headline: [message],
+                                 issues: [], arguments: [], evidence: [], cash: [], changes: [], memoURL: results.memoURL)
+        }
         let base = results.baseRuns.map(\.outcome)
         // Recomputed from the same runs with today's cost inputs, so an edited cost shows its effect without a rerun.
         let now = base.isEmpty ? results.aggregate

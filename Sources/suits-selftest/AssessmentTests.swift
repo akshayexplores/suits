@@ -178,6 +178,15 @@ func guidedAssessmentTests(fixture: MatterFolder, workspace: URL, forum fixtureF
     let first = try await run(folder, backend: backend, into: "guided-run-a")
     let all = await backend.requests
     let simulation = all.dropFirst(intake.count)
+    check(simulation.contains { $0.systemPrompt.contains("Source: statement (Founder's recollection).") },
+          "recollection must reach the simulator with its provenance")
+    check(simulation.contains { $0.systemPrompt.contains("Relevant elements: I") },
+          "a follow-up answer must identify the claim elements it addresses")
+    var newlyShared = folder
+    newlyShared.matter.documents[3].localOnly = false
+    let staleSharing = DecisionBrief.make(folder: newlyShared, forum: forum, results: first)
+    check(staleSharing.issues.isEmpty && staleSharing.headline.contains { $0.contains("case inputs changed") },
+          "sharing a previously local document must mark the old batch stale")
     check(simulation.contains { $0.systemPrompt.contains("[¶8] Seen. " + allowed) || $0.userPrompt.contains("[¶8] Seen. " + allowed) },
           "the allowed passage must reach the backend during simulation")
     check(simulation.contains { $0.kind == .memo } && simulation.contains { $0.kind == .explain },
@@ -212,12 +221,15 @@ func guidedAssessmentTests(fixture: MatterFolder, workspace: URL, forum fixtureF
           "mock results must be labelled as the offline stand-in")
     check(brief.headline.filter { $0 != DecisionBrief.standInNotice }.contains { $0.hasPrefix("Bringing the claim averaged") && $0.contains("offline stand-in") },
           "a stand-in brief must still lead with the decision once its banner line is set aside")
-    let firstBrief = DecisionBrief.make(folder: folder, forum: forum, results: first)
+    let stale = DecisionBrief.make(folder: folder, forum: forum, results: first)
+    check(stale.issues.isEmpty && stale.cash.isEmpty && stale.headline.contains { $0.contains("case inputs changed") },
+          "changed evidence must prevent the old batch from appearing current")
+    let firstBrief = DecisionBrief.make(folder: cheaper, forum: forum, results: first)
     check(!firstBrief.standIn && firstBrief.headline.contains { $0.hasPrefix("Bringing the claim averaged") }
           && firstBrief.issues.count == 4 && firstBrief.issues.allSatisfy { $0.frequency.contains("runs") || $0.frequency.hasPrefix("Not decided") },
           "the brief must lead with the decision and give issue frequencies as runs")
     check(firstBrief.evidence.contains { $0.hasPrefix("Unknown: The CFO allowed Finance") }, "an unknown answer must appear as evidence that could change the assessment")
-    var offer = folder
+    var offer = cheaper
     offer.matter.assessment?.decision = .settlementOffer
     offer.matter.assessment?.offerAmount = 500_000
     check(DecisionBrief.make(folder: offer, forum: forum, results: first).headline.contains { $0.hasPrefix("The offer is EUR 500,000.") },

@@ -151,7 +151,8 @@ extension Matter {
         if answer == .evidence || answer == .recollection {
             let factId = Ids.next("F", facts.map(\.id), width: 2)
             let statement = q.answerText.isEmpty ? "Answer to “\(q.question)”" : q.answerText
-            var fact = Fact(id: factId, date: nil, text: statement, status: .disputed, parties: [], elements: [],
+            var fact = Fact(id: factId, date: nil, text: statement, status: .disputed, parties: [],
+                            elements: issues.filter { q.issueIds.contains($0.id) }.flatMap { $0.elements.map(\.id) },
                             evidence: q.answerAnchors.compactMap { anchor in
                                 Anchors.parse(anchor).first.map { EvidenceLink(docId: $0.docId, anchor: anchor, relation: .supports) }
                             })

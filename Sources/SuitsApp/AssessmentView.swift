@@ -515,7 +515,7 @@ struct TimelineRow: View {
                 Text(entry.text).fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: 8) {
-                Text(entry.kind == .document ? "A document shows this" : "\(entry.saidBy ?? "Someone") says this")
+                Text(entry.kind == .document ? "Cited passage · check what it supports" : "\(entry.saidBy ?? "Someone") says this")
                     .font(.caption.weight(.medium))
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Capsule().fill(entry.kind == .document ? Color.green.opacity(0.15) : Color.orange.opacity(0.15)))
@@ -838,42 +838,46 @@ struct BriefContent: View {
                 Heading(brief.decision.plain, brief.question.isEmpty ? nil : brief.question)
                 ForEach(brief.headline.filter { $0 != DecisionBrief.standInNotice }, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
             }
-            block("Issue by issue", "How often each question went your way in \(brief.runLabel).") {
-                ForEach(brief.issues) { line in
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(line.title).frame(width: 300, alignment: .leading)
-                        Text(line.frequency).foregroundStyle(.secondary)
-                    }
-                }
-            }
-            block("What each side can argue", "Arguments that decided an issue, or that the analysis rated the other side's strongest.") {
-                let byIssue = Dictionary(grouping: brief.arguments, by: \.issueTitle)
-                ForEach(byIssue.keys.sorted(), id: \.self) { issue in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(issue).font(.body.weight(.medium))
-                        ForEach(byIssue[issue] ?? []) { arg in
-                            Label("\(arg.ours ? "You" : "Them"): \(arg.summary) (\(arg.runs) run\(arg.runs == 1 ? "" : "s"))",
-                                  systemImage: arg.ours ? "arrow.up.right" : "arrow.down.left")
-                                .fixedSize(horizontal: false, vertical: true)
+            if !brief.runLabel.isEmpty {
+                block("Issue by issue", "How often each question went your way in \(brief.runLabel).") {
+                    ForEach(brief.issues) { line in
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(line.title).frame(width: 300, alignment: .leading)
+                            Text(line.frequency).foregroundStyle(.secondary)
                         }
                     }
                 }
-                if brief.arguments.isEmpty { Text("No decisive arguments recorded.").foregroundStyle(.secondary) }
-            }
-            block("Evidence that could change this", nil) {
-                ForEach(brief.evidence, id: \.self) { Label($0, systemImage: "doc.questionmark").fixedSize(horizontal: false, vertical: true) }
-                if brief.evidence.isEmpty { Text("Nothing open.").foregroundStyle(.secondary) }
-            }
-            block("Cash", "What the key assumptions do to the money. Edit them in step 5; the brief updates from the same runs.") {
-                ForEach(brief.cash, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
-            }
-            if !brief.changes.isEmpty {
-                block("What changed since the previous batch", nil) {
-                    ForEach(brief.changes, id: \.self) { Label($0, systemImage: "arrow.triangle.2.circlepath").fixedSize(horizontal: false, vertical: true) }
+                block("What each side can argue", "Arguments that decided an issue, or that the analysis rated the other side's strongest.") {
+                    let byIssue = Dictionary(grouping: brief.arguments, by: \.issueTitle)
+                    ForEach(byIssue.keys.sorted(), id: \.self) { issue in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(issue).font(.body.weight(.medium))
+                            ForEach(byIssue[issue] ?? []) { arg in
+                                Label("\(arg.ours ? "You" : "Them"): \(arg.summary) (\(arg.runs) run\(arg.runs == 1 ? "" : "s"))",
+                                      systemImage: arg.ours ? "arrow.up.right" : "arrow.down.left")
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    if brief.arguments.isEmpty { Text("No decisive arguments recorded.").foregroundStyle(.secondary) }
+                }
+                block("Evidence that could change this", nil) {
+                    ForEach(brief.evidence, id: \.self) { Label($0, systemImage: "doc.questionmark").fixedSize(horizontal: false, vertical: true) }
+                    if brief.evidence.isEmpty { Text("Nothing open.").foregroundStyle(.secondary) }
+                }
+                block("Cash", "What the key assumptions do to the money. Edit them in step 5; the brief updates from the same runs.") {
+                    ForEach(brief.cash, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
+                }
+                if !brief.changes.isEmpty {
+                    block("What changed since the previous batch", nil) {
+                        ForEach(brief.changes, id: \.self) { Label($0, systemImage: "arrow.triangle.2.circlepath").fixedSize(horizontal: false, vertical: true) }
+                    }
                 }
             }
             HStack {
-                Button { model.resultsFolder = url; model.step = .results } label: { Label("Open full results", systemImage: "chart.bar.xaxis") }
+                if !brief.runLabel.isEmpty {
+                    Button { model.resultsFolder = url; model.step = .results } label: { Label("Open full results", systemImage: "chart.bar.xaxis") }
+                }
                 if let memo = brief.memoURL {
                     Button { NSWorkspace.shared.open(memo) } label: { Label("Open the memo for counsel", systemImage: "doc.text") }
                 }

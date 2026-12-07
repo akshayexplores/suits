@@ -89,7 +89,14 @@ public struct Prompts: Sendable {
         s += "\n## Facts\n"
         for f in matter.facts {
             let ev = f.evidence.filter { !excluded.contains($0.docId) }.map { "\($0.anchor) (\($0.relation.rawValue))" }
-            s += "- \(f.id) [\(f.status.rawValue)]\(f.date.map { " \($0)" } ?? ""): \(f.text) Evidence: \(ev.joined(separator: ", "))\n"
+            let provenance: String
+            switch f.basis {
+            case .document: provenance = " Source: cited passage. Check whether it supports the assertion."
+            case .statement: provenance = " Source: statement" + (f.saidBy.map { " (\($0))" } ?? "") + "."
+            case nil: provenance = ""
+            }
+            let elements = f.elements.isEmpty ? "" : " Relevant elements: \(f.elements.joined(separator: ", "))."
+            s += "- \(f.id) [\(f.status.rawValue)]\(f.date.map { " \($0)" } ?? ""): \(f.text) \(provenance)\(elements) Evidence: \(ev.joined(separator: ", "))\n"
         }
         s += "\n## Witnesses\n"
         for w in matter.witnesses {
